@@ -4,25 +4,22 @@ import { Footer } from './components/layout/Footer'
 import { Nav } from './components/layout/Nav'
 import { ProgressBar } from './components/layout/ProgressBar'
 import { Diagnostico } from './components/sections/Diagnostico'
+import { Doacao } from './components/sections/Doacao'
+import { Familia } from './components/sections/Familia'
+import { Rim } from './components/sections/Rim'
 import { MorteEncefalica } from './components/sections/MorteEncefalica'
 import { Numeros } from './components/sections/Numeros'
 import { Section } from './components/ui/Section'
-import { doacao } from './content/doacao'
-import { familia } from './content/familia'
 import { faq } from './content/faq'
 import { mitos } from './content/mitos'
 import { quemSomos } from './content/quemSomos'
 import { quiz } from './content/quiz'
 import { relatos } from './content/relatos'
-import { rim } from './content/rim'
 import { site } from './content/site'
 import { useLenis } from './hooks/useLenis'
 
-// Seções provisórias (substituídas nas Tasks 7–9).
+// Seções provisórias (substituídas nas Tasks 8–9).
 const provisorias = [
-  { id: 'doacao', c: doacao },
-  { id: 'rim', c: rim },
-  { id: 'familia', c: familia },
   { id: 'relatos', c: relatos },
   { id: 'mitos', c: mitos },
   { id: 'faq', c: faq },
@@ -51,6 +48,9 @@ export default function App() {
           <Numeros />
           <MorteEncefalica />
           <Diagnostico />
+          <Doacao />
+          <Rim />
+          <Familia />
           {provisorias.map(({ id, c }, i) => (
             <Section key={id} id={id} eyebrow={c.eyebrow} titulo={c.titulo} tom={i % 2 ? 'cinza' : 'claro'}>
               <div className="h-[40vh] rounded-[16px] border border-dashed border-black/15" />

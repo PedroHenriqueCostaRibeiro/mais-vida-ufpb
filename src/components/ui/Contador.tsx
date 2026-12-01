@@ -25,9 +25,17 @@ export function Contador({ numero, className = '', duracaoMs }: Props) {
 }
 
 /** Linha de fonte padrão: "Fonte: RBT/ABTO 2025". */
-export function LinhaFonte({ numero, className = '' }: { numero: Numero; className?: string }) {
+export function LinhaFonte({
+  numero,
+  className = '',
+  escuro = false,
+}: {
+  numero: Numero
+  className?: string
+  escuro?: boolean
+}) {
   return (
-    <span className={`text-[0.8rem] text-muted ${className}`}>
+    <span className={`text-[0.8rem] ${escuro ? 'text-white/75' : 'text-muted'} ${className}`}>
       {numeros.rotuloFonte} {numero.fonte.rotulo}
     </span>
   )

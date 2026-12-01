@@ -47,6 +47,7 @@ export const familia = {
       { id: 'nao-quero', rotulo: 'Não quero ser doador(a)' },
     ] satisfies { id: EscolhaMensagem; rotulo: string }[],
     rotuloPrevia: 'Prévia da mensagem',
+    semEscolha: 'Escolha o que você quer dizer para ver a mensagem aqui.',
     copiar: 'Copiar',
     copiado: 'Copiado!',
     falhaCopiar: 'Selecione e copie o texto',
