@@ -1,3 +1,4 @@
+import { Hero } from './components/hero/Hero'
 import { AnnouncementBar } from './components/layout/AnnouncementBar'
 import { Footer } from './components/layout/Footer'
 import { Nav } from './components/layout/Nav'
@@ -49,13 +50,7 @@ export default function App() {
       <Nav />
       <div className="overflow-x-clip">
         <main id="conteudo" tabIndex={-1} className="outline-none">
-          <section className="mx-auto max-w-[1200px] px-4 py-24 text-center">
-            <h1 className="text-5xl font-medium tracking-[-0.045em]">
-              {site.hero.titulo[0]}
-              <br />
-              {site.hero.titulo[1]}
-            </h1>
-          </section>
+          <Hero />
           {provisorias.map(({ id, c }, i) => (
             <Section key={id} id={id} eyebrow={c.eyebrow} titulo={c.titulo} tom={i % 2 ? 'cinza' : 'claro'}>
               <div className="h-[60vh] rounded-[16px] border border-dashed border-black/15" />

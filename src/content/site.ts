@@ -39,6 +39,7 @@ export const site = {
     secundario: { rotulo: 'Entenda a morte encefálica', href: '#morte-encefalica' } satisfies Link,
     rotuloPaineis: 'Destaques',
     rotuloPontos: 'Escolher destaque',
+    ponto: 'Destaque {n} de {total}',
     painelPessoa: {
       chip: 'Vida que continua',
       alt: 'Pessoa sorrindo, em fundo claro verde e azul',
@@ -56,7 +57,8 @@ export const site = {
       recusaTexto: 'quase metade das famílias disse não em 2025',
       recusaFonte: 'RBT/ABTO 2025',
       vidasTitulo: 'Até 8 vidas',
-      vidasTexto: 'podem ser salvas por um único doador (ABTO)',
+      vidasTexto: 'podem ser salvas por um único doador',
+      vidasFonte: 'ABTO, 2025',
     },
   },
 
