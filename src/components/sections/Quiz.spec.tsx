@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { quiz } from '../../content/quiz'
@@ -38,6 +38,16 @@ describe('Quiz', () => {
     expect(screen.getByRole('heading', { name: quiz.perguntas[1].enunciado })).toBeInTheDocument()
   })
 
+  it('o foco vai para a nova pergunta depois de "Próxima" e para o resultado no fim', async () => {
+    const user = userEvent.setup()
+    render(<Quiz />)
+    await user.click(opcoes().botoes[0])
+    await user.click(screen.getByRole('button', { name: quiz.proxima }))
+    const nova = await screen.findByRole('heading', { name: quiz.perguntas[1].enunciado })
+    await waitFor(() => expect(nova).toHaveFocus())
+    expect(document.body).not.toHaveFocus()
+  })
+
   it('ao responder as 8, mostra o placar e a faixa; "Refazer" volta ao início', async () => {
     const user = userEvent.setup()
     render(<Quiz />)
@@ -55,5 +65,7 @@ describe('Quiz', () => {
 
     await user.click(screen.getByRole('button', { name: quiz.refazer }))
     expect(await screen.findByText(`1 de ${total}`)).toBeInTheDocument()
+    const primeira = screen.getByRole('heading', { name: quiz.perguntas[0].enunciado })
+    await waitFor(() => expect(primeira).toHaveFocus())
   })
 })

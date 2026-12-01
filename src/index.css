@@ -46,10 +46,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-violet-text);
-  outline-offset: 3px;
-  border-radius: 6px;
+/* em @layer base para que utilitários como focus-visible:outline-white prevaleçam */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-violet-text);
+    outline-offset: 3px;
+  }
 }
 
 ::selection {

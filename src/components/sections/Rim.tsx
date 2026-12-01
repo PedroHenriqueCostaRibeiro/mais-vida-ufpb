@@ -160,7 +160,7 @@ export function Rim() {
           <ul className="mt-4 space-y-3">
             {r.compatibilidade.itens.map((c, i) => (
               <li key={c.id} className="flex gap-4 rounded-[16px] border border-black/10 p-5">
-                <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-lavender-2 font-semibold text-violet-text">
+                <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-lavender-1 font-semibold text-violet-text">
                   {i + 1}
                 </span>
                 <div>

@@ -16,7 +16,33 @@
     />
   </head>
   <body class="bg-page text-ink">
-    <div id="root"></div>
+    <div id="root">
+      <!-- Aviso para quando o JavaScript não roda (alguns visualizadores do WhatsApp).
+           O React substitui este conteúdo ao carregar; o atraso evita que ele pisque. -->
+      <div
+        id="sem-js"
+        style="animation: mv-aviso 0s linear 2.5s both !important; max-width: 34rem; margin: 0 auto; padding: 3rem 1.25rem; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #000; line-height: 1.5"
+      >
+        <style>
+          @keyframes mv-aviso {
+            from { visibility: hidden; }
+            to { visibility: visible; }
+          }
+        </style>
+        <p style="margin: 0; font-size: 1.6rem; font-weight: 600; color: #c8321f">Mais Vida</p>
+        <p style="margin: 0.75rem 0 0; font-size: 1.15rem">
+          Informação sobre morte encefálica, doação de órgãos e transplante renal.
+        </p>
+        <p style="margin: 1rem 0 0; font-size: 1.05rem">
+          Este aplicativo não conseguiu mostrar a página. Abra o arquivo no navegador
+          <strong>Chrome</strong> ou <strong>Safari</strong>: toque em <em>Compartilhar</em> e escolha
+          <em>Abrir em…</em> ou <em>Abrir no navegador</em>.
+        </p>
+        <p style="margin: 1rem 0 0; font-size: 0.95rem; color: #3a3c40">
+          Central Estadual de Transplantes da Paraíba: (83) 3225-6409 · Disque Saúde 136
+        </p>
+      </div>
+    </div>
 
     <!-- VLibras (gov.br): único recurso externo. Sem internet, falha em silêncio. -->
     <div vw class="enabled">

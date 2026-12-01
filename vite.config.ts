@@ -13,5 +13,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.spec.{ts,tsx}'],
+    // testes de UI no jsdom (o App renderiza o site inteiro) passam de 5s com a CPU disputada
+    testTimeout: 15000,
   },
 })

@@ -101,7 +101,7 @@ export function SecaoMitos() {
       <Mitos />
       <div id="duvidas" className="mt-20 scroll-mt-16">
         <Reveal className="max-w-3xl">
-          <p className="text-sm font-semibold tracking-[0.08em] text-coral-ink uppercase">{faq.eyebrow}</p>
+          <p className="text-sm font-semibold tracking-[0.08em] text-ink uppercase">{faq.eyebrow}</p>
           <h3 className="mt-2 text-[clamp(1.7rem,3.4vw,2.4rem)] leading-tight font-medium tracking-[-0.03em]">
             {faq.titulo}
           </h3>

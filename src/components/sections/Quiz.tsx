@@ -17,24 +17,22 @@ export function Quiz() {
   const [atual, setAtual] = useState(0)
   const [respostas, setRespostas] = useState<(number | null)[]>(() => perguntas.map(() => null))
   const [fim, setFim] = useState(false)
-  const tituloRef = useRef<HTMLHeadingElement>(null)
   const proximaRef = useRef<HTMLButtonElement>(null)
-  const primeiraRender = useRef(true)
+  // Com AnimatePresence mode="wait", o novo título só monta depois da saída do antigo.
+  // O foco é pedido em avancar/refazer e aplicado quando o novo título monta.
+  const focoPendente = useRef(false)
+  const tituloRef = (el: HTMLHeadingElement | null) => {
+    if (el && focoPendente.current) {
+      focoPendente.current = false
+      el.focus({ preventScroll: true })
+    }
+  }
 
   const pergunta = perguntas[atual]
   const resposta = respostas[atual]
   const respondida = resposta !== null
   const acertos = contarAcertos(perguntas, respostas)
   const faixa = faixaResultado(acertos, total)
-
-  // move o foco para o novo conteúdo (pergunta ou resultado), menos na primeira renderização
-  useEffect(() => {
-    if (primeiraRender.current) {
-      primeiraRender.current = false
-      return
-    }
-    tituloRef.current?.focus({ preventScroll: true })
-  }, [atual, fim])
 
   useEffect(() => {
     if (respondida) proximaRef.current?.focus({ preventScroll: true })
@@ -46,11 +44,13 @@ export function Quiz() {
   }
 
   const avancar = () => {
+    focoPendente.current = true
     if (atual < total - 1) setAtual((a) => a + 1)
     else setFim(true)
   }
 
   const refazer = () => {
+    focoPendente.current = true
     setRespostas(perguntas.map(() => null))
     setAtual(0)
     setFim(false)
@@ -138,7 +138,7 @@ export function Quiz() {
 
                   <div aria-live="polite">
                     {respondida && (
-                      <div className="mt-6 rounded-[14px] bg-panel p-5">
+                      <div className="mt-6 rounded-[14px] bg-[#F5F5F5] p-5">
                         <p className={`font-semibold ${resposta === pergunta.correta ? 'text-[#0B6E4F]' : 'text-coral-ink'}`}>
                           {resposta === pergunta.correta ? quiz.acertou : quiz.errou}
                         </p>

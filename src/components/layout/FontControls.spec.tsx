@@ -38,6 +38,23 @@ describe('FontControls', () => {
     expect(document.documentElement.style.fontSize).toBe('100%')
   })
 
+  it('com localStorage bloqueado, remontar (abrir o menu de novo) mantém o tamanho escolhido', async () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('bloqueado')
+    })
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('bloqueado')
+    })
+    const user = userEvent.setup()
+    const { unmount } = render(<FontControls />)
+    await user.click(screen.getByRole('button', { name: 'Aumentar fonte' }))
+    expect(document.documentElement.style.fontSize).toBe('125%')
+    unmount()
+    render(<FontControls />)
+    expect(document.documentElement.style.fontSize).toBe('125%')
+    expect(screen.getByRole('button', { name: 'Aumentar fonte' })).toBeDisabled()
+  })
+
   it('funciona em memória quando o localStorage lança erro', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('bloqueado')

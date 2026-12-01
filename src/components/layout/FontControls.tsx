@@ -7,13 +7,25 @@ const PADRAO = 112.5
 const CHAVE = 'mv:fonte'
 const EVENTO = 'mv:fonte'
 
-function nivelValido(v: unknown): number {
-  return typeof v === 'number' && (NIVEIS_FONTE as readonly number[]).includes(v) ? v : PADRAO
+function nivelValido(v: unknown): number | null {
+  return typeof v === 'number' && (NIVEIS_FONTE as readonly number[]).includes(v) ? v : null
+}
+
+/**
+ * Nível inicial: o salvo no aparelho; sem armazenamento (modo privado, file://),
+ * o que já está aplicado no <html> nesta visita — assim, remontar o controle
+ * (ex.: reabrir o menu móvel) não volta ao padrão.
+ */
+function nivelInicial(): number {
+  const salvo = nivelValido(lerLocal<unknown>(CHAVE, null))
+  if (salvo !== null) return salvo
+  const aplicado = nivelValido(Number.parseFloat(document.documentElement.style.fontSize))
+  return aplicado ?? PADRAO
 }
 
 /** Controles A−/A+ do tamanho do texto (87,5% a 125%), salvos localmente. */
 export function FontControls({ className = '' }: { className?: string }) {
-  const [nivel, setNivel] = useState(() => nivelValido(lerLocal<unknown>(CHAVE, PADRAO)))
+  const [nivel, setNivel] = useState(nivelInicial)
 
   useEffect(() => {
     document.documentElement.style.fontSize = `${nivel}%`
@@ -21,7 +33,7 @@ export function FontControls({ className = '' }: { className?: string }) {
 
   // mantém várias instâncias (menu desktop e móvel) em sincronia
   useEffect(() => {
-    const aoMudar = (e: Event) => setNivel(nivelValido((e as CustomEvent<number>).detail))
+    const aoMudar = (e: Event) => setNivel(nivelValido((e as CustomEvent<number>).detail) ?? PADRAO)
     window.addEventListener(EVENTO, aoMudar)
     return () => window.removeEventListener(EVENTO, aoMudar)
   }, [])

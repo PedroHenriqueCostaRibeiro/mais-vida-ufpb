@@ -1,0 +1,22 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8')
+const doc = new DOMParser().parseFromString(html, 'text/html')
+
+describe('index.html', () => {
+  it('tem um aviso dentro de #root para quando o JavaScript não roda (visualizador do WhatsApp)', () => {
+    const root = doc.getElementById('root')!
+    const texto = root.textContent ?? ''
+    expect(texto).toMatch(/Mais Vida/)
+    expect(texto).toMatch(/Chrome/)
+    expect(texto).toMatch(/Safari/)
+    expect(texto).toMatch(/\(83\) 3225-6409/)
+  })
+
+  it('o aviso só aparece depois de um atraso (não pisca quando o site carrega)', () => {
+    const aviso = doc.getElementById('sem-js')!
+    expect(aviso.getAttribute('style') ?? '').toMatch(/animation:[^;]*\ds/)
+  })
+})

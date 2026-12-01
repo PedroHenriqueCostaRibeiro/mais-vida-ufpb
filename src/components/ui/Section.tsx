@@ -22,7 +22,12 @@ export function Section({ id, eyebrow, titulo, intro, tom = 'claro', children }:
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-3xl">
-          <p className="flex items-center gap-2 text-sm font-semibold tracking-[0.08em] text-coral-ink uppercase">
+          {/* coral-ink sobre o cinza do painel fica em 4,44:1; nas seções cinza o texto é preto */}
+          <p
+            className={`flex items-center gap-2 text-sm font-semibold tracking-[0.08em] uppercase ${
+              tom === 'cinza' ? 'text-ink' : 'text-coral-ink'
+            }`}
+          >
             <span aria-hidden="true" className="inline-block size-2 bg-coral" />
             {eyebrow}
           </p>

@@ -106,7 +106,7 @@ function Comparador() {
                     <dd className="flex items-start gap-3">
                       <span
                         className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-sm font-semibold ${
-                          sim ? 'bg-ink text-white' : nao ? 'bg-coral-ink text-white' : 'bg-lavender-2 text-violet-text'
+                          sim ? 'bg-ink text-white' : nao ? 'bg-coral-ink text-white' : 'bg-lavender-1 text-violet-text'
                         }`}
                       >
                         <IconeResposta curta={r.curta} />

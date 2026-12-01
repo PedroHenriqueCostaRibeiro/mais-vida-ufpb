@@ -110,7 +110,7 @@ export function QuemSomos() {
                     href={r.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium break-all text-coral-ink underline underline-offset-4"
+                    className="inline-flex min-h-11 items-center gap-1 font-medium break-all text-coral-ink underline underline-offset-4"
                   >
                     {r.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}
                     <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />

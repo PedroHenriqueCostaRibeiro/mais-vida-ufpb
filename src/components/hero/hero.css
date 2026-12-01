@@ -539,7 +539,7 @@
   .hero-texto {
     position: absolute;
     inset: 0 0 auto;
-    padding: calc(62 * var(--u)) 0 0;
+    padding: calc(40 * var(--u)) 0 0;
   }
 
   .hero-titulo {
@@ -552,13 +552,13 @@
 
   .hero-subtitulo {
     max-width: none;
-    margin-top: calc(22 * var(--u));
+    margin-top: calc(16 * var(--u));
     font-size: calc(22.4 * var(--u));
     line-height: calc(31 * var(--u));
   }
 
   .hero-acoes {
-    margin-top: calc(32 * var(--u));
+    margin-top: calc(24 * var(--u));
   }
 
   .hero-fio {
@@ -571,8 +571,8 @@
   }
 
   .hero-secundario {
-    min-height: calc(44 * var(--u));
-    margin-top: calc(8 * var(--u));
+    min-height: max(32px, calc(40 * var(--u)));
+    margin-top: calc(6 * var(--u));
     font-size: calc(17 * var(--u));
   }
 

@@ -36,7 +36,7 @@ export function Footer() {
                       <a
                         key={d}
                         href={href}
-                        className="inline-flex min-h-11 items-center break-all text-white/85 underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white"
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center break-all text-white/85 underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white"
                       >
                         {d}
                       </a>
