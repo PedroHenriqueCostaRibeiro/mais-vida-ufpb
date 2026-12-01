@@ -1,0 +1,11 @@
+node_modules/
+dist/
+entrega/
+assets-originais/
+.superpowers/
+*.log
+.DS_Store
+# ferramentas locais do usuário
+.agents/
+.claude/
+skills-lock.json
