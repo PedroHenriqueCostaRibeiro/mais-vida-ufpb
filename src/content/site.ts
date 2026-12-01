@@ -1,0 +1,85 @@
+import type { Link } from './types'
+
+// Textos gerais: barra, menu, hero, acessibilidade, créditos e rodapé.
+export const site = {
+  nome: 'Mais Vida',
+  descricao:
+    'Site educativo sobre morte encefálica, doação de órgãos e transplante renal, feito por acadêmicos de Medicina da UFPB com a SBN – Regional Paraíba.',
+
+  pularConteudo: 'Pular para o conteúdo',
+
+  anuncio: {
+    texto: 'Em 2025, 45% das famílias disseram não à doação. Conversar antes muda isso.',
+    link: { rotulo: 'Entenda por quê', href: '#familia' } satisfies Link,
+  },
+
+  menu: {
+    rotuloNav: 'Navegação principal',
+    links: [
+      { rotulo: 'Morte encefálica', href: '#morte-encefalica' },
+      { rotulo: 'Doação', href: '#doacao' },
+      { rotulo: 'Rim', href: '#rim' },
+      { rotulo: 'Família', href: '#familia' },
+      { rotulo: 'Mitos', href: '#mitos' },
+      { rotulo: 'Quiz', href: '#quiz' },
+    ] satisfies Link[],
+    cta: { rotulo: 'Fazer o quiz', href: '#quiz' } satisfies Link,
+    abrir: 'Abrir menu',
+    fechar: 'Fechar menu',
+    inicio: 'Mais Vida — voltar ao início',
+  },
+
+  hero: {
+    titulo: ['Doar órgãos começa', 'com uma conversa em família'] as const,
+    subtitulo: [
+      'Informação ética e acessível sobre morte encefálica, doação e transplante —',
+      'para você decidir com calma e contar sua vontade a quem você ama.',
+    ] as const,
+    cta: { rotulo: 'Converse com sua família', href: '#familia' } satisfies Link,
+    secundario: { rotulo: 'Entenda a morte encefálica', href: '#morte-encefalica' } satisfies Link,
+    rotuloPaineis: 'Destaques',
+    rotuloPontos: 'Escolher destaque',
+    painelPessoa: {
+      chip: 'Vida que continua',
+      alt: 'Pessoa sorrindo, em fundo claro verde e azul',
+    },
+    painelDados: {
+      titulo: 'Transplantes de rim em 2025',
+      variacao: '+5,9% vs 2024',
+      texto: 'recorde no Brasil',
+      fonte: 'Fonte: RBT/ABTO 2025',
+      verMais: 'Ver os números',
+    },
+    painelFlor: {
+      alt: 'Pétalas de flor em tom coral',
+      recusaTitulo: 'Recusa familiar',
+      recusaTexto: 'quase metade das famílias disse não em 2025',
+      recusaFonte: 'RBT/ABTO 2025',
+      vidasTitulo: 'Até 8 vidas',
+      vidasTexto: 'podem ser salvas por um único doador (ABTO)',
+    },
+  },
+
+  acessibilidade: {
+    rotulo: 'Tamanho do texto',
+    diminuir: 'Diminuir fonte',
+    aumentar: 'Aumentar fonte',
+    progresso: 'Progresso de leitura',
+  },
+
+  rodape: {
+    marca: 'Mais Vida',
+    parceiros: 'UFPB · SBN – Regional Paraíba (SBN-PB)',
+    contatosTitulo: 'Onde buscar informação oficial',
+    contatos: [
+      {
+        nome: 'Central Estadual de Transplantes da Paraíba (SES-PB)',
+        detalhes: ['(83) 3225-6409', 'transplante@ses.pb.gov.br'],
+      },
+      { nome: 'Disque Saúde', detalhes: ['136'] },
+    ],
+    aviso: 'Conteúdo educativo; não substitui orientação profissional.',
+    revisao: 'Última revisão: 02/12/2026',
+    voltarTopo: 'Voltar ao topo',
+  },
+}
