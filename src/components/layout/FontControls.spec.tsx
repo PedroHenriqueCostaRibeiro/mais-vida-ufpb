@@ -1,0 +1,53 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { FontControls } from './FontControls'
+
+afterEach(() => {
+  vi.restoreAllMocks()
+  localStorage.clear()
+})
+
+describe('FontControls', () => {
+  it('aumenta até 125% e não passa disso', async () => {
+    const user = userEvent.setup()
+    render(<FontControls />)
+    const aumentar = screen.getByRole('button', { name: 'Aumentar fonte' })
+    await user.click(aumentar)
+    await user.click(aumentar)
+    await user.click(aumentar)
+    expect(document.documentElement.style.fontSize).toBe('125%')
+    expect(aumentar).toBeDisabled()
+  })
+
+  it('diminui até 87.5% e não passa disso', async () => {
+    const user = userEvent.setup()
+    render(<FontControls />)
+    const diminuir = screen.getByRole('button', { name: 'Diminuir fonte' })
+    for (let i = 0; i < 5; i++) await user.click(diminuir)
+    expect(document.documentElement.style.fontSize).toBe('87.5%')
+  })
+
+  it('lembra o tamanho escolhido', async () => {
+    const user = userEvent.setup()
+    const { unmount } = render(<FontControls />)
+    await user.click(screen.getByRole('button', { name: 'Diminuir fonte' }))
+    unmount()
+    document.documentElement.style.fontSize = ''
+    render(<FontControls />)
+    expect(document.documentElement.style.fontSize).toBe('100%')
+  })
+
+  it('funciona em memória quando o localStorage lança erro', async () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('bloqueado')
+    })
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('bloqueado')
+    })
+    const user = userEvent.setup()
+    render(<FontControls />)
+    await user.click(screen.getByRole('button', { name: 'Aumentar fonte' }))
+    expect(document.documentElement.style.fontSize).toBe('125%')
+  })
+})
