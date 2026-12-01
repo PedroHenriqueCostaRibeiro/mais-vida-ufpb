@@ -1,6 +1,10 @@
 import '@testing-library/jest-dom/vitest'
 import { afterEach } from 'vitest'
 import { cleanup } from '@testing-library/react'
+import { MotionGlobalConfig } from 'motion/react'
+
+// Animações do Motion terminam na hora nos testes (saídas do AnimatePresence incluídas).
+MotionGlobalConfig.skipAnimations = true
 
 declare global {
   // eslint-disable-next-line no-var

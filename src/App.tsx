@@ -9,20 +9,16 @@ import { Familia } from './components/sections/Familia'
 import { Rim } from './components/sections/Rim'
 import { MorteEncefalica } from './components/sections/MorteEncefalica'
 import { Numeros } from './components/sections/Numeros'
+import { Relatos } from './components/sections/Relatos'
+import { SecaoMitos } from './components/sections/Mitos'
 import { Section } from './components/ui/Section'
-import { faq } from './content/faq'
-import { mitos } from './content/mitos'
 import { quemSomos } from './content/quemSomos'
 import { quiz } from './content/quiz'
-import { relatos } from './content/relatos'
 import { site } from './content/site'
 import { useLenis } from './hooks/useLenis'
 
-// Seções provisórias (substituídas nas Tasks 8–9).
+// Seções provisórias (substituídas nas Task 9).
 const provisorias = [
-  { id: 'relatos', c: relatos },
-  { id: 'mitos', c: mitos },
-  { id: 'faq', c: faq },
   { id: 'quiz', c: quiz },
   { id: 'quem-somos', c: quemSomos },
 ]
@@ -51,6 +47,8 @@ export default function App() {
           <Doacao />
           <Rim />
           <Familia />
+          <Relatos />
+          <SecaoMitos />
           {provisorias.map(({ id, c }, i) => (
             <Section key={id} id={id} eyebrow={c.eyebrow} titulo={c.titulo} tom={i % 2 ? 'cinza' : 'claro'}>
               <div className="h-[40vh] rounded-[16px] border border-dashed border-black/15" />

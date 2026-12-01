@@ -56,6 +56,25 @@ body {
   background: var(--color-lavender-2);
 }
 
+/* cartões de mito que viram (3D) */
+.flip {
+  transform-style: preserve-3d;
+}
+
+.face {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.face-verso {
+  transform: rotateY(180deg);
+}
+
+.face[hidden] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

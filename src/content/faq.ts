@@ -6,6 +6,7 @@ export const faq = {
   intro: 'Busque pela sua dúvida. Você pode digitar sem acentos.',
   rotuloBusca: 'Buscar nas perguntas',
   placeholderBusca: 'Ex.: fila, remédio, velório',
+  limpar: 'Limpar busca',
   nenhum: 'Nenhuma pergunta encontrada',
   nenhumDica: 'Tente outra palavra ou fale com a Central de Transplantes.',
   resultados: '{n} de {total} perguntas',
