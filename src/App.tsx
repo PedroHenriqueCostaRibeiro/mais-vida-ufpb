@@ -6,22 +6,15 @@ import { ProgressBar } from './components/layout/ProgressBar'
 import { Diagnostico } from './components/sections/Diagnostico'
 import { Doacao } from './components/sections/Doacao'
 import { Familia } from './components/sections/Familia'
-import { Rim } from './components/sections/Rim'
+import { SecaoMitos } from './components/sections/Mitos'
 import { MorteEncefalica } from './components/sections/MorteEncefalica'
 import { Numeros } from './components/sections/Numeros'
+import { QuemSomos } from './components/sections/QuemSomos'
+import { Quiz } from './components/sections/Quiz'
 import { Relatos } from './components/sections/Relatos'
-import { SecaoMitos } from './components/sections/Mitos'
-import { Section } from './components/ui/Section'
-import { quemSomos } from './content/quemSomos'
-import { quiz } from './content/quiz'
+import { Rim } from './components/sections/Rim'
 import { site } from './content/site'
 import { useLenis } from './hooks/useLenis'
-
-// Seções provisórias (substituídas nas Task 9).
-const provisorias = [
-  { id: 'quiz', c: quiz },
-  { id: 'quem-somos', c: quemSomos },
-]
 
 export default function App() {
   useLenis()
@@ -39,6 +32,7 @@ export default function App() {
       </div>
       <Nav />
       <div className="overflow-x-clip">
+        {/* 11 seções, na ordem de docs/PLANO.md (A4) */}
         <main id="conteudo" tabIndex={-1} className="outline-none">
           <Hero />
           <Numeros />
@@ -49,11 +43,8 @@ export default function App() {
           <Familia />
           <Relatos />
           <SecaoMitos />
-          {provisorias.map(({ id, c }, i) => (
-            <Section key={id} id={id} eyebrow={c.eyebrow} titulo={c.titulo} tom={i % 2 ? 'cinza' : 'claro'}>
-              <div className="h-[40vh] rounded-[16px] border border-dashed border-black/15" />
-            </Section>
-          ))}
+          <Quiz />
+          <QuemSomos />
         </main>
         <Footer />
       </div>

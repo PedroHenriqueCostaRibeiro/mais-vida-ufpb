@@ -2,6 +2,7 @@ import type { Referencia } from './types'
 
 export const referencias = {
   titulo: 'Referências',
+  abreNovaJanela: '(abre em nova janela)',
   itens: [
     {
       id: 'cfm-2173',
