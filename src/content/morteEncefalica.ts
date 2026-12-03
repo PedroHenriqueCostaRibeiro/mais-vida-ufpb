@@ -8,8 +8,7 @@ export type EstadoComparado = {
 export type CriterioId = 'funciona' | 'respira' | 'recupera' | 'morte'
 
 export const morteEncefalica = {
-  eyebrow: 'Entenda',
-  titulo: 'O que é morte encefálica',
+  subtitulo: 'O que é morte encefálica',
   intro:
     'É a parada completa e irreversível de todas as funções do encéfalo (o cérebro mais o tronco encefálico, que controla a respiração). Médica e legalmente, morte encefálica é a morte da pessoa.',
 

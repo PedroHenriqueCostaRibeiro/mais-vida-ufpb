@@ -35,11 +35,5 @@ export const doacao = {
       titulo: 'Sem custo',
       texto: 'A família não paga nada pela doação. Também não recebe pagamento: doar é um gesto voluntário e gratuito.',
     },
-    {
-      id: 'doacao-em-vida',
-      titulo: 'Doação em vida',
-      texto:
-        'Uma pessoa viva e saudável pode doar um rim, parte do fígado, parte do pulmão ou medula óssea. A doação pode ser para cônjuge, companheiro(a) ou parentes até o 4º grau. Para outras pessoas, só com autorização judicial (a medula óssea é exceção). Antes, o doador passa por uma avaliação médica completa.',
-    },
   ] satisfies Bloco[],
 }

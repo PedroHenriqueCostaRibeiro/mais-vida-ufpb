@@ -1,7 +1,6 @@
 import {
   HandHeart,
   Heart,
-  HeartHandshake,
   ListOrdered,
   Lock,
   Users,
@@ -17,7 +16,6 @@ const ICONES_BLOCO: Record<string, LucideIcon> = {
   sigilo: Lock,
   'cuidado-corpo': HandHeart,
   'sem-custo': Heart,
-  'doacao-em-vida': HeartHandshake,
 }
 
 export function Doacao() {

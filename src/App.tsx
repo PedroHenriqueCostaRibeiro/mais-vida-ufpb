@@ -8,7 +8,7 @@ import { Diagnostico } from './components/sections/Diagnostico'
 import { Doacao } from './components/sections/Doacao'
 import { Familia } from './components/sections/Familia'
 import { SecaoMitos } from './components/sections/Mitos'
-import { MorteEncefalica } from './components/sections/MorteEncefalica'
+import { QuandoDoar } from './components/sections/QuandoDoar'
 import { Numeros } from './components/sections/Numeros'
 import { QuemSomos } from './components/sections/QuemSomos'
 import { Quiz } from './components/sections/Quiz'
@@ -40,7 +40,7 @@ export default function App() {
           <Hero />
           <Transplantes />
           <Numeros />
-          <MorteEncefalica />
+          <QuandoDoar />
           <Diagnostico />
           <Doacao />
           <Rim />

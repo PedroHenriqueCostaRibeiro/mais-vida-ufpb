@@ -2,7 +2,7 @@ import type { Etapa } from './types'
 
 export const diagnostico = {
   eyebrow: 'Passo a passo',
-  titulo: 'Como é feito o diagnóstico',
+  titulo: 'Como a morte é confirmada',
   intro:
     'O diagnóstico de morte encefálica segue a Resolução CFM nº 2.173/2017 e é igual em todo o país. Ele é feito sempre que há suspeita — com ou sem doação.',
 

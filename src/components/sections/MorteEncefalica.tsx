@@ -5,7 +5,6 @@ import { morteEncefalica, type EstadoComparado } from '../../content/morteEncefa
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { EASE } from '../ui/entrada'
 import { Reveal } from '../ui/Reveal'
-import { Section } from '../ui/Section'
 
 /** Ícone da resposta curta: Sim / Não / parcial. */
 function IconeResposta({ curta }: { curta: string }) {
@@ -45,7 +44,7 @@ function Comparador() {
 
   return (
     <div className="rounded-[16px] border border-black/10 bg-page p-2 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.35)]">
-      <h3 className="px-4 pt-4 pb-3 text-lg font-medium tracking-[-0.02em]">{comparador.titulo}</h3>
+      <h4 className="px-4 pt-4 pb-3 text-lg font-medium tracking-[-0.02em]">{comparador.titulo}</h4>
       <div
         role="tablist"
         aria-label={comparador.rotuloAbas}
@@ -127,8 +126,10 @@ function Comparador() {
 export function MorteEncefalica() {
   const m = morteEncefalica
   return (
-    <Section id="morte-encefalica" eyebrow={m.eyebrow} titulo={m.titulo} intro={m.intro} tom="cinza">
-      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.4fr] lg:gap-12">
+    <div className="mt-16">
+      <h3 className="text-2xl font-medium tracking-[-0.03em] sm:text-3xl">{m.subtitulo}</h3>
+      <p className="mt-3 max-w-3xl text-lg leading-relaxed text-pretty text-muted">{m.intro}</p>
+      <div className="mt-8 grid gap-8 lg:grid-cols-[0.9fr_1.4fr] lg:gap-12">
         <Reveal>
           <ul className="space-y-4">
             {m.pontos.map((p, i) => (
@@ -158,13 +159,13 @@ export function MorteEncefalica() {
             <HeartPulse className="size-9 text-ink" />
           </span>
           <div>
-            <h3 id="coracao-titulo" className="text-2xl font-medium tracking-[-0.03em] sm:text-3xl">
+            <h4 id="coracao-titulo" className="text-2xl font-medium tracking-[-0.03em] sm:text-3xl">
               {m.coracao.titulo}
-            </h3>
+            </h4>
             <p className="mt-3 max-w-3xl text-[1.05rem] leading-relaxed text-white/85">{m.coracao.texto}</p>
           </div>
         </aside>
       </Reveal>
-    </Section>
+    </div>
   )
 }

@@ -25,7 +25,7 @@ export const site = {
     rotuloNav: 'Navegação principal',
     links: [
       { rotulo: 'Transplantes', href: '#transplantes' },
-      { rotulo: 'Morte encefálica', href: '#morte-encefalica' },
+      { rotulo: 'Quando doar', href: '#quando-doar' },
       { rotulo: 'Doação', href: '#doacao' },
       { rotulo: 'Família', href: '#familia' },
       { rotulo: 'Mitos', href: '#mitos' },
