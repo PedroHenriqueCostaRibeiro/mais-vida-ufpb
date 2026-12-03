@@ -1,6 +1,12 @@
-import { useId, useRef, type KeyboardEvent } from 'react'
+import { useRef, type KeyboardEvent } from 'react'
+
+/** Ids derivados do idBase: o consumidor põe id={painelId(idBase)} e aria-labelledby={abaId(idBase, valor)} no painel ativo. */
+export const abaId = (idBase: string, id: string) => `${idBase}-aba-${id}`
+export const painelId = (idBase: string) => `${idBase}-painel`
 
 type Props<T extends string> = {
+  /** Base dos ids (ex.: useId() do consumidor). */
+  idBase: string
   label: string
   options: { id: T; label: string }[]
   value: T
@@ -8,8 +14,7 @@ type Props<T extends string> = {
 }
 
 /** Pílulas exclusivas como abas (role tablist), com setas ←/→ e tabindex móvel. */
-export function SegmentedToggle<T extends string>({ label, options, value, onChange }: Props<T>) {
-  const base = useId()
+export function SegmentedToggle<T extends string>({ idBase, label, options, value, onChange }: Props<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([])
 
   function aoTeclar(e: KeyboardEvent, i: number) {
@@ -38,7 +43,8 @@ export function SegmentedToggle<T extends string>({ label, options, value, onCha
             ref={(el) => {
               refs.current[i] = el
             }}
-            id={`${base}-${o.id}`}
+            id={abaId(idBase, o.id)}
+            aria-controls={ativo ? painelId(idBase) : undefined}
             type="button"
             role="tab"
             aria-selected={ativo}

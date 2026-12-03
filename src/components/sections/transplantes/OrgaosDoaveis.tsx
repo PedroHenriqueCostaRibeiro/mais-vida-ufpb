@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { DONATABLE_COPY, ORGANS, ORGAN_GROUP_LABELS } from '../../../content/mv/organs'
 import type { DonatableId } from '../../../content/mv/types'
 import { OrganIcon } from '../../ui/OrganIcon'
 import { Reveal } from '../../ui/Reveal'
-import { SegmentedToggle } from '../../ui/SegmentedToggle'
+import { SegmentedToggle, abaId, painelId } from '../../ui/SegmentedToggle'
 import { Subsecao } from '../../ui/Subsecao'
 
 type Kind = (typeof ORGANS)[number]['kind']
@@ -13,6 +13,7 @@ const ITENS = (kind: Kind) => ORGANS.filter((o) => o.kind === kind)
 
 /** "O que pode ser doado?": grupos Órgãos/Tecidos, chips com aria-pressed e detalhe do escolhido. */
 export function OrgaosDoaveis() {
+  const idBase = useId()
   const [grupo, setGrupo] = useState<Kind>('orgao')
   const [escolhidos, setEscolhidos] = useState<Record<Kind, DonatableId>>({
     orgao: ITENS('orgao')[0].id,
@@ -28,13 +29,14 @@ export function OrgaosDoaveis() {
       </p>
       <div>
         <SegmentedToggle
+          idBase={idBase}
           label={DONATABLE_COPY.tabsLabel}
           options={KINDS.map((k) => ({ id: k, label: DONATABLE_COPY.tabs[k] }))}
           value={grupo}
           onChange={setGrupo}
         />
       </div>
-      <div role="tabpanel" aria-label={DONATABLE_COPY.tabs[grupo]} className="mt-6 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+      <div role="tabpanel" id={painelId(idBase)} aria-labelledby={abaId(idBase, grupo)} className="mt-6 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <p className="text-sm font-semibold tracking-[0.08em] text-muted uppercase">{ORGAN_GROUP_LABELS[grupo]}</p>
           <div role="group" aria-label={ORGAN_GROUP_LABELS[grupo]} className="mt-3 flex flex-wrap gap-2.5">

@@ -49,12 +49,29 @@ describe('BlocoTransplantes', () => {
   })
 })
 
+describe('abas e painel', () => {
+  it('aria-controls da aba ativa e aria-labelledby do painel se correspondem', async () => {
+    render(<BlocoTransplantes />)
+    for (const nome of ['Doador vivo', 'Doador falecido']) {
+      await userEvent.click(screen.getByRole('tab', { name: nome }))
+      const aba = screen.getByRole('tab', { name: nome })
+      const painel = screen.getByRole('tabpanel', { name: nome })
+      expect(aba.getAttribute('aria-controls')).toBe(painel.id)
+      expect(painel.getAttribute('aria-labelledby')).toBe(aba.id)
+      expect(painel).toHaveAttribute('tabindex', '0')
+      const outra = screen.getAllByRole('tab', { name: /Doador/ }).find((t) => t !== aba)!
+      expect(outra).not.toHaveAttribute('aria-controls')
+    }
+  })
+})
+
 describe('SegmentedToggle', () => {
   it('responde às setas', async () => {
     const mudou: string[] = []
     function Caso() {
       return (
         <SegmentedToggle
+          idBase="t"
           label="Escolha"
           options={[
             { id: 'a', label: 'A' },
