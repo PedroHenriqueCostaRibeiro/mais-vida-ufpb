@@ -16,6 +16,7 @@ const ASPECTO_PAINEL = 436.5 / 429.5
 const AJUSTES = {
   pessoa: { aspecto: ASPECTO_PAINEL, focoX: 0.575 },
   flor: { aspecto: ASPECTO_PAINEL, focoX: 0.5 },
+  rim: { aspecto: ASPECTO_PAINEL, focoX: 0.56 },
 }
 
 mkdirSync(DESTINO, { recursive: true })

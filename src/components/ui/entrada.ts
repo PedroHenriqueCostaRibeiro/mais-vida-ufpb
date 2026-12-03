@@ -1,6 +1,5 @@
 // Linha do tempo da entrada da página (segundos). Desligada com movimento reduzido.
 export const ENTRADA = {
-  barra: 0.05,
   logo: 0.12,
   links: 0.2,
   passoLinks: 0.055,

@@ -51,15 +51,13 @@ export function useLenis(): void {
       const link = (e.target as Element | null)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null
       if (!link) return
       const hash = link.getAttribute('href') ?? ''
-      const alvo = hash === '#inicio' ? document.body : alvoDoHash(hash)
+      const alvo = alvoDoHash(hash)
       if (!alvo) return
       e.preventDefault()
-      lenis.scrollTo(hash === '#inicio' ? 0 : alvo, {
-        offset: 0,
-        onComplete: () => {
-          if (alvo !== document.body) focar(alvo)
-        },
-      })
+      // O foco vai já para o destino (sem rolar): o onComplete do Lenis não dispara quando
+      // não há o que rolar (ex.: "Pular para o conteúdo" no topo), e o teclado ficaria para trás.
+      focar(alvo)
+      lenis.scrollTo(hash === '#inicio' ? 0 : alvo, { offset: 0 })
       if (window.location.hash !== hash) history.pushState(null, '', hash)
     }
 

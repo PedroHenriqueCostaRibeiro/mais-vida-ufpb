@@ -14,15 +14,10 @@ export const site = {
 
   pularConteudo: 'Pular para o conteúdo',
 
-  faixa: {
-    selo: 'Portal educativo · Mais Vida',
-    instituicao: 'Universidade Federal da Paraíba',
-    emParceria: 'em parceria com',
-    local: 'Disciplina de Nefrologia · Centro de Ciências Médicas (CCM/UFPB) — João Pessoa, Paraíba',
+  instituicoes: {
+    eyebrow: 'Realização',
+    titulo: 'Instituições responsáveis',
     rotuloLogos: 'Logos das instituições',
-    criadores: 'Criadores do projeto',
-    vinculo: 'Acadêmicos de Medicina · UFPB',
-    orientacao: 'Orientação',
   },
 
   menu: {
@@ -43,11 +38,9 @@ export const site = {
   },
 
   hero: {
-    selo: HERO.badge,
     titulo: [HERO.title.slice(0, DESTAQUE_INICIO).trim(), HERO.titleHighlight] as const,
     subtitulo: HERO.subtitle,
     cta: { rotulo: HERO_ACTIONS.primary.label, href: HERO_ACTIONS.primary.to } satisfies Link,
-    ouvir: HERO_ACTIONS.listen,
     numeros: HERO.numbers,
     rotuloNumeros: 'Números do cenário',
     rotuloPaineis: 'Destaques',
@@ -55,7 +48,7 @@ export const site = {
     ponto: 'Destaque {n} de {total}',
     painelPessoa: {
       chip: 'Vida que continua',
-      alt: 'Mulher idosa sorrindo, de cardigã rosa, numa sala de estar colorida',
+      alt: 'Mão segurando um modelo anatômico de rim, cortado ao meio para mostrar o interior',
     },
     painelDados: {
       titulo: 'Transplantes de rim em 2025',
@@ -80,6 +73,7 @@ export const site = {
     aumentar: 'Aumentar fonte',
     progresso: 'Progresso de leitura',
     ouvirResumo: 'Ouvir resumo',
+    ouvirCurto: 'Ouvir',
   },
 
   rodape: {

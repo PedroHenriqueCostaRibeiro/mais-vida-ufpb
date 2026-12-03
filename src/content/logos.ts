@@ -1,4 +1,4 @@
-import logoNefrologia from '../assets/logos/nefrologia.webp'
+import logoCcm from '../assets/logos/ccm.webp'
 import logoSbnPb from '../assets/logos/sbn-pb.webp'
 import logoUfpb from '../assets/logos/ufpb.webp'
 
@@ -13,7 +13,7 @@ export type Logo = {
   legenda?: { texto: string; posicao: 'lado' | 'abaixo' }
 }
 
-// Um espaço por instituição, na ordem do site dos alunos.
+// Um espaço por instituição, mostrados no fim do bloco "Sobre" (components/sections/sobre/Instituicoes.tsx).
 // Os originais ficam em assets-originais/logos/ e passam por scripts/otimizar-logos.mjs.
 export const logos: Logo[] = [
   {
@@ -23,12 +23,6 @@ export const logos: Logo[] = [
     src: logoUfpb,
     legenda: { texto: 'UFPB', posicao: 'lado' },
   },
-  {
-    id: 'nefrologia',
-    sigla: 'Disciplina de Nefrologia',
-    alt: 'Logo da Disciplina de Nefrologia (CCM/UFPB)',
-    src: logoNefrologia,
-    legenda: { texto: 'Disciplina de Nefrologia · UFPB', posicao: 'abaixo' },
-  },
+  { id: 'ccm', sigla: 'CCM/UFPB', alt: 'Logo do Centro de Ciências Médicas da UFPB (CCM)', src: logoCcm },
   { id: 'sbn-pb', sigla: 'SBN-PB', alt: 'Logo da Sociedade Paraibana de Nefrologia', src: logoSbnPb },
 ]

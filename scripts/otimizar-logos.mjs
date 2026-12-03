@@ -1,5 +1,5 @@
 // Otimiza as logos das instituições (assets-originais/logos/, fora do git) para src/assets/logos/*.webp.
-// Corta as bordas vazias, tira o fundo liso da logo da Disciplina (que veio em JPEG, sem transparência)
+// Corta as bordas vazias, tira o fundo liso das logos marcadas com `tirarFundo` (JPEG sem transparência)
 // e limita a altura a 200px, o dobro do espaço do cartão.
 // Uso: node scripts/otimizar-logos.mjs
 import { mkdirSync, statSync } from 'node:fs'
@@ -12,7 +12,7 @@ const ALTURA_MAX = 200
 
 const LOGOS = [
   { arquivo: 'logoufpb.png', saida: 'ufpb' },
-  { arquivo: 'logo-disciplina.jpeg', saida: 'nefrologia', tirarFundo: true },
+  { arquivo: 'ccm.webp', saida: 'ccm' },
   { arquivo: 'sbnpb.png', saida: 'sbn-pb' },
 ]
 

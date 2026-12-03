@@ -6,6 +6,7 @@ import { Reveal } from '../../ui/Reveal'
 import { Section } from '../../ui/Section'
 import { Avaliacao } from './Avaliacao'
 import { Equipe } from './Equipe'
+import { Instituicoes } from './Instituicoes'
 import { PlanoValidacao } from './PlanoValidacao'
 import { Referencias } from './Referencias'
 
@@ -51,6 +52,8 @@ export function BlocoSobre() {
         <Reveal>
           <p className="max-w-3xl text-[0.9rem] text-muted">{sobreElio.creditosFotos}</p>
         </Reveal>
+
+        <Instituicoes />
       </div>
     </Section>
   )

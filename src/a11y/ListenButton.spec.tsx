@@ -39,6 +39,16 @@ describe('ListenButton', () => {
     expect(screen.queryByRole('button', { name: 'Ouvir' })).toBeNull()
   })
 
+  it('com rótulo curto, mostra os dois textos (um por largura de tela) e mantém o nome completo', async () => {
+    instalarFala()
+    render(<ListenButton text="Olá" label="Ouvir resumo" rotuloCurto="Ouvir" />)
+    const botao = screen.getByRole('button', { name: 'Ouvir resumo' })
+    expect(within(botao).getByText('Ouvir')).toHaveClass('sm:hidden')
+    expect(within(botao).getByText('Ouvir resumo')).toHaveClass('max-sm:hidden')
+    await userEvent.click(botao)
+    expect(screen.getByRole('button', { name: 'Parar' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
   it('fala em pt-BR o texto dado', async () => {
     const { speak } = instalarFala()
     render(<ListenButton text="Olá" />)

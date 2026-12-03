@@ -4,7 +4,6 @@ import { STATS } from './stats'
 import type { SectionCopy, StatId } from './types'
 
 export const HERO = {
-  badge: 'Informação segura, humana e acessível',
   title: 'Uma decisão em vida pode transformar até 8 vidas.',
   titleHighlight: 'transformar até 8 vidas.',
   // REVISAR (feedback 2026-12):
@@ -18,10 +17,9 @@ export const HERO = {
   ],
 } as const
 
-/** Chamada do hero (rótulo + rota). "Ouvir" lê o SITE_SUMMARY (o da barra se chama "Ouvir resumo"). */
+/** Chamada do hero (rótulo + rota). */
 export const HERO_ACTIONS = {
   primary: { label: 'Começar', to: '#transplantes' },
-  listen: 'Ouvir',
 } as const
 
 /** Constelação das 8 vidas (ilustração do hero). */

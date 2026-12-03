@@ -1,4 +1,5 @@
-import fotoPadrao from '../../assets/img/pessoa.webp'
+// Teste: modelo de rim no lugar da foto da senhora (a anterior continua em assets/img/pessoa.webp).
+import fotoPadrao from '../../assets/img/rim.webp'
 import { site } from '../../content/site'
 import { Chip } from '../ui/Chip'
 

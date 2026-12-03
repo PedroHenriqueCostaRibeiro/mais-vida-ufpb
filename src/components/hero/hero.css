@@ -575,18 +575,7 @@
   }
 }
 
-/* ---------- selo, "Ouvir" e números do texto ---------- */
-
-.hero-selo {
-  margin: 0 0 0.9rem;
-  font-size: 0.9rem;
-}
-
-.hero-ouvir {
-  position: relative;
-  z-index: 1;
-  margin-top: 0.8rem;
-}
+/* ---------- números do texto ---------- */
 
 .hero-numeros {
   position: relative;

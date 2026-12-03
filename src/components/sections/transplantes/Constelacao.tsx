@@ -1,8 +1,9 @@
-import { User } from 'lucide-react'
 import { motion, type TargetAndTransition } from 'motion/react'
 import { LIVES_CONSTELLATION } from '../../../content/mv/home'
 import { LIVES_PER_DONOR } from '../../../content/mv/organs'
+import type { DonatableId } from '../../../content/mv/types'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
+import { OrganIcon } from '../../ui/OrganIcon'
 import { PixelHeart } from '../../ui/PixelHeart'
 import { Reveal } from '../../ui/Reveal'
 
@@ -12,6 +13,16 @@ const RAIO_INICIO = 13
 const RAIO_FIM = 28
 const PONTOS = 6
 const PASSO = 0.28
+
+/** Ícone de cada órgão da constelação (os mesmos de "O que pode ser doado"). */
+const ICONE: Record<(typeof LIVES_PER_DONOR)[number], DonatableId> = {
+  Rim: 'rins',
+  'Fígado': 'figado',
+  'Coração': 'coracao',
+  'Pulmão': 'pulmoes',
+  'Pâncreas': 'pancreas',
+  Intestino: 'intestino',
+}
 
 const arred = (n: number) => Math.round(n * 100) / 100
 
@@ -32,8 +43,9 @@ export function Constelacao() {
 
   return (
     <Reveal>
-      <figure role="img" aria-label={LIVES_CONSTELLATION.label} className="mx-auto max-w-xl min-w-0">
-        <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-md">
+      {/* role="img" fica no desenho, não na <figure>: assim a legenda continua acessível */}
+      <figure className="mx-auto max-w-xl min-w-0">
+        <div role="img" aria-label={LIVES_CONSTELLATION.label} className="relative mx-auto aspect-square w-full max-w-md">
           <motion.div
             {...anima(0, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1 })}
             className="absolute top-1/2 left-1/2 w-[18%] -translate-x-1/2 -translate-y-1/2 text-coral"
@@ -59,7 +71,7 @@ export function Constelacao() {
               style={{ left: `${p.x}%`, top: `${p.y}%` }}
             >
               <span className="flex size-11 items-center justify-center rounded-full border border-violet/30 bg-lavender-2 text-violet-text">
-                <User className="size-5" />
+                <OrganIcon id={ICONE[p.orgao]} className="size-5" />
               </span>
               <span className="text-sm font-medium text-ink">{p.orgao}</span>
             </motion.div>

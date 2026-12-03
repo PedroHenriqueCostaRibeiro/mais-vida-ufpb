@@ -1,11 +1,8 @@
 import { motion } from 'motion/react'
-import { ListenButton } from '../../a11y/ListenButton'
-import { SITE_SUMMARY } from '../../content/mv/site'
 import { STATS } from '../../content/mv/stats'
 import { site } from '../../content/site'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { EASE, ENTRADA } from '../ui/entrada'
-import { Chip } from '../ui/Chip'
 import { ContadorValor } from '../ui/ContadorValor'
 import { GlassButton } from '../ui/GlassButton'
 import { PanelStrip } from './PanelStrip'
@@ -32,10 +29,6 @@ export function Hero({ fotoPessoa, fotoFlor }: Props) {
     <section className="hero" aria-labelledby="hero-titulo">
       <div className="hero-prancheta">
         <div className="hero-texto">
-          <motion.p className="hero-selo" {...sobe(ENTRADA.titulo - 0.1, 8)}>
-            <Chip>{h.selo}</Chip>
-          </motion.p>
-
           <h1 id="hero-titulo" className="hero-titulo">
             {h.titulo.map((linha, i) => (
               <span key={linha} className="hero-linha">
@@ -75,10 +68,6 @@ export function Hero({ fotoPessoa, fotoFlor }: Props) {
               </GlassButton>
             </motion.div>
           </div>
-
-          <motion.div className="hero-ouvir" {...sobe(ENTRADA.botao + 0.2, 8)}>
-            <ListenButton text={SITE_SUMMARY} label={h.ouvir} />
-          </motion.div>
         </div>
 
         <PanelStrip fotoPessoa={fotoPessoa} fotoFlor={fotoFlor} />

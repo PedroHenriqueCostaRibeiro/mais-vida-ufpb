@@ -1,5 +1,5 @@
 import { equipe } from '../../../content/equipe'
-import { TEAM_AFFILIATION, TEAM_SECTION } from '../../../content/mv/team'
+import { TEAM_SECTION } from '../../../content/mv/team'
 import { Reveal } from '../../ui/Reveal'
 import { Subsecao } from '../../ui/Subsecao'
 
@@ -22,8 +22,6 @@ export function Equipe() {
               {a.nome.charAt(0)}
             </span>
             <h4 className="mt-4 text-xl font-medium tracking-[-0.02em]">{a.nome}</h4>
-            <p className="mt-2 leading-relaxed text-pretty">{a.papel}</p>
-            <p className="mt-3 text-sm text-muted">{TEAM_AFFILIATION}</p>
           </Reveal>
         ))}
       </ul>

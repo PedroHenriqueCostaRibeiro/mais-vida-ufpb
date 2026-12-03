@@ -33,11 +33,12 @@ describe('Hero com o texto novo', () => {
     expect(destaque.className).toMatch(/text-coral/)
   })
 
-  it('tem Começar para #transplantes e o botão Ouvir', () => {
+  it('tem Começar para #transplantes, sem selo nem botão Ouvir', () => {
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak() {}, cancel() {} } })
     render(<Hero />)
     expect(screen.getByRole('link', { name: HERO_ACTIONS.primary.label })).toHaveAttribute('href', '#transplantes')
-    expect(screen.getByRole('button', { name: HERO_ACTIONS.listen })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Ouvir' })).toBeNull()
+    expect(screen.queryByText('Informação segura, humana e acessível')).toBeNull()
     Reflect.deleteProperty(window, 'speechSynthesis')
   })
 

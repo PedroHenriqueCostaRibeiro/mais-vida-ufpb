@@ -20,14 +20,14 @@ describe('BlocoSobre', () => {
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(1)
   })
 
-  it('equipe com papéis de equipe.alunos', () => {
+  it('equipe mostra só o nome de cada aluno', () => {
     render(<BlocoSobre />)
     expect(equipe.alunos).toHaveLength(6)
     for (const a of equipe.alunos) {
       expect(screen.getByText(a.nome)).toBeInTheDocument()
-      expect(screen.getAllByText(a.papel).length).toBeGreaterThan(0)
     }
-    expect(screen.getByText('Resolução CFM & Legislação SNT/SUS')).toBeInTheDocument()
+    expect(screen.queryByText('Resolução CFM & Legislação SNT/SUS')).toBeNull()
+    expect(screen.queryByText(/Acadêmico\(a\) de Medicina/)).toBeNull()
     expect(screen.queryByText(/Orientador/i)).toBeNull()
   })
 

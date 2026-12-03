@@ -9,14 +9,16 @@ afterEach(() => {
 })
 
 describe('FontControls', () => {
-  it('aumenta até 125% e não passa disso', async () => {
+  it('aumenta até 150% e não passa disso', async () => {
     const user = userEvent.setup()
     render(<FontControls />)
     const aumentar = screen.getByRole('button', { name: 'Aumentar fonte' })
     await user.click(aumentar)
     await user.click(aumentar)
     await user.click(aumentar)
-    expect(document.documentElement.style.fontSize).toBe('125%')
+    await user.click(aumentar)
+    expect(document.documentElement.style.fontSize).toBe('150%')
+    expect(document.documentElement).toHaveAttribute('data-fonte-grande')
     expect(aumentar).toBeDisabled()
   })
 
@@ -26,6 +28,7 @@ describe('FontControls', () => {
     const diminuir = screen.getByRole('button', { name: 'Diminuir fonte' })
     for (let i = 0; i < 5; i++) await user.click(diminuir)
     expect(document.documentElement.style.fontSize).toBe('87.5%')
+    expect(document.documentElement).not.toHaveAttribute('data-fonte-grande')
   })
 
   it('lembra o tamanho escolhido', async () => {
@@ -52,7 +55,7 @@ describe('FontControls', () => {
     unmount()
     render(<FontControls />)
     expect(document.documentElement.style.fontSize).toBe('125%')
-    expect(screen.getByRole('button', { name: 'Aumentar fonte' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Aumentar fonte' })).not.toBeDisabled()
   })
 
   it('funciona em memória quando o localStorage lança erro', async () => {

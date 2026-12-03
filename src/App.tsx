@@ -1,5 +1,4 @@
 import { Hero } from './components/hero/Hero'
-import { FaixaInstitucional } from './components/layout/FaixaInstitucional'
 import { Footer } from './components/layout/Footer'
 import { Nav } from './components/layout/Nav'
 import { ProgressBar } from './components/layout/ProgressBar'
@@ -25,17 +24,15 @@ export default function App() {
     <>
       <a
         href="#conteudo"
-        className="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-[60] rounded-full bg-ink font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3"
       >
         {site.pularConteudo}
       </a>
       <ProgressBar />
-      {/* o menu vem primeiro e fica sempre no topo (sticky); a seção institucional rola embaixo dele */}
+      {/* o menu vem primeiro e fica sempre no topo (sticky) */}
       <Nav />
-      <div id="inicio">
-        <FaixaInstitucional />
-      </div>
-      <div className="overflow-x-clip">
+      {/* #inicio: alvo de "voltar ao início" no menu e no rodapé */}
+      <div id="inicio" className="overflow-x-clip outline-none">
         {/* blocos na ordem da spec docs/superpowers/specs/2026-12-03-conteudo-mais-vida-02-design.md */}
         <main id="conteudo" tabIndex={-1} className="outline-none">
           <Hero />

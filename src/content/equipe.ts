@@ -1,6 +1,6 @@
-export type Integrante = { nome: string; papel: string }
+export type Integrante = { nome: string }
 
-// Fonte única da equipe: faixa institucional e "Quem somos" leem daqui.
+// Fonte única da equipe: "Quem somos" lê daqui.
 export const equipe: {
   instituicoes: string[]
   parceiro: string
@@ -11,11 +11,11 @@ export const equipe: {
   parceiro: 'Sociedade Paraibana de Nefrologia',
   orientador: null,
   alunos: [
-    { nome: 'Luiz Otávio Chaves Silva', papel: 'Coordenação Clínica & Conteúdo Médico' },
-    { nome: 'Ryan Lucas de Oliveira Fernandes', papel: 'Resolução CFM & Legislação SNT/SUS' },
-    { nome: 'Carlos Emanuel da Silva Gomes', papel: 'Nefrologia & Saúde Renal (DRC e Transplante)' },
-    { nome: 'Raylan Magalhães Maia', papel: 'Humanização, Relatos & Tira-Dúvidas' },
-    { nome: 'Elio Ribeiro de Moraes Filho', papel: 'Acessibilidade, Libras & Roteiro Audiovisual' },
-    { nome: 'Gabriel Braz dos Santos', papel: 'Desenvolvimento Digital & Validação Leiga' },
+    { nome: 'Luiz Otávio Chaves Silva' },
+    { nome: 'Ryan Lucas de Oliveira Fernandes' },
+    { nome: 'Carlos Emanuel da Silva Gomes' },
+    { nome: 'Raylan Magalhães Maia' },
+    { nome: 'Elio Ribeiro de Moraes Filho' },
+    { nome: 'Gabriel Braz dos Santos' },
   ],
 }
