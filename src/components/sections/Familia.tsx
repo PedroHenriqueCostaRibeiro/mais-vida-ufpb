@@ -1,4 +1,4 @@
-import { ExternalLink, Feather, MessageCircleHeart, Scale, ShieldCheck, Sun } from 'lucide-react'
+import { Feather, MessageCircleHeart, Scale, Sun } from 'lucide-react'
 import { motion } from 'motion/react'
 import { familia } from '../../content/familia'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
@@ -74,55 +74,20 @@ export function Familia() {
         <GeradorMensagem />
       </Reveal>
 
-      <div className="mt-10 grid gap-3 lg:grid-cols-2">
-        <Reveal>
-          <article aria-labelledby="aedo-titulo" className="flex h-full flex-col rounded-[16px] bg-ink p-7 text-white sm:p-9">
-            <span aria-hidden="true" className="grid size-11 place-items-center rounded-[12px] bg-violet">
-              <ShieldCheck className="size-6" />
-            </span>
-            <h3 id="aedo-titulo" className="mt-5 text-2xl font-medium tracking-[-0.03em]">
-              {f.aedo.titulo}
-            </h3>
-            <p className="mt-1 text-white/75">{f.aedo.subtitulo}</p>
-            <ul className="mt-5 space-y-2.5">
-              {f.aedo.itens.map((t) => (
-                <li key={t} className="flex gap-3 leading-relaxed text-white/90">
-                  <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 bg-coral" />
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-7">
-              <a
-                href={f.aedo.link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-page px-5 font-medium text-ink transition-colors hover:bg-white/90"
-              >
-                {f.aedo.link.rotulo}
-                <ExternalLink aria-hidden="true" className="size-4" />
-                <span className="sr-only"> {f.aedo.linkAviso}</span>
-              </a>
-              <span className="text-[0.8rem] text-white/70">{f.aedo.norma}</span>
-            </div>
-          </article>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <aside
-            aria-labelledby="legitimo-titulo"
-            className="flex h-full flex-col justify-center rounded-[16px] border-2 border-violet-text/30 bg-linear-to-br from-lavender-1 to-page p-7 sm:p-9"
-          >
-            <span aria-hidden="true" className="grid size-11 place-items-center rounded-[12px] bg-lavender-2 text-violet-text">
-              <Scale className="size-6" />
-            </span>
-            <h3 id="legitimo-titulo" className="mt-5 text-2xl font-medium tracking-[-0.03em]">
-              {f.legitimo.titulo}
-            </h3>
-            <p className="mt-3 text-[1.05rem] leading-relaxed text-ink">{f.legitimo.texto}</p>
-          </aside>
-        </Reveal>
-      </div>
+      <Reveal className="mt-10">
+        <aside
+          aria-labelledby="legitimo-titulo"
+          className="flex flex-col justify-center rounded-[16px] border-2 border-violet-text/30 bg-linear-to-br from-lavender-1 to-page p-7 sm:p-9"
+        >
+          <span aria-hidden="true" className="grid size-11 place-items-center rounded-[12px] bg-lavender-2 text-violet-text">
+            <Scale className="size-6" />
+          </span>
+          <h3 id="legitimo-titulo" className="mt-5 text-2xl font-medium tracking-[-0.03em]">
+            {f.legitimo.titulo}
+          </h3>
+          <p className="mt-3 text-[1.05rem] leading-relaxed text-ink">{f.legitimo.texto}</p>
+        </aside>
+      </Reveal>
 
       <Reveal className="mt-10">
         <Funil />

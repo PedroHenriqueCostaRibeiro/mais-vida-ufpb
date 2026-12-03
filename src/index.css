@@ -86,3 +86,34 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Termo de Consentimento: a folha de impressão fica oculta na tela e é a única coisa impressa */
+#termo-impressao {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  body > *:not(#termo-impressao) {
+    display: none !important;
+  }
+
+  #termo-impressao {
+    display: block;
+    color: #000;
+  }
+
+  /* o article já usa print:p-0 e 11pt; os títulos e legendas menores escalam em pt também */
+  #termo-impressao h4 {
+    font-size: 13pt;
+  }
+
+  #termo-impressao article .text-xs,
+  #termo-impressao article .text-sm {
+    font-size: 9.5pt;
+  }
+}

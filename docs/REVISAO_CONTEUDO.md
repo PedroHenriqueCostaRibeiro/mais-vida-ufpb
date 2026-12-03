@@ -15,9 +15,9 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
 ## Pendências que dependem de vocês (prazo 02/12, 12h)
 
 - [ ] Nome do(a) professor(a) orientador(a): Correção:
-- [ ] Nomes dos 6 alunos, na ordem desejada: Correção:
+- [ ] Nomes e papéis dos 6 alunos: já preenchidos a partir do site dos próprios alunos (`equipe.ts`). Confirmar a ordem e o papel de cada um: Correção:
 - [ ] Contato do projeto (e-mail ou Instagram) para o rodapé de "Quem somos": Correção:
-- [ ] Nome formal do parceiro — hoje: "SBN – Regional Paraíba (SBN-PB)": Correção:
+- [ ] Nome formal do parceiro: "Sociedade Paraibana de Nefrologia" (site dos alunos) ou "SBN – Regional Paraíba (SBN-PB)" (hoje no site)? Correção:
 - [ ] Logos oficiais da UFPB e da SBN-PB, com autorização de uso (sem eles, os créditos ficam só em texto): Correção:
 - [ ] Ok para a identidade visual coral (no lugar do verde-azulado do protótipo): Correção:
 
@@ -53,7 +53,7 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
 - [ ] Paraíba: 132 pessoas na fila do rim — fonte: RBT/ABTO, dez/2025
   Correção:
 
-## 3. O que é morte encefálica (`morteEncefalica.ts`)
+## 3. O que é morte encefálica, dentro de "Quando um órgão pode ser doado?" (`morteEncefalica.ts`; a seção em si está em `quandoDoar.ts`, ver seção 13)
 
 - [ ] Morte encefálica é a parada completa e irreversível de todas as funções do encéfalo (cérebro + tronco encefálico) — fonte: Resolução CFM nº 2.173/2017
   Correção:
@@ -70,7 +70,7 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
 - [ ] Por que o coração ainda bate: o coração tem "marcapasso" próprio; com aparelhos pode bater por um tempo; sem eles, também para — fonte: a definir pelos alunos
   Correção:
 
-## 4. Como é feito o diagnóstico (`diagnostico.ts`)
+## 4. Como a morte é confirmada (`diagnostico.ts`; antes "Como é feito o diagnóstico")
 
 - [ ] O diagnóstico é igual em todo o país e é feito sempre que há suspeita, com ou sem doação — fonte: Resolução CFM nº 2.173/2017
   Correção:
@@ -91,7 +91,7 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
 - [ ] A doação só é conversada depois que o diagnóstico termina e é comunicado à família — fonte: Resolução CFM nº 2.173/2017; Decreto 9.175/2017
   Correção:
 
-## 5. Doação de órgãos (`doacao.ts`)
+## 5. O que pode ser transplantado e como funciona no Brasil (`transplantes.ts` e `comoSerDoador.ts`; antes "Doação de órgãos", `doacao.ts`)
 
 - [ ] Órgãos que podem ser doados: rins, fígado, coração, pulmões, pâncreas, intestino — fonte: Ministério da Saúde/SNT, tipos de doador
   Correção:
@@ -108,8 +108,6 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
 - [ ] O corpo é recomposto e entregue à família; o velório acontece normalmente — fonte: Lei 9.434/1997, art. 8º
   Correção:
 - [ ] A família não paga nada e não recebe pagamento — fonte: Lei 9.434/1997
-  Correção:
-- [ ] Em vida: um rim, parte do fígado, parte do pulmão ou medula óssea; para cônjuge, companheiro(a) ou parentes até o 4º grau; para outras pessoas, só com autorização judicial (medula óssea é exceção) — fonte: Lei 9.434/1997, art. 9º; Decreto 9.175/2017
   Correção:
 
 ## 6. Transplante renal (`rim.ts`)
@@ -137,7 +135,7 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
   Correção:
 - [ ] Textos das 3 mensagens prontas ("quero ser doador(a)", "ainda estou pensando", "não quero ser doador(a)") — fonte: texto do projeto
   Correção:
-- [ ] AEDO: gratuita; em aedo.org.br ou no app e-Notariado; videochamada com tabelião; revogável a qualquer momento; não substitui a família — fonte: Provimento CNJ nº 164/2024
+- [ ] AEDO (agora em `comoSerDoador.ts`, ver seção 13): gratuita; em aedo.org.br ou no app e-Notariado; videochamada com tabelião; revogável a qualquer momento; não substitui a família — fonte: Provimento CNJ nº 164/2024
   Correção:
 - [ ] "Não doar também é uma escolha legítima" — texto da caixa — fonte: texto do projeto
   Correção:
@@ -217,4 +215,83 @@ Os 6 relatos são **ilustrativos, com nomes fictícios** (o site mostra esse avi
 - [ ] Central Estadual de Transplantes da Paraíba (SES-PB): (83) 3225-6409, transplante@ses.pb.gov.br — fonte: Ministério da Saúde/SNT, contatos
   Correção:
 - [ ] Disque Saúde 136
+  Correção:
+
+## 13. Ajustes do feedback — 02/12 (`equipe.ts`, `transplantes.ts`, `quandoDoar.ts`, `comoSerDoador.ts`, `termo.ts`)
+
+### Equipe (`equipe.ts`)
+
+- [ ] Luiz Otávio Chaves Silva — Coordenação clínica e conteúdo médico — fonte: site dos alunos
+  Correção:
+- [ ] Ryan Lucas de Oliveira Fernandes — Diagnóstico (Resolução CFM) e legislação SNT/SUS — fonte: site dos alunos
+  Correção:
+- [ ] Carlos Emanuel da Silva Gomes — Nefrologia e saúde renal (DRC e transplante) — fonte: site dos alunos
+  Correção:
+- [ ] Raylan Magalhães Maia — Humanização, relatos e dúvidas — fonte: site dos alunos
+  Correção:
+- [ ] Elio Ribeiro de Moraes Filho — Acessibilidade, Libras e roteiro audiovisual — fonte: site dos alunos
+  Correção:
+- [ ] Gabriel Braz dos Santos — Desenvolvimento digital e validação leiga — fonte: site dos alunos
+  Correção:
+
+### O que é um transplante (`transplantes.ts`)
+
+- [ ] Transplante é a cirurgia que troca um órgão ou tecido doente por um saudável, vindo de um doador; para muitas doenças graves, é o tratamento que devolve saúde e tempo de vida — fonte: texto do projeto
+  Correção:
+- [ ] Cartão "Sair da diálise": com um rim novo, muitas pessoas deixam as sessões de diálise e ganham tempo livre — fonte: KDIGO / texto do projeto
+  Correção:
+- [ ] Cartão "Voltar a enxergar": uma córnea doada pode devolver a visão a quem a perdeu — fonte: Ministério da Saúde/SNT, tipos de doador
+  Correção:
+- [ ] Cartão "Voltar à rotina": trabalhar, estudar, viajar e cuidar da família voltam a fazer parte do dia a dia — fonte: texto do projeto
+  Correção:
+- [ ] Introdução de "Vidas transformadas": um transplante muda a rotina de quem recebe e de toda a família — fonte: texto do projeto
+  Correção:
+- [ ] Destaque "um doador pode salvar até 8 vidas" — fonte: ABTO News nº 9/2025
+  Correção:
+- [ ] Equilíbrio: o transplante também exige remédios e acompanhamento por toda a vida (com link para a comparação com a diálise) — fonte: KDIGO
+  Correção:
+
+### Quando um órgão pode ser doado? (`quandoDoar.ts`)
+
+- [ ] Introdução: a doação acontece em duas situações, em vida ou depois que a morte é confirmada por médicos, seguindo regras nacionais — fonte: Lei 9.434/1997; Decreto 9.175/2017
+  Correção:
+- [ ] Garantia (título: "Na doação após a morte, os órgãos só são retirados depois que a morte é confirmada"): na doação depois da morte, a morte é confirmada antes da retirada dos órgãos; os médicos do diagnóstico não fazem parte da equipe de transplante; a família é informada em cada etapa e pode chamar um médico de confiança — fonte: Lei 9.434/1997, art. 3º; Resolução CFM nº 2.173/2017
+  Correção:
+- [ ] Em vida: um rim, parte do fígado, parte do pulmão ou medula óssea; para cônjuge, companheiro(a) ou parentes até o 4º grau; outras pessoas só com autorização judicial (medula óssea é exceção); avaliação médica completa antes — fonte: Lei 9.434/1997, art. 9º; Decreto 9.175/2017
+  Correção:
+- [ ] Depois da morte encefálica: com todo o encéfalo parado de forma definitiva, a pessoa morreu mesmo que o coração bata com aparelhos; é quando rins, fígado e coração podem ser doados — fonte: Resolução CFM nº 2.173/2017
+  Correção:
+- [ ] ⚠ Depois que o coração para: alguns tecidos, como as córneas, ainda podem ser doados — **conferir com o médico revisor** (quais tecidos, em quanto tempo, e se o texto não dá a entender que órgãos como rins também entram) — fonte: a definir pelos alunos (Ministério da Saúde/SNT; ABTO)
+  Correção:
+
+### Como funciona no Brasil e como ser doador (`comoSerDoador.ts`)
+
+- [ ] "O Brasil tem um dos maiores sistemas públicos de transplante do mundo" — **conferir a fonte** (ABTO/Ministério da Saúde); se não houver fonte, trocar por texto sem comparação — fonte: a definir pelos alunos
+  Correção:
+- [ ] Pelo SUS, o processo é gratuito e segue regras claras — fonte: Decreto 9.175/2017
+  Correção:
+- [ ] Bloco "Público e gratuito" (`snt-sus`): o SNT, do SUS, coordena a doação e a distribuição dos órgãos; exames, cirurgia e remédios depois do transplante são pagos pelo SUS — fonte: Decreto 9.175/2017; Ministério da Saúde/SNT
+  Correção:
+- [ ] Bloco "Fila única" (`fila-unica`): quem recebe é definido pela lista única do SNT; contam compatibilidade, gravidade e tempo de espera; ninguém compra nem escolhe lugar; os critérios são técnicos e podem ser auditados — fonte: Decreto 9.175/2017
+  Correção:
+- [ ] Bloco "Quem autoriza" (`quem-autoriza`): a família autoriza (cônjuge, companheiro(a) ou parente maior de idade até o 2º grau, com 2 testemunhas); desde 2001, anotações no RG ou na CNH não valem mais — fonte: Lei 9.434/1997, art. 4º, com a redação da Lei 10.211/2001; Decreto 9.175/2017, art. 20
+  Correção:
+- [ ] Passo 1 "Decida com calma": informe-se e pense no que faz sentido; não doar também é uma escolha legítima — fonte: texto do projeto
+  Correção:
+- [ ] Passo 2 "Conte à sua família": é a família que autoriza a doação; quando ela sabe o que você quer, a decisão fica mais leve — fonte: Lei 9.434/1997, art. 4º
+  Correção:
+- [ ] Passo 3 "Se quiser, registre sua vontade": a AEDO registra a vontade em cartório, de graça; o termo é um modelo para imprimir e mostrar à família — fonte: Provimento CNJ nº 164/2024
+  Correção:
+
+### Termo de Consentimento (`termo.ts`)
+
+- [ ] Aviso (topo do termo e rodapé da folha): "Este é um modelo educativo para registrar e comunicar sua vontade à família. Ele não substitui a autorização que a família assina no hospital, que é o que a lei exige." — fonte: Lei 9.434/1997, art. 4º
+  Correção:
+- [ ] Base legal: a doação após o diagnóstico confirmado e irreversível de morte encefálica depende da autorização por escrito do cônjuge/companheiro(a) ou de parente maior de idade até o 2º grau; o documento registra a vontade em vida junto aos familiares — fonte: Lei 9.434/1997, art. 4º; Decreto 9.175/2017, art. 20
+  Correção:
+- [ ] Cláusula 1ª (Diagnóstico): a retirada só acontece depois do diagnóstico de morte encefálica (dois exames clínicos por médicos diferentes, que não fazem parte das equipes de transplante, teste de apneia e exame complementar) — fonte: Resolução CFM nº 2.173/2017
+  Correção:
+- [ ] Cláusula 2ª (Gratuidade e fila única): doação voluntária, solidária e gratuita, para pessoas inscritas na lista única do SNT/SUS, com sigilo garantido por lei — fonte: Lei 9.434/1997; Decreto 9.175/2017
+  Correção:
+- [ ] Cláusula 3ª (Cuidado com o corpo): o corpo é recomposto e entregue à família; o velório acontece normalmente — fonte: Lei 9.434/1997, art. 8º
   Correção:

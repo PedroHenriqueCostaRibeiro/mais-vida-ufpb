@@ -1,4 +1,5 @@
 import { ClipboardCheck, ExternalLink, GraduationCap, Quote } from 'lucide-react'
+import { equipe } from '../../content/equipe'
 import { quemSomos } from '../../content/quemSomos'
 import { referencias } from '../../content/referencias'
 import { PixelHeart } from '../ui/PixelHeart'
@@ -33,15 +34,16 @@ export function QuemSomos() {
           <dl className="mt-3 space-y-4">
             <div>
               <dt className="text-[0.95rem] text-muted">{q.orientador.papel}</dt>
-              <dd className="font-medium">{q.orientador.nome}</dd>
+              <dd className="font-medium">{equipe.orientador ?? q.orientador.pendente}</dd>
             </div>
             <div>
               <dt className="text-[0.95rem] text-muted">{q.alunos.papel}</dt>
               <dd>
-                <ul className="mt-1 grid gap-x-6 gap-y-1 sm:grid-cols-2">
-                  {q.alunos.nomes.map((n, i) => (
-                    <li key={i} className="font-medium">
-                      {n}
+                <ul className="mt-1 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                  {equipe.alunos.map((a) => (
+                    <li key={a.nome}>
+                      <span className="block font-medium">{a.nome}</span>
+                      <span className="block text-[0.95rem] text-muted">{a.papel}</span>
                     </li>
                   ))}
                 </ul>

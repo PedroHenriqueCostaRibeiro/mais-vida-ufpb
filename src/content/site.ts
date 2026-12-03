@@ -1,24 +1,31 @@
 import type { Link } from './types'
+import { equipe } from './equipe'
 
 // Textos gerais: barra, menu, hero, acessibilidade, créditos e rodapé.
 export const site = {
   nome: 'Mais Vida',
   descricao:
-    'Site educativo sobre morte encefálica, doação de órgãos e transplante renal, feito por acadêmicos de Medicina da UFPB com a SBN – Regional Paraíba.',
+    `Site educativo sobre transplante, doação de órgãos e morte encefálica, com foco no rim, feito por acadêmicos de Medicina da UFPB com a ${equipe.parceiro}.`,
 
   pularConteudo: 'Pular para o conteúdo',
 
-  anuncio: {
-    texto: 'Em 2025, 45% das famílias disseram não à doação. Conversar antes muda isso.',
-    link: { rotulo: 'Entenda por quê', href: '#familia' } satisfies Link,
+  faixa: {
+    selo: 'Portal educativo · Mais Vida',
+    instituicao: 'Universidade Federal da Paraíba',
+    emParceria: 'em parceria com',
+    local: 'Disciplina de Nefrologia · Centro de Ciências Médicas (CCM/UFPB) — João Pessoa, Paraíba',
+    rotuloLogos: 'Logos das instituições',
+    criadores: 'Criadores do projeto',
+    vinculo: 'Acadêmicos de Medicina · UFPB',
+    orientacao: 'Orientação',
   },
 
   menu: {
     rotuloNav: 'Navegação principal',
     links: [
-      { rotulo: 'Morte encefálica', href: '#morte-encefalica' },
-      { rotulo: 'Doação', href: '#doacao' },
-      { rotulo: 'Rim', href: '#rim' },
+      { rotulo: 'Transplantes', href: '#transplantes' },
+      { rotulo: 'Quando doar', href: '#quando-doar' },
+      { rotulo: 'Como ser doador', href: '#como-ser-doador' },
       { rotulo: 'Família', href: '#familia' },
       { rotulo: 'Mitos', href: '#mitos' },
       { rotulo: 'Quiz', href: '#quiz' },
@@ -32,17 +39,17 @@ export const site = {
   hero: {
     titulo: ['Doar órgãos começa', 'com uma conversa em família'] as const,
     subtitulo: [
-      'Informação ética e acessível sobre morte encefálica, doação e transplante —',
+      'Informação ética e acessível sobre transplante e doação de órgãos —',
       'para você decidir com calma e contar sua vontade a quem você ama.',
     ] as const,
     cta: { rotulo: 'Converse com sua família', href: '#familia' } satisfies Link,
-    secundario: { rotulo: 'Entenda a morte encefálica', href: '#morte-encefalica' } satisfies Link,
+    secundario: { rotulo: 'O que é um transplante', href: '#transplantes' } satisfies Link,
     rotuloPaineis: 'Destaques',
     rotuloPontos: 'Escolher destaque',
     ponto: 'Destaque {n} de {total}',
     painelPessoa: {
       chip: 'Vida que continua',
-      alt: 'Pessoa sorrindo, em fundo claro verde e azul',
+      alt: 'Mulher idosa sorrindo, de cardigã rosa, numa sala de estar colorida',
     },
     painelDados: {
       titulo: 'Transplantes de rim em 2025',
@@ -52,7 +59,6 @@ export const site = {
       verMais: 'Ver os números',
     },
     painelFlor: {
-      alt: 'Pétalas de flor em tom coral',
       recusaTitulo: 'Recusa familiar',
       recusaTexto: 'quase metade das famílias disse não em 2025',
       recusaFonte: 'RBT/ABTO 2025',
@@ -71,7 +77,7 @@ export const site = {
 
   rodape: {
     marca: 'Mais Vida',
-    parceiros: 'UFPB · SBN – Regional Paraíba (SBN-PB)',
+    parceiros: `UFPB · ${equipe.parceiro}`,
     contatosTitulo: 'Onde buscar informação oficial',
     contatos: [
       {
