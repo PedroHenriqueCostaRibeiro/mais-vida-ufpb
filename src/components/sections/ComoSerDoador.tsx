@@ -33,33 +33,34 @@ export function ComoSerDoador() {
         })}
       </ul>
 
-      <h3 id="passos-titulo" className="mt-12 text-sm font-semibold tracking-[0.08em] text-muted uppercase">
-        {c.passosTitulo}
-      </h3>
-      <ol aria-labelledby="passos-titulo" className="mt-3 grid gap-3 md:grid-cols-3">
-        {c.passos.map((p, i) => (
-          <Reveal as="li" key={p.id} delay={i * 0.06} className="flex flex-col rounded-[16px] bg-page p-6 sm:p-7">
-            <span
-              aria-hidden="true"
-              className="grid size-10 place-items-center rounded-full bg-coral/15 font-semibold text-coral-ink"
-            >
-              {i + 1}
-            </span>
-            <h4 className="mt-4 text-xl font-medium tracking-[-0.02em]">{p.titulo}</h4>
-            <p className="mt-2 leading-relaxed text-muted">{p.texto}</p>
-            {'link' in p && p.link ? (
-              <a
-                href={p.link.href}
-                className="mt-4 inline-flex min-h-11 items-center self-start font-medium text-violet-text underline underline-offset-4"
-              >
-                {p.link.rotulo}
-              </a>
-            ) : null}
-          </Reveal>
-        ))}
-      </ol>
-
-      <div className="mt-10 grid gap-3 lg:grid-cols-[1fr_1.6fr]">
+      <div className="mt-12 grid gap-3 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div>
+          <h3 id="passos-titulo" className="text-sm font-semibold tracking-[0.08em] text-muted uppercase">
+            {c.passosTitulo}
+          </h3>
+          <ol aria-labelledby="passos-titulo" className="mt-3 grid gap-3 md:grid-cols-3 lg:grid-cols-1">
+            {c.passos.map((p, i) => (
+              <Reveal as="li" key={p.id} delay={i * 0.06} className="flex flex-col rounded-[16px] bg-page p-6 sm:p-7">
+                <span
+                  aria-hidden="true"
+                  className="grid size-10 place-items-center rounded-full bg-coral/15 font-semibold text-coral-ink"
+                >
+                  {i + 1}
+                </span>
+                <h4 className="mt-4 text-xl font-medium tracking-[-0.02em]">{p.titulo}</h4>
+                <p className="mt-2 leading-relaxed text-muted">{p.texto}</p>
+                {'link' in p && p.link ? (
+                  <a
+                    href={p.link.href}
+                    className="mt-4 inline-flex min-h-11 items-center self-start font-medium text-violet-text underline underline-offset-4"
+                  >
+                    {p.link.rotulo}
+                  </a>
+                ) : null}
+              </Reveal>
+            ))}
+          </ol>
+        </div>
         <Reveal>
           <article aria-labelledby="aedo-titulo" className="flex h-full flex-col rounded-[16px] bg-ink p-7 text-white sm:p-9">
             <span aria-hidden="true" className="grid size-11 place-items-center rounded-[12px] bg-violet">
@@ -92,11 +93,11 @@ export function ComoSerDoador() {
             </div>
           </article>
         </Reveal>
-
-        <Reveal delay={0.08}>
-          <TermoConsentimento />
-        </Reveal>
       </div>
+
+      <Reveal className="mt-3">
+        <TermoConsentimento />
+      </Reveal>
     </Section>
   )
 }

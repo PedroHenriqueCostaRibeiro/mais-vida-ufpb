@@ -12,7 +12,7 @@ describe('QuandoDoar', () => {
 
   it('a garantia vem antes das situações', () => {
     render(<QuandoDoar />)
-    const garantia = screen.getByText('Os órgãos só são retirados depois que a morte é confirmada')
+    const garantia = screen.getByText('Na doação após a morte, os órgãos só são retirados depois que a morte é confirmada')
     expect(screen.getByText(/Lei 9\.434\/1997, art\. 3º/)).toBeInTheDocument()
     const situacoes = screen.getByText('Em vida')
     expect(garantia.compareDocumentPosition(situacoes) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()

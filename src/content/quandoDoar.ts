@@ -7,7 +7,7 @@ export const quandoDoar = {
     'Em duas situações: em vida, quando uma pessoa saudável decide doar, ou depois que a morte é confirmada por médicos, seguindo regras nacionais.',
 
   garantia: {
-    titulo: 'Os órgãos só são retirados depois que a morte é confirmada',
+    titulo: 'Na doação após a morte, os órgãos só são retirados depois que a morte é confirmada',
     texto:
       'Na doação depois da morte, a lei exige que a morte seja confirmada antes (Lei 9.434/1997, art. 3º). Os médicos que fazem o diagnóstico não fazem parte da equipe de transplante. A família é informada em cada etapa e pode chamar um médico de sua confiança.',
     link: { rotulo: 'Veja como a morte é confirmada', href: '#diagnostico' } satisfies Link,

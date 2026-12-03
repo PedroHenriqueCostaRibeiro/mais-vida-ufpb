@@ -1,8 +1,10 @@
+import { equipe } from './equipe'
+
 export const quemSomos = {
   eyebrow: 'Sobre o projeto',
   titulo: 'Quem somos',
   intro:
-    'O Mais Vida é um recurso de educação em saúde feito por acadêmicos de Medicina da Universidade Federal da Paraíba (UFPB), na Disciplina de Nefrologia do Centro de Ciências Médicas (CCM), em parceria com a SBN – Regional Paraíba (SBN-PB).',
+    `O Mais Vida é um recurso de educação em saúde feito por acadêmicos de Medicina da Universidade Federal da Paraíba (UFPB), na Disciplina de Nefrologia do Centro de Ciências Médicas (CCM), em parceria com a ${equipe.parceiro}.`,
 
   objetivo:
     'Nosso objetivo é informar com clareza e respeito, para que cada pessoa decida com calma e conte sua vontade à família — seja ela qual for.',
@@ -10,7 +12,7 @@ export const quemSomos = {
   parceirosTitulo: 'Realização',
   parceiros: [
     { id: 'ufpb', nome: 'Universidade Federal da Paraíba (UFPB)', papel: 'Disciplina de Nefrologia · CCM' },
-    { id: 'sbn-pb', papel: 'Parceria' },
+    { id: 'sbn-pb', nome: equipe.parceiro, papel: 'Parceria' },
   ],
 
   equipeTitulo: 'Equipe',

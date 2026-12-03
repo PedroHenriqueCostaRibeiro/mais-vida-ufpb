@@ -109,8 +109,6 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
   Correção:
 - [ ] A família não paga nada e não recebe pagamento — fonte: Lei 9.434/1997
   Correção:
-- [ ] Em vida: um rim, parte do fígado, parte do pulmão ou medula óssea; para cônjuge, companheiro(a) ou parentes até o 4º grau; para outras pessoas, só com autorização judicial (medula óssea é exceção) — fonte: Lei 9.434/1997, art. 9º; Decreto 9.175/2017
-  Correção:
 
 ## 6. Transplante renal (`rim.ts`)
 
@@ -137,7 +135,7 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
   Correção:
 - [ ] Textos das 3 mensagens prontas ("quero ser doador(a)", "ainda estou pensando", "não quero ser doador(a)") — fonte: texto do projeto
   Correção:
-- [ ] AEDO: gratuita; em aedo.org.br ou no app e-Notariado; videochamada com tabelião; revogável a qualquer momento; não substitui a família — fonte: Provimento CNJ nº 164/2024
+- [ ] AEDO (agora em `comoSerDoador.ts`, ver seção 13): gratuita; em aedo.org.br ou no app e-Notariado; videochamada com tabelião; revogável a qualquer momento; não substitui a família — fonte: Provimento CNJ nº 164/2024
   Correção:
 - [ ] "Não doar também é uma escolha legítima" — texto da caixa — fonte: texto do projeto
   Correção:
@@ -246,6 +244,8 @@ Os 6 relatos são **ilustrativos, com nomes fictícios** (o site mostra esse avi
   Correção:
 - [ ] Cartão "Voltar à rotina": trabalhar, estudar, viajar e cuidar da família voltam a fazer parte do dia a dia — fonte: texto do projeto
   Correção:
+- [ ] Introdução de "Vidas transformadas": um transplante muda a rotina de quem recebe e de toda a família — fonte: texto do projeto
+  Correção:
 - [ ] Destaque "um doador pode salvar até 8 vidas" — fonte: ABTO News nº 9/2025
   Correção:
 - [ ] Equilíbrio: o transplante também exige remédios e acompanhamento por toda a vida (com link para a comparação com a diálise) — fonte: KDIGO
@@ -255,7 +255,7 @@ Os 6 relatos são **ilustrativos, com nomes fictícios** (o site mostra esse avi
 
 - [ ] Introdução: a doação acontece em duas situações, em vida ou depois que a morte é confirmada por médicos, seguindo regras nacionais — fonte: Lei 9.434/1997; Decreto 9.175/2017
   Correção:
-- [ ] Garantia: na doação depois da morte, a morte é confirmada antes da retirada dos órgãos; os médicos do diagnóstico não fazem parte da equipe de transplante; a família é informada em cada etapa e pode chamar um médico de confiança — fonte: Lei 9.434/1997, art. 3º; Resolução CFM nº 2.173/2017
+- [ ] Garantia (título: "Na doação após a morte, os órgãos só são retirados depois que a morte é confirmada"): na doação depois da morte, a morte é confirmada antes da retirada dos órgãos; os médicos do diagnóstico não fazem parte da equipe de transplante; a família é informada em cada etapa e pode chamar um médico de confiança — fonte: Lei 9.434/1997, art. 3º; Resolução CFM nº 2.173/2017
   Correção:
 - [ ] Em vida: um rim, parte do fígado, parte do pulmão ou medula óssea; para cônjuge, companheiro(a) ou parentes até o 4º grau; outras pessoas só com autorização judicial (medula óssea é exceção); avaliação médica completa antes — fonte: Lei 9.434/1997, art. 9º; Decreto 9.175/2017
   Correção:
@@ -285,6 +285,8 @@ Os 6 relatos são **ilustrativos, com nomes fictícios** (o site mostra esse avi
 
 ### Termo de Consentimento (`termo.ts`)
 
+- [ ] Aviso (topo do termo e rodapé da folha): "Este é um modelo educativo para registrar e comunicar sua vontade à família. Ele não substitui a autorização que a família assina no hospital, que é o que a lei exige." — fonte: Lei 9.434/1997, art. 4º
+  Correção:
 - [ ] Base legal: a doação após o diagnóstico confirmado e irreversível de morte encefálica depende da autorização por escrito do cônjuge/companheiro(a) ou de parente maior de idade até o 2º grau; o documento registra a vontade em vida junto aos familiares — fonte: Lei 9.434/1997, art. 4º; Decreto 9.175/2017, art. 20
   Correção:
 - [ ] Cláusula 1ª (Diagnóstico): a retirada só acontece depois do diagnóstico de morte encefálica (dois exames clínicos por médicos diferentes, que não fazem parte das equipes de transplante, teste de apneia e exame complementar) — fonte: Resolução CFM nº 2.173/2017

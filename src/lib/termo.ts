@@ -23,6 +23,10 @@ export function juntarLista(itens: string[]): string {
   return `${itens.slice(0, -1).join(', ')} e ${itens[itens.length - 1]}`
 }
 
+/** Troca {chave} do modelo numa passada só: o valor digitado nunca é lido como padrão nem como outro marcador. */
+const preencher = (modelo: string, valores: Record<string, string>) =>
+  modelo.replace(/\{(\w+)\}/g, (marcador, chave: string) => valores[chave] ?? marcador)
+
 const paraMarcar = () => termo.orgaos.map((o) => '( ) ' + o.rotulo).join('  ')
 
 /** Monta o documento a partir dos modelos em src/content/termo.ts. `null` = modelo em branco. */
@@ -53,8 +57,8 @@ export function montarTermo(dados: DadosTermo | null): DocumentoTermo {
     cabecalho: [...equipe.instituicoes, 'em parceria com ' + equipe.parceiro, 'Modelo educativo'].join(' • '),
     titulo: termo.tituloDocumento,
     baseLegal: termo.baseLegal,
-    declaracao: m.declaracao.replace('{nome}', nome).replace('{linha}', LINHA).replace('{orgaos}', orgaos),
-    pedido: m.pedido.replace('{familiares}', familiares),
+    declaracao: preencher(m.declaracao, { nome, linha: LINHA, orgaos }),
+    pedido: preencher(m.pedido, { familiares }),
     clausulas: termo.clausulas,
     campos: termo.campos,
     assinaturas: termo.assinaturas,

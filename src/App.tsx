@@ -35,7 +35,7 @@ export default function App() {
       </div>
       <Nav />
       <div className="overflow-x-clip">
-        {/* 12 seções, na ordem de docs/PLANO.md (A4) */}
+        {/* 12 seções, na ordem da spec docs/superpowers/specs/2026-12-02-ajustes-feedback-alunos-design.md (§6) */}
         <main id="conteudo" tabIndex={-1} className="outline-none">
           <Hero />
           <Transplantes />

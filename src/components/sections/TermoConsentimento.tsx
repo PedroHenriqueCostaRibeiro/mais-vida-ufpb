@@ -1,5 +1,5 @@
 import { Printer } from 'lucide-react'
-import { useEffect, useId, useState } from 'react'
+import { useId, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { termo, type FamiliarTermo, type OrgaoTermo } from '../../content/termo'
 import { montarTermo, type DadosTermo, type DocumentoTermo } from '../../lib/termo'
@@ -14,7 +14,7 @@ const botao =
 
 export function FolhaTermo({ doc }: { doc: DocumentoTermo }) {
   return (
-    <article className="break-words bg-white p-6 text-[0.95rem] leading-relaxed text-black print:p-0 print:text-[11pt]">
+    <article className="[overflow-wrap:anywhere] bg-white p-6 text-[0.95rem] leading-relaxed text-black print:p-0 print:text-[11pt]">
       <p className="text-center text-xs uppercase tracking-wide">{doc.cabecalho}</p>
       <h4 className="mt-4 text-center text-lg font-bold">{doc.titulo}</h4>
       <p className="mt-4">{doc.baseLegal}</p>
@@ -50,13 +50,13 @@ export function TermoConsentimento() {
   const [familiares, setFamiliares] = useState<FamiliarTermo[]>([])
   const [modo, setModo] = useState<Modo>('preenchido')
 
-  useEffect(() => {
-    const voltar = () => setModo('preenchido')
-    window.addEventListener('afterprint', voltar)
-    return () => window.removeEventListener('afterprint', voltar)
-  }, [])
-
   const dados: DadosTermo = { nome, todos, orgaos, familiares }
+
+  // Mexer no formulário volta ao modo preenchido (não usamos o afterprint: no celular ele pode disparar cedo demais).
+  const editar = <T,>(definir: (v: T) => void) => (v: T) => {
+    setModo('preenchido')
+    definir(v)
+  }
 
   const alternar = <T,>(lista: T[], item: T) => (lista.includes(item) ? lista.filter((x) => x !== item) : [...lista, item])
 
@@ -73,7 +73,7 @@ export function TermoConsentimento() {
       </p>
       <p className="mt-3 text-muted">{termo.intro}</p>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
+      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-10">
         <form onSubmit={(e) => e.preventDefault()}>
           <label htmlFor={`${id}-nome`} className="font-medium">
             {termo.rotuloNome}
@@ -84,7 +84,7 @@ export function TermoConsentimento() {
             value={nome}
             maxLength={80}
             autoComplete="name"
-            onChange={(e) => setNome(e.target.value)}
+            onChange={(e) => editar(setNome)(e.target.value)}
             className="mt-2 block min-h-12 w-full rounded-[12px] border border-black/20 bg-page px-4 text-base focus:border-violet-text"
           />
 
@@ -92,11 +92,11 @@ export function TermoConsentimento() {
             <legend className="font-medium">{termo.rotuloOrgaos}</legend>
             <div className="mt-2 grid gap-2">
               <label className={opcao}>
-                <input type="radio" name={`${id}-todos`} checked={todos} onChange={() => setTodos(true)} className={caixa} />
+                <input type="radio" name={`${id}-todos`} checked={todos} onChange={() => editar(setTodos)(true)} className={caixa} />
                 {termo.opcaoTodos}
               </label>
               <label className={opcao}>
-                <input type="radio" name={`${id}-todos`} checked={!todos} onChange={() => setTodos(false)} className={caixa} />
+                <input type="radio" name={`${id}-todos`} checked={!todos} onChange={() => editar(setTodos)(false)} className={caixa} />
                 {termo.opcaoAlguns}
               </label>
             </div>
@@ -107,7 +107,7 @@ export function TermoConsentimento() {
                     <input
                       type="checkbox"
                       checked={orgaos.includes(o.id)}
-                      onChange={() => setOrgaos(alternar(orgaos, o.id))}
+                      onChange={() => editar(setOrgaos)(alternar(orgaos, o.id))}
                       className={caixa}
                     />
                     {o.rotulo}
@@ -125,7 +125,7 @@ export function TermoConsentimento() {
                   <input
                     type="checkbox"
                     checked={familiares.includes(f.id)}
-                    onChange={() => setFamiliares(alternar(familiares, f.id))}
+                    onChange={() => editar(setFamiliares)(alternar(familiares, f.id))}
                     className={caixa}
                   />
                   {f.rotulo}

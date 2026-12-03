@@ -60,7 +60,7 @@ describe('TermoConsentimento', () => {
     expect(impresso).toContain('Maria Silva')
   })
 
-  it('modelo em branco não leva o nome digitado; depois de imprimir volta aos dados', async () => {
+  it('modelo em branco não leva o nome digitado; mexer no formulário volta aos dados', async () => {
     const user = userEvent.setup()
     let impresso = ''
     window.print = vi.fn(() => {
@@ -71,10 +71,18 @@ describe('TermoConsentimento', () => {
     await user.click(screen.getByRole('button', { name: termo.imprimirBranco }))
     expect(impresso).not.toContain('Maria Silva')
     expect(impresso).toContain(LINHA)
+    // o afterprint não volta o modo (no celular ele pode disparar cedo); mexer no formulário volta
     act(() => {
       window.dispatchEvent(new Event('afterprint'))
     })
-    expect(document.getElementById('termo-impressao')!.textContent).toContain('Maria Silva')
+    expect(document.getElementById('termo-impressao')!.textContent).not.toContain('Maria Silva')
+    await user.type(screen.getByLabelText(termo.rotuloNome), 'x')
+    expect(document.getElementById('termo-impressao')!.textContent).toContain('Maria Silvax')
+  })
+
+  it('a folha de impressão é filha direta do body (o CSS de impressão depende disso)', () => {
+    render(<TermoConsentimento />)
+    expect(document.getElementById('termo-impressao')?.parentElement).toBe(document.body)
   })
 
   it('nada é gravado no navegador', async () => {

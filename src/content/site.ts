@@ -1,10 +1,11 @@
 import type { Link } from './types'
+import { equipe } from './equipe'
 
 // Textos gerais: barra, menu, hero, acessibilidade, créditos e rodapé.
 export const site = {
   nome: 'Mais Vida',
   descricao:
-    'Site educativo sobre transplante, doação de órgãos e morte encefálica, com foco no rim, feito por acadêmicos de Medicina da UFPB com a SBN – Regional Paraíba.',
+    `Site educativo sobre transplante, doação de órgãos e morte encefálica, com foco no rim, feito por acadêmicos de Medicina da UFPB com a ${equipe.parceiro}.`,
 
   pularConteudo: 'Pular para o conteúdo',
 
@@ -78,7 +79,7 @@ export const site = {
 
   rodape: {
     marca: 'Mais Vida',
-    parceiros: 'UFPB · SBN – Regional Paraíba (SBN-PB)',
+    parceiros: `UFPB · ${equipe.parceiro}`,
     contatosTitulo: 'Onde buscar informação oficial',
     contatos: [
       {

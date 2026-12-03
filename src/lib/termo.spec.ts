@@ -33,6 +33,10 @@ describe('termo', () => {
     expect(d.declaracao).toContain('( ) Rins')
     expect(d.declaracao).not.toMatch(/morte: \./)
   })
+  it('nome digitado é literal: não passa por padrões de replace nem por marcadores', () => {
+    const d = montarTermo({ ...base, nome: 'Ana $& {linha}' })
+    expect(d.declaracao).toContain('Eu, Ana $& {linha}, CPF')
+  })
   it('nome só com espaços vira linha', () => {
     expect(montarTermo({ ...base, nome: '   ' }).declaracao).toContain(`Eu, ${LINHA},`)
   })

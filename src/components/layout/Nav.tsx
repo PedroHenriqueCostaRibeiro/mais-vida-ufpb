@@ -90,7 +90,7 @@ export function Nav() {
           {...sobe(ENTRADA.logo)}
           href="#inicio"
           aria-label={site.menu.inicio}
-          className="flex min-h-11 items-center gap-2.5 text-[19px] font-semibold tracking-[-0.02em] text-ink"
+          className="flex min-h-11 items-center gap-2.5 whitespace-nowrap text-[19px] font-semibold tracking-[-0.02em] text-ink"
         >
           <PixelHeart className="h-[18px] w-[21px] text-coral" />
           <span>{site.nome}</span>
@@ -119,7 +119,7 @@ export function Nav() {
           <FontControls className="hidden lg:flex" />
           <a
             href={site.menu.cta.href}
-            className="hidden min-h-11 items-center rounded-full bg-[#EFEFEF] px-5 text-[15px] font-medium text-ink transition-colors hover:bg-[#E4E4E4] sm:inline-flex"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-[#EFEFEF] px-5 text-[15px] font-medium text-ink transition-colors hover:bg-[#E4E4E4] sm:inline-flex"
           >
             {site.menu.cta.rotulo}
           </a>

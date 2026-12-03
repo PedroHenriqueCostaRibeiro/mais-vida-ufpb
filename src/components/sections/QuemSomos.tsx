@@ -23,7 +23,7 @@ export function QuemSomos() {
                   {p.id === 'ufpb' ? <GraduationCap className="size-5" /> : <PixelHeart className="h-4 w-5 text-coral" />}
                 </span>
                 <span>
-                  <span className="block font-medium">{p.id === 'sbn-pb' ? equipe.parceiro : p.nome}</span>
+                  <span className="block font-medium">{p.nome}</span>
                   <span className="block text-[0.95rem] text-muted">{p.papel}</span>
                 </span>
               </li>
