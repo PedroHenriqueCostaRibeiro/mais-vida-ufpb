@@ -43,7 +43,7 @@
 
 ---
 
-### Tarefa 0: Preparar a branch
+### Task 0: Preparar a branch
 
 - [ ] **Passo 1:** confirmar que o usuário já commitou (ou mandou commitar) as mudanças pendentes da faixa institucional: `FaixaInstitucional*`, `logos.ts`, `site.ts`, `src/assets/logos/`, `scripts/otimizar-logos.mjs` e a remoção do `AnnouncementBar`. Sem isso, as Tarefas 1 e 13 misturariam o trabalho dele com o deste plano. **Não continue sem essa confirmação.**
 - [ ] **Passo 2:** `git switch -c conteudo-mais-vida-02`
@@ -51,7 +51,7 @@
 
 ---
 
-### Tarefa 1: Conteúdo e lógica do mv, adaptações e dependências
+### Task 1: Conteúdo e lógica do mv, adaptações e dependências
 
 **Arquivos:**
 - Criar: `src/content/mv/*.ts`, copiados de `mais-vida-02/src/content/`. São todos, menos `content.test.ts`: brainDeath, brazil, consent, familyMessage, faq, home, kidney, method, myths, navigation, organs, protocol, quiz, references, site, stats, stories, storyboard, team e types.
@@ -122,7 +122,7 @@
 
 ---
 
-### Tarefa 2: Fala ("Ouvir")
+### Task 2: Fala ("Ouvir")
 
 **Arquivos:**
 - Criar: `src/a11y/useSpeech.ts` (cópia de `mais-vida-02/src/a11y/useSpeech.ts`)
@@ -147,7 +147,7 @@
 
 ---
 
-### Tarefa 3: Hero e Início (parte 1)
+### Task 3: Hero e Início (parte 1)
 
 **Arquivos:**
 - Criar: `src/content/heroPaineis.ts`, com `numeros.hero` (transplantesRim, recusaFamiliar, ateOitoVidas) e o cartão `paraiba` movidos de `numeros.ts`. Os tipos continuam `Numero`.
@@ -180,7 +180,7 @@
 
 ---
 
-### Tarefa 4: Vídeo-roteiro
+### Task 4: Vídeo-roteiro
 
 **Arquivos:**
 - Criar: `src/components/sections/inicio/VideoRoteiro.tsx`, `src/components/sections/inicio/VideoRoteiro.spec.tsx`
@@ -205,7 +205,7 @@
 
 ---
 
-### Tarefa 5: Bloco Transplantes (órgãos e doador vivo × falecido)
+### Task 5: Bloco Transplantes (órgãos e doador vivo × falecido)
 
 **Arquivos:**
 - Criar: `src/components/ui/Subsecao.tsx`, `src/components/ui/Subsecao.spec.tsx`
@@ -233,7 +233,7 @@
 
 ---
 
-### Tarefa 6: Constelação das 8 vidas
+### Task 6: Constelação das 8 vidas
 
 **Arquivos:**
 - Criar: `src/components/sections/transplantes/Constelacao.tsx`, `Constelacao.spec.tsx`
@@ -255,7 +255,7 @@
 
 ---
 
-### Tarefa 7: Bloco Transplante de rim
+### Task 7: Bloco Transplante de rim
 
 **Arquivos:**
 - Criar em `src/components/sections/rim/`: `BlocoRim.tsx`, `DoencaRenal.tsx`, `RimFiltro.tsx`, `TiposDialise.tsx`, `Compatibilidade.tsx`, `DialiseTransplante.tsx`, `SemanaHemodialise.tsx`, `OrigemRins.tsx` e `rim.spec.tsx`
@@ -288,7 +288,7 @@
 
 ---
 
-### Tarefa 8: Processo de doação (parte 1): Quando um órgão pode ser doado?
+### Task 8: Processo de doação (parte 1): Quando um órgão pode ser doado?
 
 **Arquivos:**
 - Criar em `src/components/sections/doacao/`: `BlocoDoacao.tsx`, `Garantias.tsx`, `Conceito.tsx`, `TracadosEncefalo.tsx`, `TabelaComparativa.tsx`, `PreRequisitos.tsx`, `LinhaProtocolo.tsx` e `doacao.spec.tsx`
@@ -316,7 +316,7 @@
 
 ---
 
-### Tarefa 9: Processo de doação (parte 2): Como ser doador
+### Task 9: Processo de doação (parte 2): Como ser doador
 
 **Arquivos:**
 - Criar em `src/components/sections/doacao/`: `ComoSerDoador.tsx`, `SistemaBrasil.tsx`, `ConversaFamilia.tsx`, `MensagemFamilia.tsx`, `CartaoMensagem.tsx` e `como-ser-doador.spec.tsx`
@@ -345,7 +345,7 @@
 
 ---
 
-### Tarefa 10: Termo de consentimento (.docx)
+### Task 10: Termo de consentimento (.docx)
 
 **Arquivos:**
 - Criar em `src/components/sections/doacao/`: `Termo.tsx`, `PreviaTermo.tsx` e `termo.spec.tsx`
@@ -371,7 +371,7 @@
 
 ---
 
-### Tarefa 11: Relatos e Dúvidas
+### Task 11: Relatos e Dúvidas
 
 **Arquivos:**
 - Criar em `src/components/sections/relatos/`: `BlocoRelatos.tsx`, `GradeRelatos.tsx`, `CartasGratidao.tsx` e `relatos.spec.tsx`
@@ -404,7 +404,7 @@
 
 ---
 
-### Tarefa 12: Quiz e Sobre
+### Task 12: Quiz e Sobre
 
 **Arquivos:**
 - Criar em `src/components/sections/quiz/`: `BlocoQuiz.tsx`, `Quiz.tsx`, `ResultadoQuiz.tsx` e `quiz.spec.tsx`
@@ -439,7 +439,7 @@
 
 ---
 
-### Tarefa 13: Montagem, menu, rodapé e limpeza
+### Task 13: Montagem, menu, rodapé e limpeza
 
 **Arquivos:**
 - Modificar: `src/App.tsx`, `src/App.spec.tsx`, `src/content/site.ts` (menu e rodapé), `src/components/layout/{Nav,Footer,FaixaInstitucional}.tsx` e os specs deles, `src/indexHtml.spec.ts`, `src/content/content.spec.ts`, `src/index.css` e `index.html` (meta description com o novo `site.descricao`)
@@ -471,7 +471,7 @@
 
 ---
 
-### Tarefa 14: Verificação final
+### Task 14: Verificação final
 
 - [ ] **Passo 1:** `npm test`, `npm run typecheck` e `npm run check`. Esperado: tudo passa, e o `check-build` informa um `index.html` de menos de 6 MB. Anote o tamanho.
 - [ ] **Passo 2:** abrir `dist/index.html` no navegador de pré-visualização e conferir em **1440**, **1024** e **375 px**:
