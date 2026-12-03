@@ -5,7 +5,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 
-const URL_SITE = process.argv[2] ?? 'https://pedrohenriquecostaribeiro.github.io/mais-vida-ufpb/'
+const URL_SITE = process.argv[2] ?? 'https://maisvida-ufpb.vercel.app/'
 const COR = '#0f3d3a'
 
 // ---------- tabelas (índice = versão; níveis L, M, Q, H) ----------

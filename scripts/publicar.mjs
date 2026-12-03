@@ -1,4 +1,5 @@
-// Publica o build único (dist/index.html) no GitHub Pages.
+// Publica o build único (dist/index.html) na Vercel e no GitHub Pages
+// (os dois servem a branch gh-pages).
 // Grava um commit na branch gh-pages contendo só index.html e .nojekyll
 // (sem mexer na pasta de trabalho) e envia para o origin.
 // Uso: npm run publicar   (roda o check antes)
@@ -44,4 +45,4 @@ const commit = git(['commit-tree', arvore, ...(pai ? ['-p', pai] : []), '-m', me
 
 git(['push', '--quiet', 'origin', `${commit}:refs/heads/${BRANCH}`])
 console.log(`OK: publicado em ${BRANCH} (${commit.slice(0, 7)})`)
-console.log('Site: https://pedrohenriquecostaribeiro.github.io/mais-vida-ufpb/')
+console.log('Site: https://maisvida-ufpb.vercel.app/ (atualiza em ~1 min)')
