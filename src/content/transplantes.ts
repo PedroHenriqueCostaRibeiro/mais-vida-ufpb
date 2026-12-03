@@ -1,5 +1,5 @@
 import type { Bloco, Link } from './types'
-import { numeros } from './numeros'
+import { heroPaineis } from './heroPaineis'
 
 export type ItemDoavel = {
   id: 'rins' | 'figado' | 'coracao' | 'pulmoes' | 'pancreas' | 'intestino' | 'corneas' | 'pele' | 'ossos' | 'valvas'
@@ -85,7 +85,7 @@ export const transplantes = {
         texto: 'Trabalhar, estudar, viajar e cuidar da família voltam a fazer parte do dia a dia.',
       },
     ] satisfies Bloco[],
-    destaque: numeros.hero.ateOitoVidas,
+    destaque: heroPaineis.hero.ateOitoVidas,
     historias: {
       rotulo: 'Conheça histórias de quem passou por isso',
       href: '#relatos',

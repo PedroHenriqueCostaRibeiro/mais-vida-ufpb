@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import fotoPadrao from '../../assets/img/flor.webp'
-import { numeros } from '../../content/numeros'
+import { heroPaineis } from '../../content/heroPaineis'
 import { site } from '../../content/site'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { formatarNumero } from '../../lib/formatar'
@@ -21,7 +21,7 @@ type Props = { foto?: string }
 export function FlowerPanel({ foto = fotoPadrao }: Props) {
   const reduz = usePrefersReducedMotion()
   const p = site.hero.painelFlor
-  const recusa = numeros.hero.recusaFamiliar
+  const recusa = heroPaineis.hero.recusaFamiliar
   const preenchidas = Math.round((recusa.valor / 100) * BARRAS)
 
   return (

@@ -1,5 +1,9 @@
 import type { Link } from './types'
 import { equipe } from './equipe'
+import { HERO, HERO_ACTIONS } from './mv/home'
+
+// Título do hero em duas linhas: o trecho anterior ao destaque e o destaque (HERO.titleHighlight).
+const DESTAQUE_INICIO = HERO.title.indexOf(HERO.titleHighlight)
 
 // Textos gerais: barra, menu, hero, acessibilidade, créditos e rodapé.
 export const site = {
@@ -37,13 +41,13 @@ export const site = {
   },
 
   hero: {
-    titulo: ['Doar órgãos começa', 'com uma conversa em família'] as const,
-    subtitulo: [
-      'Informação ética e acessível sobre transplante e doação de órgãos —',
-      'para você decidir com calma e contar sua vontade a quem você ama.',
-    ] as const,
-    cta: { rotulo: 'Converse com sua família', href: '#familia' } satisfies Link,
-    secundario: { rotulo: 'O que é um transplante', href: '#transplantes' } satisfies Link,
+    selo: HERO.badge,
+    titulo: [HERO.title.slice(0, DESTAQUE_INICIO).trim(), HERO.titleHighlight] as const,
+    subtitulo: HERO.subtitle,
+    cta: { rotulo: HERO_ACTIONS.primary.label, href: HERO_ACTIONS.primary.to } satisfies Link,
+    ouvir: HERO_ACTIONS.listen,
+    numeros: HERO.numbers,
+    rotuloNumeros: 'Números do cenário',
     rotuloPaineis: 'Destaques',
     rotuloPontos: 'Escolher destaque',
     ponto: 'Destaque {n} de {total}',

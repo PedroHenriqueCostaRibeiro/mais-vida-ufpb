@@ -1,4 +1,5 @@
 import { MapPin } from 'lucide-react'
+import { heroPaineis } from '../../content/heroPaineis'
 import { numeros } from '../../content/numeros'
 import { Contador, LinhaFonte } from '../ui/Contador'
 import { Reveal } from '../ui/Reveal'
@@ -6,7 +7,7 @@ import { Section } from '../ui/Section'
 
 export function Numeros() {
   const [filaTotal, filaRim, ...resto] = numeros.destaques
-  const pb = numeros.paraiba
+  const pb = heroPaineis.paraiba
 
   return (
     <Section id="numeros" eyebrow={numeros.eyebrow} titulo={numeros.titulo} intro={numeros.intro}>
