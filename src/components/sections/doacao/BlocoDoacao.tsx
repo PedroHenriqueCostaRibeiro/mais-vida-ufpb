@@ -6,6 +6,7 @@ import { ROUTES } from '../../../content/mv/navigation'
 import { Reveal } from '../../ui/Reveal'
 import { Section } from '../../ui/Section'
 import { Subsecao } from '../../ui/Subsecao'
+import { ComoSerDoador } from './ComoSerDoador'
 import { Conceito } from './Conceito'
 import { Garantias } from './Garantias'
 import { LinhaProtocolo } from './LinhaProtocolo'
@@ -13,7 +14,7 @@ import { PreRequisitos } from './PreRequisitos'
 
 const TITULO_QUANDO_DOAR = ROUTES.find((r) => r.path === '/quando-doar')?.title ?? 'Quando um órgão pode ser doado?'
 
-/** Processo de doação. A Tarefa 9 acrescenta "Como ser doador" logo depois da subseção. */
+/** Processo de doação. "Como ser doador" vem logo depois da subseção. */
 export function BlocoDoacao() {
   const { coracao } = morteEncefalica
   const { destaqueFamilia } = diagnostico
@@ -60,6 +61,10 @@ export function BlocoDoacao() {
           </Reveal>
         </div>
       </Subsecao>
+
+      <div className="mt-20 sm:mt-24">
+        <ComoSerDoador />
+      </div>
     </Section>
   )
 }
