@@ -1,5 +1,4 @@
 import { Hero } from './components/hero/Hero'
-import { AnnouncementBar } from './components/layout/AnnouncementBar'
 import { FaixaInstitucional } from './components/layout/FaixaInstitucional'
 import { Footer } from './components/layout/Footer'
 import { Nav } from './components/layout/Nav'
@@ -29,11 +28,11 @@ export default function App() {
         {site.pularConteudo}
       </a>
       <ProgressBar />
+      {/* o menu vem primeiro e fica sempre no topo (sticky); a seção institucional rola embaixo dele */}
+      <Nav />
       <div id="inicio">
         <FaixaInstitucional />
-        <AnnouncementBar />
       </div>
-      <Nav />
       <div className="overflow-x-clip">
         {/* 12 seções, na ordem da spec docs/superpowers/specs/2026-12-02-ajustes-feedback-alunos-design.md (§6) */}
         <main id="conteudo" tabIndex={-1} className="outline-none">

@@ -9,17 +9,15 @@ export const site = {
 
   pularConteudo: 'Pular para o conteúdo',
 
-  anuncio: {
-    texto: 'Em 2025, 45% das famílias disseram não à doação. Conversar antes muda isso.',
-    link: { rotulo: 'Entenda por quê', href: '#familia' } satisfies Link,
-  },
-
   faixa: {
-    equipe: 'Equipe',
-    orientacao: 'Orientação',
+    selo: 'Portal educativo · Mais Vida',
+    instituicao: 'Universidade Federal da Paraíba',
     emParceria: 'em parceria com',
-    verEquipe: 'Ver equipe',
-    ocultarEquipe: 'Ocultar equipe',
+    local: 'Disciplina de Nefrologia · Centro de Ciências Médicas (CCM/UFPB) — João Pessoa, Paraíba',
+    rotuloLogos: 'Logos das instituições',
+    criadores: 'Criadores do projeto',
+    vinculo: 'Acadêmicos de Medicina · UFPB',
+    orientacao: 'Orientação',
   },
 
   menu: {
