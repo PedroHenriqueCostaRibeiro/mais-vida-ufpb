@@ -73,6 +73,7 @@ export const site = {
     diminuir: 'Diminuir fonte',
     aumentar: 'Aumentar fonte',
     progresso: 'Progresso de leitura',
+    ouvirResumo: 'Ouvir resumo',
   },
 
   rodape: {

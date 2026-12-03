@@ -1,7 +1,9 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { ListenButton } from '../../a11y/ListenButton'
 import { site } from '../../content/site'
+import { SITE_SUMMARY } from '../../content/mv/site'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { EASE, ENTRADA } from '../ui/entrada'
 import { PixelHeart } from '../ui/PixelHeart'
@@ -117,6 +119,7 @@ export function Nav() {
 
         <motion.div {...sobe(ENTRADA.pilula)} className="flex items-center gap-1 sm:gap-2">
           <FontControls className="hidden lg:flex" />
+          <ListenButton text={SITE_SUMMARY} label={site.acessibilidade.ouvirResumo} className="hidden lg:inline-flex" />
           <a
             href={site.menu.cta.href}
             className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-[#EFEFEF] px-5 text-[15px] font-medium text-ink transition-colors hover:bg-[#E4E4E4] sm:inline-flex"
@@ -169,6 +172,7 @@ export function Nav() {
                   {site.menu.cta.rotulo}
                 </a>
                 <FontControls />
+                <ListenButton text={SITE_SUMMARY} label={site.acessibilidade.ouvirResumo} />
               </li>
             </ul>
           </motion.div>
