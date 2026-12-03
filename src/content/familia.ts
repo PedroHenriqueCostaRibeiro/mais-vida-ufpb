@@ -70,20 +70,6 @@ export const familia = {
     assinatura: 'Com carinho, {nome}.',
   },
 
-  aedo: {
-    titulo: 'AEDO: registre sua vontade',
-    subtitulo: 'Autorização Eletrônica de Doação de Órgãos',
-    itens: [
-      'É gratuita.',
-      'Feita em aedo.org.br ou no aplicativo e-Notariado, numa videochamada com um tabelião.',
-      'Pode ser desfeita a qualquer momento.',
-      'Não substitui a família: ela continua sendo ouvida. Por isso, a conversa ainda é essencial.',
-    ],
-    norma: 'Provimento CNJ nº 164/2024',
-    link: { rotulo: 'Conhecer a AEDO', href: 'https://www.aedo.org.br' },
-    linkAviso: '(site externo, abre em nova janela)',
-  },
-
   legitimo: {
     titulo: 'Não doar também é uma escolha legítima',
     texto:

@@ -26,7 +26,7 @@ export const site = {
     links: [
       { rotulo: 'Transplantes', href: '#transplantes' },
       { rotulo: 'Quando doar', href: '#quando-doar' },
-      { rotulo: 'Doação', href: '#doacao' },
+      { rotulo: 'Como ser doador', href: '#como-ser-doador' },
       { rotulo: 'Família', href: '#familia' },
       { rotulo: 'Mitos', href: '#mitos' },
       { rotulo: 'Quiz', href: '#quiz' },

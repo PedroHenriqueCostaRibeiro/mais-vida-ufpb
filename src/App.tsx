@@ -4,8 +4,8 @@ import { FaixaInstitucional } from './components/layout/FaixaInstitucional'
 import { Footer } from './components/layout/Footer'
 import { Nav } from './components/layout/Nav'
 import { ProgressBar } from './components/layout/ProgressBar'
+import { ComoSerDoador } from './components/sections/ComoSerDoador'
 import { Diagnostico } from './components/sections/Diagnostico'
-import { Doacao } from './components/sections/Doacao'
 import { Familia } from './components/sections/Familia'
 import { SecaoMitos } from './components/sections/Mitos'
 import { QuandoDoar } from './components/sections/QuandoDoar'
@@ -42,7 +42,7 @@ export default function App() {
           <Numeros />
           <QuandoDoar />
           <Diagnostico />
-          <Doacao />
+          <ComoSerDoador />
           <Rim />
           <Familia />
           <Relatos />
