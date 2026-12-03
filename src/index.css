@@ -86,3 +86,25 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Termo de Consentimento: a folha de impressão fica oculta na tela e é a única coisa impressa */
+#termo-impressao {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  body > *:not(#termo-impressao) {
+    display: none !important;
+  }
+
+  #termo-impressao {
+    display: block;
+    color: #000;
+    font-size: 11pt;
+  }
+}
