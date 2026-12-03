@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
+import { equipe } from './equipe'
+import { STATS } from './mv/stats'
 import { quiz } from './quiz'
 import { mitos } from './mitos'
 import { relatos } from './relatos'
 import type { Orgao } from './types'
 
 // Todos os módulos de conteúdo (menos tipos e testes), carregados de uma vez.
-const modulos = import.meta.glob<Record<string, unknown>>(['./*.ts', '!./*.spec.ts', '!./types.ts'], {
+const modulos = import.meta.glob<Record<string, unknown>>(['./*.ts', './mv/*.ts', '!./*.spec.ts', '!./types.ts', '!./mv/types.ts'], {
   eager: true,
 })
 
@@ -76,5 +78,24 @@ describe('conteúdo', () => {
     }
     expect(total).toBeGreaterThan(10)
     expect(semFonte).toEqual([])
+  })
+
+  it('todo Stat tem fonte e ano >= 2024', () => {
+    expect(Object.keys(STATS).length).toBeGreaterThan(0)
+    for (const s of Object.values(STATS)) {
+      expect(s.source.length).toBeGreaterThan(0)
+      expect(s.year).toBeGreaterThanOrEqual(2024)
+    }
+  })
+
+  it('o parceiro é a Sociedade Paraibana de Nefrologia', () => {
+    expect(equipe.parceiro).toBe('Sociedade Paraibana de Nefrologia')
+    const achados: string[] = []
+    for (const [arquivo, mod] of Object.entries(modulos)) {
+      percorrer(mod, (v, caminho) => {
+        if (typeof v === 'string' && v.includes('SBN – Regional')) achados.push(`${arquivo}${caminho}`)
+      })
+    }
+    expect(achados).toEqual([])
   })
 })

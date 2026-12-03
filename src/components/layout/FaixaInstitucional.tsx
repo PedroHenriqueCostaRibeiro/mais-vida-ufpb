@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { Users } from 'lucide-react'
-import { useId, type ReactNode } from 'react'
+import { useId } from 'react'
 import { equipe } from '../../content/equipe'
 import { logos, type Logo } from '../../content/logos'
 import { site } from '../../content/site'
@@ -37,7 +37,7 @@ export function FaixaInstitucional() {
               id={tituloId}
               className="mt-3 text-[clamp(1.3rem,2.1vw,1.55rem)] leading-[1.2] font-semibold tracking-[-0.02em] text-balance"
             >
-              {f.instituicao} <span className="text-coral-ink">{f.emParceria}</span> {semQuebraNoTraco(equipe.parceiro)}
+              {f.instituicao} <span className="text-coral-ink">{f.emParceria}</span> {equipe.parceiro}
             </p>
             <p className="mt-2 text-[0.85rem] leading-snug text-pretty text-muted">{f.local}</p>
           </div>
@@ -115,17 +115,5 @@ function ImagemLogo({ logo, src }: { logo: Logo; src: string }) {
         {legenda.texto}
       </span>
     </span>
-  )
-}
-
-/** "SBN – Regional" não quebra entre a sigla e o travessão (o texto lido continua o mesmo). */
-function semQuebraNoTraco(texto: string): ReactNode {
-  const i = texto.indexOf(' – ')
-  if (i < 0) return texto
-  return (
-    <>
-      <span className="whitespace-nowrap">{texto.slice(0, i + 2)}</span>
-      {texto.slice(i + 2)}
-    </>
   )
 }

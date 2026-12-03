@@ -295,3 +295,50 @@ Os 6 relatos são **ilustrativos, com nomes fictícios** (o site mostra esse avi
   Correção:
 - [ ] Cláusula 3ª (Cuidado com o corpo): o corpo é recomposto e entregue à família; o velório acontece normalmente — fonte: Lei 9.434/1997, art. 8º
   Correção:
+
+## Conteúdo do mais-vida-02 (03/12/2026)
+
+Textos vindos de `src/content/mv/` (cópia do `mais-vida-02`). Só as trocas abaixo foram feitas sobre o original.
+
+### 1. Adaptações sobre o texto original
+
+| Arquivo | Antes | Depois |
+|---|---|---|
+| `brainDeath.ts` | depende 100% do aparelho ventilador | depende totalmente do aparelho ventilador |
+| `brazil.ts` | são 100% custeados pelo SUS. | são custeados pelo SUS. |
+| `consent.ts` | solidário e 100% gratuito, | solidário e gratuito, |
+| `faq.ts` | é 100% gratuito pelo Sistema Único | é gratuito pelo Sistema Único |
+| `protocol.ts` | Protocolo CFM nº 2.173/2017 | Resolução CFM nº 2.173/2017 |
+| `protocol.ts` | garantindo segurança absoluta antes | garantindo segurança antes |
+| `team.ts` | Protocolo CFM & Legislação SNT/SUS | Resolução CFM & Legislação SNT/SUS |
+| `quiz.ts` (QUIZ[1].explanation) | O protocolo CFM exige 2 exames clínicos | A Resolução CFM exige 2 exames clínicos |
+
+A última linha não estava na lista da spec: a frase proibida "protocolo cfm" (`content.spec.ts`) a pegou, então recebeu a mesma troca de "Protocolo" por "Resolução".
+
+Também: o parceiro passa a ser "Sociedade Paraibana de Nefrologia" (`equipe.ts` e `alt` da logo em `logos.ts`), os papéis da equipe seguem o `TEAM` do mv, e os links internos de `home.ts` viraram âncoras (`#transplantes`, `#relatos`).
+
+### 2. Textos novos de `src/content/blocos.ts`
+
+- Rim: eyebrow "Em destaque"; título "Transplante de rim"; intro "Doença renal crônica, compatibilidade e como o transplante muda a vida de quem faz hemodiálise."
+- Processo de doação: eyebrow "Passo a passo"; título "Processo de doação"; intro "Quando um órgão pode ser doado, como o Brasil organiza a doação e como contar sua vontade à família."
+- Eyebrows novos dos demais blocos: "O básico" (Transplantes), "Histórias" (Relatos), "Tire suas dúvidas" (Dúvidas), "Teste-se" (Quiz), "Quem fez" (Sobre). Títulos e introduções deles vêm de `ROUTES`.
+
+### 3. Trechos marcados `REVISAR` (15)
+
+Os 12 primeiros levam `REVISAR (feedback 2026-12)`; os três últimos, outros marcadores do original.
+
+1. `brainDeath.ts`, `DONATION_SAFEGUARDS`: texto novo. Pergunta à equipe: vale citar que tecidos como as córneas também podem ser doados após a parada do coração? A abertura fala só de órgãos.
+2. `home.ts`, `HERO.subtitle`: "Entenda como funciona o transplante, quando um órgão pode ser doado e por que conversar com a família faz diferença — especialmente para os milhares de pacientes que esperam um rim."
+3. `home.ts`, `intro` de "O que é um transplante?": "Transplante é a cirurgia que substitui um órgão ou tecido que parou de funcionar por um saudável, vindo de um doador."
+4. `home.ts`, card `quem-precisa`, `text`: "Pessoas cujos rins, fígado, coração, pulmões ou outros órgãos deixaram de funcionar por causa de uma doença. Para muitas delas, o transplante é o melhor tratamento — às vezes, o único."
+5. `home.ts`, card `de-onde-vem`, `text`: "De doadores vivos, que podem doar um rim ou parte do fígado, ou de doadores falecidos, depois que a morte é confirmada e a família autoriza."
+6. `home.ts`, card `quem-paga`, `text`: "No Brasil, o SUS cobre todo o processo — exames, cirurgia e os remédios depois do transplante."
+7. `home.ts`, `LIFE_IMPACT.intro`: "O transplante devolve rotina, trabalho e tempo com quem a gente ama. Veja o antes e o depois de algumas histórias."
+8. `home.ts`, `STORYBOARD_SECTION.intro`: "Um resumo com legenda e narração opcional: o que é um transplante, quando um órgão pode ser doado, a fila do rim e o papel da família."
+9. `navigation.ts`, `/transplantes`, `description`: "Veja o que pode ser doado, a diferença entre doador vivo e falecido e, em destaque, como o transplante de rim muda a vida de quem faz hemodiálise."
+10. `navigation.ts`, `/quando-doar`, `description`: "Entenda as garantias que existem antes de qualquer doação, o que é morte encefálica e como o protocolo do CFM confirma o diagnóstico com segurança."
+11. `site.ts`, `SITE_SUMMARY`: "Mais Vida é um portal educativo da Universidade Federal da Paraíba e da Sociedade Paraibana de Nefrologia. Aqui você entende o que é um transplante, quando um órgão pode ser doado, como funciona a doação no Brasil e por que o transplante de rim muda vidas. No Brasil, quem autoriza a doação é a família. Por isso, converse hoje com quem você ama."
+12. `storyboard.ts`, `STORYBOARD`: capítulos 1 (`transplante`) e 2 (`quando-doar`), com título, texto e legenda.
+13. `faq.ts`, `duracao-cirurgia-internacao`, `answer`: validar os valores (3 a 4 h; dias a pouco mais de uma semana) com a equipe. "A cirurgia costuma durar algumas horas (em geral de 3 a 4 h). A internação costuma ir de alguns dias a pouco mais de uma semana, conforme o caso e o serviço."
+14. `myths.ts`, `comercio-de-orgaos`, `explanation` (REVISAR B10): confirmar a fonte de "auditada pelo Ministério Público" ou reescrever.
+15. `organs.ts`, `DONOR_TYPES.living.text` (REVISAR B9): a doação de medula óssea não segue a regra de parentesco até o 4º grau (REDOME).

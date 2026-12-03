@@ -30,5 +30,5 @@ export const logos: Logo[] = [
     src: logoNefrologia,
     legenda: { texto: 'Disciplina de Nefrologia · UFPB', posicao: 'abaixo' },
   },
-  { id: 'sbn-pb', sigla: 'SBN-PB', alt: 'Logo da SBN – Regional Paraíba (SBN-PB)', src: logoSbnPb },
+  { id: 'sbn-pb', sigla: 'SBN-PB', alt: 'Logo da Sociedade Paraibana de Nefrologia', src: logoSbnPb },
 ]
