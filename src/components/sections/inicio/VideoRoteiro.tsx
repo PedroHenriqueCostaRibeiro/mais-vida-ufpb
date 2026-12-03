@@ -129,7 +129,7 @@ export function VideoRoteiro() {
                 const fill = i < state.index ? 1 : i === state.index ? Math.min(state.elapsed / d, 1) : 0
                 return (
                   <span key={STORYBOARD[i].id} data-progress-segment className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/15">
-                    <span className="block h-full origin-left rounded-full bg-ink" style={{ transform: `scaleX(${fill})` }} />
+                    <span className="block h-full rounded-full bg-ink" style={{ width: `${fill * 100}%` }} />
                   </span>
                 )
               })}

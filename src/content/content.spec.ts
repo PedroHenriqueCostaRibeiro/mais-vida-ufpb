@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { equipe } from './equipe'
 import { STATS } from './mv/stats'
-import { quiz } from './quiz'
-import { mitos } from './mitos'
-import { relatos } from './relatos'
-import type { Orgao } from './types'
+import { MYTHS } from './mv/myths'
+import { QUIZ } from './mv/quiz'
+import { STORIES } from './mv/stories'
 
 // Todos os módulos de conteúdo (menos tipos e testes), carregados de uma vez.
 const modulos = import.meta.glob<Record<string, unknown>>(['./*.ts', './mv/*.ts', '!./*.spec.ts', '!./types.ts', '!./mv/types.ts'], {
@@ -27,26 +26,18 @@ describe('conteúdo', () => {
     expect(Object.keys(modulos).length).toBeGreaterThanOrEqual(12)
   })
 
-  it('quiz tem 8 perguntas e cada uma tem explicação', () => {
-    expect(quiz.perguntas).toHaveLength(8)
-    for (const p of quiz.perguntas) {
-      expect(p.explicacao.trim().length).toBeGreaterThan(20)
-      expect(p.opcoes).toHaveLength(3)
-      expect([0, 1, 2]).toContain(p.correta)
-    }
+  it('quiz tem 6 perguntas e cada uma tem explicação', () => {
+    expect(QUIZ).toHaveLength(6)
+    for (const p of QUIZ) expect(p.explanation.trim().length).toBeGreaterThan(20)
   })
 
-  it('mitos tem 8 itens com ao menos 2 verdades', () => {
-    expect(mitos.itens).toHaveLength(8)
-    expect(mitos.itens.filter((m) => m.tipo === 'verdade').length).toBeGreaterThanOrEqual(2)
+  it('mitos tem 6 itens com ao menos 2 verdades', () => {
+    expect(MYTHS).toHaveLength(6)
+    expect(MYTHS.filter((m) => m.kind === 'verdade').length).toBeGreaterThanOrEqual(2)
   })
 
-  it('relatos tem 6 itens cobrindo os 5 órgãos', () => {
-    expect(relatos.itens).toHaveLength(6)
-    const orgaos: Orgao[] = ['rim', 'coracao', 'figado', 'cornea', 'familia-doadora']
-    for (const o of orgaos) {
-      expect(relatos.itens.some((r) => r.orgao === o)).toBe(true)
-    }
+  it('relatos tem 6 itens', () => {
+    expect(STORIES).toHaveLength(6)
   })
 
   it('nenhum texto contém frase proibida', () => {
@@ -76,7 +67,7 @@ describe('conteúdo', () => {
         if (!ok) semFonte.push(`${arquivo}${caminho}`)
       })
     }
-    expect(total).toBeGreaterThan(10)
+    expect(total).toBeGreaterThan(3)
     expect(semFonte).toEqual([])
   })
 

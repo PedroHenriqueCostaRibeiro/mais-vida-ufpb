@@ -106,7 +106,7 @@ export function Nav() {
                 <a
                   href={l.href}
                   aria-current={ativo ? 'location' : undefined}
-                  className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full text-[15px] transition-colors hover:text-ink lg:px-2 xl:px-3 ${
+                  className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full text-[15px] transition-colors hover:text-ink lg:px-1.5 xl:px-3 ${
                     ativo ? 'font-semibold text-ink' : 'text-nav-ink'
                   }`}
                 >
@@ -122,7 +122,7 @@ export function Nav() {
           <ListenButton text={SITE_SUMMARY} label={site.acessibilidade.ouvirResumo} className="hidden lg:inline-flex" />
           <a
             href={site.menu.cta.href}
-            className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-[#EFEFEF] px-5 text-[15px] font-medium text-ink transition-colors hover:bg-[#E4E4E4] sm:inline-flex"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-[#EFEFEF] px-5 text-[15px] font-medium text-ink transition-colors hover:bg-[#E4E4E4] sm:inline-flex lg:hidden xl:inline-flex"
           >
             {site.menu.cta.rotulo}
           </a>

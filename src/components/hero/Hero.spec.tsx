@@ -10,7 +10,8 @@ describe('Hero', () => {
     const h1 = screen.getByRole('heading', { level: 1 })
     expect(h1).toHaveTextContent(HERO.title)
     // as linhas são separadas por espaço para leitores de tela
-    expect(h1.textContent).toContain('pode transformar')
+    const linha1 = HERO.title.slice(0, HERO.title.indexOf(HERO.titleHighlight)).trim()
+    expect(h1.textContent).toContain(`${linha1} ${HERO.titleHighlight}`)
     expect(screen.getByRole('link', { name: HERO_ACTIONS.primary.label })).toHaveAttribute('href', '#transplantes')
     expect(within(h1.closest('section')!).queryByText(/morte encefálica/i)).toBeNull()
   })

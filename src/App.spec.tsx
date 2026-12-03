@@ -1,11 +1,19 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import App from './App'
+import { CREDITS, DISCLAIMERS } from './content/mv/site'
 
 describe('App', () => {
   it('renderiza o título principal', () => {
     render(<App />)
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
+  })
+
+  it('os blocos aparecem na ordem pedida', () => {
+    const { container } = render(<App />)
+    const ordem = ['o-que-e', 'numeros', 'funil', 'video-roteiro', 'transplantes', 'rim', 'processo-doacao', 'relatos', 'duvidas', 'quiz', 'sobre']
+    const ids = [...container.querySelectorAll('main section[id]')].map((s) => s.id).filter((id) => ordem.includes(id))
+    expect(ids).toEqual(ordem)
   })
 
   it('todo link interno aponta para um elemento que existe', () => {
@@ -14,10 +22,43 @@ describe('App', () => {
     for (const h of alvos) expect(document.getElementById(h.slice(1)), h).not.toBeNull()
   })
 
-  it('as seções aparecem na ordem nova', () => {
+  it('nenhum link interno usa rota do mv', () => {
     const { container } = render(<App />)
-    const ordem = ['transplantes', 'numeros', 'quando-doar', 'diagnostico', 'como-ser-doador', 'rim', 'familia', 'relatos', 'mitos', 'quiz', 'quem-somos']
-    const ids = [...container.querySelectorAll('main section[id]')].map((s) => s.id).filter((id) => ordem.includes(id))
-    expect(ids).toEqual(ordem)
+    expect(container.querySelectorAll('a[href^="/"]')).toHaveLength(0)
+  })
+
+  it('com movimento reduzido nada em main fica com opacity 0 ou transform inline', () => {
+    globalThis.__REDUCED_MOTION__ = true
+    const { container } = render(<App />)
+    const main = container.querySelector('main')!
+    const presos = [...main.querySelectorAll<HTMLElement>('*')].filter(
+      (el) => el.style.opacity === '0' || el.style.transform !== '',
+    )
+    expect(presos.map((el) => el.outerHTML.slice(0, 80))).toEqual([])
+  })
+
+  it('menu tem os 7 links na ordem (rótulo curto "Doação" para caber em 1024px)', () => {
+    render(<App />)
+    const nav = screen.getByRole('navigation', { name: 'Navegação principal' })
+    const esperado = [
+      ['Transplantes', '#transplantes'],
+      ['Rim', '#rim'],
+      ['Doação', '#processo-doacao'],
+      ['Relatos', '#relatos'],
+      ['Dúvidas', '#duvidas'],
+      ['Quiz', '#quiz'],
+      ['Sobre', '#sobre'],
+    ]
+    const links = within(nav).getAllByRole('link').filter((a) => esperado.some(([, h]) => a.getAttribute('href') === h && a.textContent === esperado.find(([, x]) => x === h)![0]))
+    expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual(esperado)
+  })
+
+  it('rodapé: créditos, avisos e parceiro', () => {
+    render(<App />)
+    const rodape = screen.getByRole('contentinfo')
+    for (const c of CREDITS) expect(rodape).toHaveTextContent(c)
+    expect(rodape).toHaveTextContent(DISCLAIMERS.medical)
+    expect(rodape).toHaveTextContent(DISCLAIMERS.privacy)
+    expect(rodape).toHaveTextContent('Sociedade Paraibana de Nefrologia')
   })
 })

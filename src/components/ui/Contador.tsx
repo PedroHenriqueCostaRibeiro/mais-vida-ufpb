@@ -1,6 +1,5 @@
 import { useInView } from 'motion/react'
 import { useRef } from 'react'
-import { numeros } from '../../content/numeros'
 import type { Numero } from '../../content/types'
 import { useCountUp } from '../../hooks/useCountUp'
 import { formatarNumero } from '../../lib/formatar'
@@ -36,7 +35,7 @@ export function LinhaFonte({
 }) {
   return (
     <span className={`text-[0.8rem] ${escuro ? 'text-white/75' : 'text-muted'} ${className}`}>
-      {numeros.rotuloFonte} {numero.fonte.rotulo}
+      Fonte: {numero.fonte.rotulo}
     </span>
   )
 }

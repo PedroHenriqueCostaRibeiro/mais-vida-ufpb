@@ -1,6 +1,7 @@
 import type { Link } from './types'
 import { equipe } from './equipe'
 import { HERO, HERO_ACTIONS } from './mv/home'
+import { CREDITS, DISCLAIMERS } from './mv/site'
 
 // Título do hero em duas linhas: o trecho anterior ao destaque e o destaque (HERO.titleHighlight).
 const DESTAQUE_INICIO = HERO.title.indexOf(HERO.titleHighlight)
@@ -28,11 +29,12 @@ export const site = {
     rotuloNav: 'Navegação principal',
     links: [
       { rotulo: 'Transplantes', href: '#transplantes' },
-      { rotulo: 'Quando doar', href: '#quando-doar' },
-      { rotulo: 'Como ser doador', href: '#como-ser-doador' },
-      { rotulo: 'Família', href: '#familia' },
-      { rotulo: 'Mitos', href: '#mitos' },
+      { rotulo: 'Rim', href: '#rim' },
+      { rotulo: 'Doação', href: '#processo-doacao' },
+      { rotulo: 'Relatos', href: '#relatos' },
+      { rotulo: 'Dúvidas', href: '#duvidas' },
       { rotulo: 'Quiz', href: '#quiz' },
+      { rotulo: 'Sobre', href: '#sobre' },
     ] satisfies Link[],
     cta: { rotulo: 'Fazer o quiz', href: '#quiz' } satisfies Link,
     abrir: 'Abrir menu',
@@ -82,7 +84,19 @@ export const site = {
 
   rodape: {
     marca: 'Mais Vida',
-    parceiros: `UFPB · ${equipe.parceiro}`,
+    creditos: CREDITS,
+    linksTitulo: 'Neste site',
+    links: [
+      { rotulo: 'Início', href: '#inicio' },
+      { rotulo: 'Transplantes', href: '#transplantes' },
+      { rotulo: 'Rim', href: '#rim' },
+      { rotulo: 'Processo de doação', href: '#processo-doacao' },
+      { rotulo: 'Relatos', href: '#relatos' },
+      { rotulo: 'Dúvidas', href: '#duvidas' },
+      { rotulo: 'Quiz', href: '#quiz' },
+      { rotulo: 'Sobre', href: '#sobre' },
+      { rotulo: 'Referências', href: '#referencias' },
+    ] satisfies Link[],
     contatosTitulo: 'Onde buscar informação oficial',
     contatos: [
       {
@@ -91,7 +105,7 @@ export const site = {
       },
       { nome: 'Disque Saúde', detalhes: ['136'] },
     ],
-    aviso: 'Conteúdo educativo; não substitui orientação profissional.',
+    avisos: [DISCLAIMERS.medical, DISCLAIMERS.privacy],
     revisao: 'Última revisão: 02/12/2026',
     voltarTopo: 'Voltar ao topo',
   },

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { site } from './content/site'
 
 const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8')
 const doc = new DOMParser().parseFromString(html, 'text/html')
@@ -13,6 +14,10 @@ describe('index.html', () => {
     expect(texto).toMatch(/Chrome/)
     expect(texto).toMatch(/Safari/)
     expect(texto).toMatch(/\(83\) 3225-6409/)
+  })
+
+  it('a meta description é a descrição do site', () => {
+    expect(doc.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(site.descricao)
   })
 
   it('o aviso só aparece depois de um atraso (não pisca quando o site carrega)', () => {

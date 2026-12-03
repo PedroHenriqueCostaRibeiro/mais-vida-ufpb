@@ -3,17 +3,19 @@ import { FaixaInstitucional } from './components/layout/FaixaInstitucional'
 import { Footer } from './components/layout/Footer'
 import { Nav } from './components/layout/Nav'
 import { ProgressBar } from './components/layout/ProgressBar'
-import { ComoSerDoador } from './components/sections/ComoSerDoador'
-import { Diagnostico } from './components/sections/Diagnostico'
-import { Familia } from './components/sections/Familia'
-import { SecaoMitos } from './components/sections/Mitos'
-import { QuandoDoar } from './components/sections/QuandoDoar'
-import { Numeros } from './components/sections/Numeros'
-import { QuemSomos } from './components/sections/QuemSomos'
-import { Quiz } from './components/sections/Quiz'
-import { Relatos } from './components/sections/Relatos'
-import { Rim } from './components/sections/Rim'
-import { Transplantes } from './components/sections/Transplantes'
+import { BlocoDoacao } from './components/sections/doacao/BlocoDoacao'
+import { BlocoDuvidas } from './components/sections/duvidas/BlocoDuvidas'
+import { CenarioNumeros } from './components/sections/inicio/CenarioNumeros'
+import { FunilDoacao } from './components/sections/inicio/FunilDoacao'
+import { OQueETransplante } from './components/sections/inicio/OQueETransplante'
+import { RecusaFamiliar } from './components/sections/inicio/RecusaFamiliar'
+import { VidasTransformadas } from './components/sections/inicio/VidasTransformadas'
+import { VideoRoteiro } from './components/sections/inicio/VideoRoteiro'
+import { BlocoQuiz } from './components/sections/quiz/BlocoQuiz'
+import { BlocoRelatos } from './components/sections/relatos/BlocoRelatos'
+import { BlocoRim } from './components/sections/rim/BlocoRim'
+import { BlocoSobre } from './components/sections/sobre/BlocoSobre'
+import { BlocoTransplantes } from './components/sections/transplantes/BlocoTransplantes'
 import { site } from './content/site'
 import { useLenis } from './hooks/useLenis'
 
@@ -34,20 +36,22 @@ export default function App() {
         <FaixaInstitucional />
       </div>
       <div className="overflow-x-clip">
-        {/* 12 seções, na ordem da spec docs/superpowers/specs/2026-12-02-ajustes-feedback-alunos-design.md (§6) */}
+        {/* blocos na ordem da spec docs/superpowers/specs/2026-12-03-conteudo-mais-vida-02-design.md */}
         <main id="conteudo" tabIndex={-1} className="outline-none">
           <Hero />
-          <Transplantes />
-          <Numeros />
-          <QuandoDoar />
-          <Diagnostico />
-          <ComoSerDoador />
-          <Rim />
-          <Familia />
-          <Relatos />
-          <SecaoMitos />
-          <Quiz />
-          <QuemSomos />
+          <OQueETransplante />
+          <CenarioNumeros />
+          <FunilDoacao />
+          <RecusaFamiliar />
+          <VidasTransformadas />
+          <VideoRoteiro />
+          <BlocoTransplantes />
+          <BlocoRim />
+          <BlocoDoacao />
+          <BlocoRelatos />
+          <BlocoDuvidas />
+          <BlocoQuiz />
+          <BlocoSobre />
         </main>
         <Footer />
       </div>

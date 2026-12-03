@@ -63,9 +63,9 @@ export function Quiz() {
           className="h-1.5 bg-panel"
         >
           <motion.div
-            className="h-full origin-left bg-coral"
+            className="h-full bg-coral"
             initial={false}
-            animate={{ scaleX: (estado.finished ? estado.total : respondidas) / estado.total }}
+            animate={{ width: `${((estado.finished ? estado.total : respondidas) / estado.total) * 100}%` }}
             transition={{ duration: reduz ? 0 : 0.5, ease: EASE }}
           />
         </div>
@@ -77,7 +77,7 @@ export function Quiz() {
             <motion.div
               key={estado.index}
               initial={reduz ? false : { opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
+              animate={reduz ? undefined : { opacity: 1, x: 0 }}
               transition={{ duration: reduz ? 0 : 0.3, ease: EASE }}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm font-semibold tracking-[0.06em] text-coral-ink uppercase">
