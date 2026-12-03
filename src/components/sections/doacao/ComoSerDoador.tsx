@@ -3,6 +3,7 @@ import { Subsecao } from '../../ui/Subsecao'
 import { ConversaFamilia } from './ConversaFamilia'
 import { MensagemFamilia } from './MensagemFamilia'
 import { SistemaBrasil } from './SistemaBrasil'
+import { Termo } from './Termo'
 
 const ROTA = ROUTES.find((r) => r.path === '/como-ser-doador')
 
@@ -28,7 +29,7 @@ export function ComoSerDoador() {
         <SistemaBrasil />
         <ConversaFamilia />
         <MensagemFamilia />
-        {/* Tarefa 10: <Termo /> entra aqui (alvo do atalho #termo). */}
+        <Termo />
       </div>
     </Subsecao>
   )

@@ -94,7 +94,7 @@ describe('ComoSerDoador', () => {
 
   it('mostra o aviso de privacidade', () => {
     render(<ComoSerDoador />)
-    expect(screen.getByText('Seus dados ficam só neste aparelho: nada é enviado nem armazenado.')).toBeInTheDocument()
+    expect(screen.getAllByText('Seus dados ficam só neste aparelho: nada é enviado nem armazenado.').length).toBeGreaterThan(0)
   })
 
   it('sem speechSynthesis, nenhum botão Ouvir', () => {
