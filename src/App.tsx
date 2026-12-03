@@ -1,5 +1,6 @@
 import { Hero } from './components/hero/Hero'
 import { AnnouncementBar } from './components/layout/AnnouncementBar'
+import { FaixaInstitucional } from './components/layout/FaixaInstitucional'
 import { Footer } from './components/layout/Footer'
 import { Nav } from './components/layout/Nav'
 import { ProgressBar } from './components/layout/ProgressBar'
@@ -28,6 +29,7 @@ export default function App() {
       </a>
       <ProgressBar />
       <div id="inicio">
+        <FaixaInstitucional />
         <AnnouncementBar />
       </div>
       <Nav />

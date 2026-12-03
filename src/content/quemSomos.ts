@@ -10,22 +10,12 @@ export const quemSomos = {
   parceirosTitulo: 'Realização',
   parceiros: [
     { id: 'ufpb', nome: 'Universidade Federal da Paraíba (UFPB)', papel: 'Disciplina de Nefrologia · CCM' },
-    { id: 'sbn-pb', nome: 'SBN – Regional Paraíba (SBN-PB)', papel: 'Parceria' },
+    { id: 'sbn-pb', papel: 'Parceria' },
   ],
 
   equipeTitulo: 'Equipe',
-  orientador: { papel: 'Professor(a) orientador(a)', nome: 'Nome a confirmar' },
-  alunos: {
-    papel: 'Acadêmicos de Medicina',
-    nomes: [
-      'Nome a confirmar',
-      'Nome a confirmar',
-      'Nome a confirmar',
-      'Nome a confirmar',
-      'Nome a confirmar',
-      'Nome a confirmar',
-    ],
-  },
+  orientador: { papel: 'Professor(a) orientador(a)', pendente: 'A confirmar' },
+  alunos: { papel: 'Acadêmicos de Medicina' },
   contato: { rotulo: 'Contato do projeto', texto: 'A confirmar com a equipe' },
 
   creditosFotos:

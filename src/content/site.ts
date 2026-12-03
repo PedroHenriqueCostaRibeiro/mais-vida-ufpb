@@ -13,6 +13,14 @@ export const site = {
     link: { rotulo: 'Entenda por quê', href: '#familia' } satisfies Link,
   },
 
+  faixa: {
+    equipe: 'Equipe',
+    orientacao: 'Orientação',
+    emParceria: 'em parceria com',
+    verEquipe: 'Ver equipe',
+    ocultarEquipe: 'Ocultar equipe',
+  },
+
   menu: {
     rotuloNav: 'Navegação principal',
     links: [
