@@ -548,6 +548,9 @@ it('as seções aparecem na ordem nova', () => {
   - PNG ou JPG: colocar em `assets-originais/logos/`. No script, acrescentar um segundo laço que gera `src/assets/logos/<nome>.webp` com 80px de altura, sem recorte, qualidade 90 e preservando a transparência. Rodar `node scripts/otimizar-imagens.mjs`.
 - [ ] **Step 2: Registrar os logos.** Importar cada arquivo em `logos.ts` (`{ id, src, alt: 'Logo da UFPB' … }`), na ordem: UFPB, CCM/Nefrologia, parceiro.
 - [ ] **Step 3: Atualizar os dados da equipe.** Em `equipe.ts`: `parceiro` (se os alunos confirmarem "Sociedade Paraibana de Nefrologia" ou outro nome), `orientador` e a ordem e os papéis dos alunos, se mudarem.
+  - O nome do parceiro também está fixo em `index.html` (meta `description`, linha 9), que não importa módulos: atualize à mão.
+  - Com `orientador` preenchido, o teste "sem orientador confirmado, não mostra 'Orientação'" (`FaixaInstitucional.spec.tsx`) passa a falhar: troque-o por um teste que mostre "Orientação: {nome}".
+  - Confira o `alt` de cada logo ("Logo da UFPB" etc.).
 - [ ] **Step 4: Testar.** `npx vitest run` deve dar PASS (o teste de logos da Task 1 cobre o `alt`). `npm run check` deve dar `OK` e ficar abaixo de 6 MB.
 - [ ] **Step 5: Commit.** `feat(layout): logos oficiais e dados da equipe confirmados`
 
