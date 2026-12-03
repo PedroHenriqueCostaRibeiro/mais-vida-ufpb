@@ -105,6 +105,15 @@ body {
   #termo-impressao {
     display: block;
     color: #000;
-    font-size: 11pt;
+  }
+
+  /* o article já usa print:p-0 e 11pt; os títulos e legendas menores escalam em pt também */
+  #termo-impressao h4 {
+    font-size: 13pt;
+  }
+
+  #termo-impressao article .text-xs,
+  #termo-impressao article .text-sm {
+    font-size: 9.5pt;
   }
 }

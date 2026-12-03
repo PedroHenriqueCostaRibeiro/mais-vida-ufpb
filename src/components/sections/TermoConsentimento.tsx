@@ -14,7 +14,7 @@ const botao =
 
 export function FolhaTermo({ doc }: { doc: DocumentoTermo }) {
   return (
-    <article className="break-words bg-white p-6 text-[0.95rem] leading-relaxed text-black">
+    <article className="break-words bg-white p-6 text-[0.95rem] leading-relaxed text-black print:p-0 print:text-[11pt]">
       <p className="text-center text-xs uppercase tracking-wide">{doc.cabecalho}</p>
       <h4 className="mt-4 text-center text-lg font-bold">{doc.titulo}</h4>
       <p className="mt-4">{doc.baseLegal}</p>

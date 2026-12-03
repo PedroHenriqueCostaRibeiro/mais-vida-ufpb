@@ -104,7 +104,7 @@ export function Nav() {
                 <a
                   href={l.href}
                   aria-current={ativo ? 'location' : undefined}
-                  className={`inline-flex min-h-11 items-center rounded-full px-3 text-[15px] transition-colors hover:text-ink ${
+                  className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full text-[15px] transition-colors hover:text-ink lg:px-2 xl:px-3 ${
                     ativo ? 'font-semibold text-ink' : 'text-nav-ink'
                   }`}
                 >
