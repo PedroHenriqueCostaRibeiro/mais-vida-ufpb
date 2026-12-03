@@ -14,6 +14,7 @@ import { QuemSomos } from './components/sections/QuemSomos'
 import { Quiz } from './components/sections/Quiz'
 import { Relatos } from './components/sections/Relatos'
 import { Rim } from './components/sections/Rim'
+import { Transplantes } from './components/sections/Transplantes'
 import { site } from './content/site'
 import { useLenis } from './hooks/useLenis'
 
@@ -34,9 +35,10 @@ export default function App() {
       </div>
       <Nav />
       <div className="overflow-x-clip">
-        {/* 11 seções, na ordem de docs/PLANO.md (A4) */}
+        {/* 12 seções, na ordem de docs/PLANO.md (A4) */}
         <main id="conteudo" tabIndex={-1} className="outline-none">
           <Hero />
+          <Transplantes />
           <Numeros />
           <MorteEncefalica />
           <Diagnostico />

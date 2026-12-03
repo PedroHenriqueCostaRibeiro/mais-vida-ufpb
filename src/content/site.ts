@@ -4,7 +4,7 @@ import type { Link } from './types'
 export const site = {
   nome: 'Mais Vida',
   descricao:
-    'Site educativo sobre morte encefálica, doação de órgãos e transplante renal, feito por acadêmicos de Medicina da UFPB com a SBN – Regional Paraíba.',
+    'Site educativo sobre transplante, doação de órgãos e morte encefálica, com foco no rim, feito por acadêmicos de Medicina da UFPB com a SBN – Regional Paraíba.',
 
   pularConteudo: 'Pular para o conteúdo',
 
@@ -24,9 +24,9 @@ export const site = {
   menu: {
     rotuloNav: 'Navegação principal',
     links: [
+      { rotulo: 'Transplantes', href: '#transplantes' },
       { rotulo: 'Morte encefálica', href: '#morte-encefalica' },
       { rotulo: 'Doação', href: '#doacao' },
-      { rotulo: 'Rim', href: '#rim' },
       { rotulo: 'Família', href: '#familia' },
       { rotulo: 'Mitos', href: '#mitos' },
       { rotulo: 'Quiz', href: '#quiz' },
@@ -40,11 +40,11 @@ export const site = {
   hero: {
     titulo: ['Doar órgãos começa', 'com uma conversa em família'] as const,
     subtitulo: [
-      'Informação ética e acessível sobre morte encefálica, doação e transplante —',
+      'Informação ética e acessível sobre transplante e doação de órgãos —',
       'para você decidir com calma e contar sua vontade a quem você ama.',
     ] as const,
     cta: { rotulo: 'Converse com sua família', href: '#familia' } satisfies Link,
-    secundario: { rotulo: 'Entenda a morte encefálica', href: '#morte-encefalica' } satisfies Link,
+    secundario: { rotulo: 'O que é um transplante', href: '#transplantes' } satisfies Link,
     rotuloPaineis: 'Destaques',
     rotuloPontos: 'Escolher destaque',
     ponto: 'Destaque {n} de {total}',

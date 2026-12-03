@@ -1,34 +1,10 @@
 import type { Bloco } from './types'
 
-export type ItemDoavel = {
-  id: 'rins' | 'figado' | 'coracao' | 'pulmoes' | 'pancreas' | 'intestino' | 'corneas' | 'pele' | 'ossos' | 'valvas'
-  nome: string
-  descricao: string
-}
-
 export const doacao = {
   eyebrow: 'Como funciona',
   titulo: 'Doação de órgãos',
   intro:
-    'Depois da morte encefálica, órgãos e tecidos de uma pessoa podem ajudar outras a viver mais e melhor. Veja o que pode ser doado e como o processo protege todos os envolvidos.',
-
-  orgaosTitulo: 'Órgãos',
-  orgaos: [
-    { id: 'rins', nome: 'Rins', descricao: 'Tiram a pessoa da diálise.' },
-    { id: 'figado', nome: 'Fígado', descricao: 'Pode ser dividido entre duas pessoas.' },
-    { id: 'coracao', nome: 'Coração', descricao: 'Para quem tem insuficiência grave.' },
-    { id: 'pulmoes', nome: 'Pulmões', descricao: 'Para doenças pulmonares graves.' },
-    { id: 'pancreas', nome: 'Pâncreas', descricao: 'Em geral, junto com o rim.' },
-    { id: 'intestino', nome: 'Intestino', descricao: 'Mais raro, em casos específicos.' },
-  ] satisfies ItemDoavel[],
-
-  tecidosTitulo: 'Tecidos',
-  tecidos: [
-    { id: 'corneas', nome: 'Córneas', descricao: 'Devolvem a visão.' },
-    { id: 'pele', nome: 'Pele', descricao: 'Ajuda no tratamento de grandes queimaduras.' },
-    { id: 'ossos', nome: 'Ossos', descricao: 'Usados em cirurgias de reconstrução.' },
-    { id: 'valvas', nome: 'Valvas cardíacas', descricao: 'Substituem valvas do coração doentes.' },
-  ] satisfies ItemDoavel[],
+    'Depois da morte encefálica, órgãos e tecidos de uma pessoa podem ajudar outras a viver mais e melhor. Veja como o processo protege todos os envolvidos.',
 
   blocos: [
     {
