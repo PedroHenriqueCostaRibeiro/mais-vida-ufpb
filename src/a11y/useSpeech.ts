@@ -6,14 +6,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  */
 let active: { utterance: SpeechSynthesisUtterance; finish: () => void } | null = null
 
-/** Para a fala em curso, seja de quem for (ex.: ao trocar de página), e devolve o botão dela a "Ouvir". */
-export function stopAllSpeech(): void {
-  if (!active) return
-  const { finish } = active
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel()
-  finish()
-}
-
 export type Speech = ReturnType<typeof useSpeech>
 
 export function useSpeech() {

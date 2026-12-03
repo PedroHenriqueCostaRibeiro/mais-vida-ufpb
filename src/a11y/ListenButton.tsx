@@ -1,15 +1,18 @@
 import { Square, Volume2 } from 'lucide-react'
-import { useSpeech } from './useSpeech'
+import { useSpeech, type Speech } from './useSpeech'
 
 interface ListenButtonProps {
   text: string
   label?: string
   className?: string
+  /** Instância externa (ex.: a do Nav, sempre montada); sem ela o botão usa a sua. */
+  speech?: Speech
 }
 
 /** "Ouvir"/"Parar" na pílula do elio. Some sem `speechSynthesis`; começar outro "Ouvir" interrompe este. */
-export function ListenButton({ text, label = 'Ouvir', className = '' }: ListenButtonProps) {
-  const { supported, speaking, speak, stop } = useSpeech()
+export function ListenButton({ text, label = 'Ouvir', className = '', speech }: ListenButtonProps) {
+  const own = useSpeech()
+  const { supported, speaking, speak, stop } = speech ?? own
   if (!supported) return null
   const Icone = speaking ? Square : Volume2
   return (

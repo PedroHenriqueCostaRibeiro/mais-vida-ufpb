@@ -14,16 +14,20 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
 
 ## Pendências que dependem de vocês (prazo 02/12, 12h)
 
+> Em 03/12/2026 o conteúdo foi trocado pelo do mais-vida-02. As seções 1 a 13 abaixo estão marcadas como substituídas (ou só em parte); vale a seção final.
+
 - [ ] Nome do(a) professor(a) orientador(a): Correção:
 - [ ] Nomes e papéis dos 6 alunos: já preenchidos a partir do site dos próprios alunos (`equipe.ts`). Confirmar a ordem e o papel de cada um: Correção:
 - [ ] Contato do projeto (e-mail ou Instagram) para o rodapé de "Quem somos": Correção:
-- [ ] Nome formal do parceiro: "Sociedade Paraibana de Nefrologia" (site dos alunos) ou "SBN – Regional Paraíba (SBN-PB)" (hoje no site)? Correção:
+- [x] Nome formal do parceiro: **decidido em 03/12/2026** — "Sociedade Paraibana de Nefrologia" em todo o site.
 - [ ] Logos oficiais da UFPB e da SBN-PB, com autorização de uso (sem eles, os créditos ficam só em texto): Correção:
 - [ ] Ok para a identidade visual coral (no lugar do verde-azulado do protótipo): Correção:
 
 ---
 
 ## 1. Barra de anúncio e hero (`site.ts`, `numeros.ts`)
+
+> **Substituído em 03/12/2026 pelo conteúdo do mais-vida-02 — ver a seção final.** O arquivo `numeros.ts` não existe mais. Continuam no site só os dois números do painel do hero (6.697 transplantes de rim e 45% de recusa), em `heroPaineis.ts`; o restante é do mv (`stats.ts`, `home.ts`).
 
 - [ ] Em 2025, 45% das famílias disseram não à doação — fonte: RBT/ABTO 2025
   Correção:
@@ -35,6 +39,8 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
   Correção:
 
 ## 2. Números que importam (`numeros.ts`)
+
+> **Substituído em 03/12/2026 pelo conteúdo do mais-vida-02 — ver a seção final.** O arquivo `numeros.ts` não existe mais. **Continuam no site** só os 4 números do cartão "E na Paraíba?" (`heroPaineis.ts`): 11,0 doadores por milhão (Brasil 20,3), 49% de recusa, 8 transplantes de rim e 132 na fila do rim. Os demais itens não são mais exibidos.
 
 - [ ] 73.877 pessoas na fila por um órgão ou córnea no fim de 2025 — fonte: RBT/ABTO, dez/2025
   Correção:
@@ -55,6 +61,8 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
 
 ## 3. O que é morte encefálica, dentro de "Quando um órgão pode ser doado?" (`morteEncefalica.ts`; a seção em si está em `quandoDoar.ts`, ver seção 13)
 
+> **Substituído em 03/12/2026 pelo conteúdo do mais-vida-02 — ver a seção final.** **Continua no site** só "Por que o coração ainda bate" (`morteEncefalica.ts`, bloco de Doação); os comparadores e demais textos vêm de `brainDeath.ts` (mv).
+
 - [ ] Morte encefálica é a parada completa e irreversível de todas as funções do encéfalo (cérebro + tronco encefálico) — fonte: Resolução CFM nº 2.173/2017
   Correção:
 - [ ] Médica e legalmente, morte encefálica é a morte da pessoa — fonte: Lei 9.434/1997; Resolução CFM nº 2.173/2017
@@ -71,6 +79,8 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
   Correção:
 
 ## 4. Como a morte é confirmada (`diagnostico.ts`; antes "Como é feito o diagnóstico")
+
+> **Substituído em 03/12/2026 pelo conteúdo do mais-vida-02 — ver a seção final.** **Continua no site** só o destaque "a família é informada em cada etapa" (`diagnostico.ts`); o diagnóstico em si vem de `protocol.ts` (mv).
 
 - [ ] O diagnóstico é igual em todo o país e é feito sempre que há suspeita, com ou sem doação — fonte: Resolução CFM nº 2.173/2017
   Correção:
@@ -93,6 +103,8 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
 
 ## 5. O que pode ser transplantado e como funciona no Brasil (`transplantes.ts` e `comoSerDoador.ts`; antes "Doação de órgãos", `doacao.ts`)
 
+> **Substituído em 03/12/2026 pelo conteúdo do mais-vida-02 — ver a seção final.** `transplantes.ts` e `comoSerDoador.ts` (incluindo a AEDO) não existem mais; os textos vêm de `organs.ts`, `brazil.ts` e `consent.ts` (mv).
+
 - [ ] Órgãos que podem ser doados: rins, fígado, coração, pulmões, pâncreas, intestino — fonte: Ministério da Saúde/SNT, tipos de doador
   Correção:
 - [ ] Tecidos: córneas, pele, ossos, valvas cardíacas — fonte: Ministério da Saúde/SNT, tipos de doador
@@ -112,6 +124,8 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
 
 ## 6. Transplante renal (`rim.ts`)
 
+> **Parcialmente substituído em 03/12/2026 pelo conteúdo do mais-vida-02 (`kidney.ts`).** **Continuam no site** só os tipos de diálise (hemodiálise e diálise peritoneal) e a origem dos rins (853 com doador vivo e 5.844 com doador falecido), em `rim.ts`. Os demais itens (função dos rins, tabela diálise × transplante, compatibilidade) não são mais exibidos.
+
 - [ ] Os rins filtram o sangue, tiram excesso de água, sais e toxinas, e ajudam a controlar a pressão — fonte: a definir pelos alunos (SBN/KDIGO)
   Correção:
 - [ ] Na doença renal crônica, a perda é lenta; causas mais comuns: pressão alta e diabetes — fonte: Censo SBN / KDIGO
@@ -128,6 +142,8 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
   Correção:
 
 ## 7. A conversa com a família (`familia.ts`)
+
+> **Parcialmente substituído em 03/12/2026 pelo conteúdo do mais-vida-02.** **Continuam no site** a abertura, as 4 dicas para puxar o assunto e "Não doar também é uma escolha legítima" (`familia.ts`). As mensagens prontas, a AEDO e o funil de 2024 foram substituídos por `familyMessage.ts`, `consent.ts` e `home.ts` (mv).
 
 - [ ] No Brasil, a doação depois da morte só acontece se a família autorizar — fonte: Lei 9.434/1997, art. 4º
   Correção:
@@ -146,6 +162,8 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
 
 ## 8. Histórias que continuam (`relatos.ts`)
 
+> **Substituído em 03/12/2026 pelo conteúdo do mais-vida-02 — ver a seção final.** `relatos.ts` não existe mais; os relatos vêm de `stories.ts` (mv).
+
 Os 6 relatos são **ilustrativos, com nomes fictícios** (o site mostra esse aviso). Conferir se nada neles é clinicamente implausível.
 
 - [ ] Josefa, 52, Campina Grande — rim de doador falecido após 4 anos de hemodiálise
@@ -162,6 +180,8 @@ Os 6 relatos são **ilustrativos, com nomes fictícios** (o site mostra esse avi
   Correção:
 
 ## 9. Mitos & verdades e perguntas (`mitos.ts`, `faq.ts`)
+
+> **Substituído em 03/12/2026 pelo conteúdo do mais-vida-02 — ver a seção final.** `mitos.ts` e `faq.ts` não existem mais; vêm de `myths.ts` e `faq.ts` (mv).
 
 - [ ] MITO: o corpo fica deformado — o corpo é recomposto — fonte: Lei 9.434/1997, art. 8º
   Correção:
@@ -194,12 +214,16 @@ Os 6 relatos são **ilustrativos, com nomes fictícios** (o site mostra esse avi
 
 ## 10. Quiz (`quiz.ts`)
 
+> **Substituído em 03/12/2026 pelo conteúdo do mais-vida-02 — ver a seção final.** `quiz.ts` (elio) não existe mais; o quiz vem de `quiz.ts` (mv).
+
 - [ ] Conferir as 8 perguntas, as 3 alternativas de cada uma, a alternativa certa e a explicação
   Correção:
 - [ ] Mensagens por faixa ("Mandou bem!" ≥ 80%; "Quase lá!" ≥ 50%; "Bora revisar?" abaixo disso)
   Correção:
 
 ## 11. Quem somos (`quemSomos.ts`, `referencias.ts`)
+
+> **Parcialmente substituído em 03/12/2026 pelo conteúdo do mais-vida-02.** `quemSomos.ts` e `referencias.ts` não existem mais (agora `team.ts`, `method.ts` e `references.ts`, do mv). **Continuam no site** (`sobreElio.ts`) a avaliação piloto com os comentários ilustrativos, o plano de validação, o contato e os créditos.
 
 - [ ] Descrição do projeto (UFPB · Disciplina de Nefrologia/CCM · SBN-PB)
   Correção:
@@ -212,12 +236,16 @@ Os 6 relatos são **ilustrativos, com nomes fictícios** (o site mostra esse avi
 
 ## 12. Rodapé (`site.ts`)
 
+> **Continua valendo** (`site.ts`). A data de "Última revisão" passou para 03/12/2026.
+
 - [ ] Central Estadual de Transplantes da Paraíba (SES-PB): (83) 3225-6409, transplante@ses.pb.gov.br — fonte: Ministério da Saúde/SNT, contatos
   Correção:
 - [ ] Disque Saúde 136
   Correção:
 
 ## 13. Ajustes do feedback — 02/12 (`equipe.ts`, `transplantes.ts`, `quandoDoar.ts`, `comoSerDoador.ts`, `termo.ts`)
+
+> **Substituído em 03/12/2026 pelo conteúdo do mais-vida-02 — ver a seção final.** `transplantes.ts`, `quandoDoar.ts`, `comoSerDoador.ts` e `termo.ts` não existem mais; os papéis da equipe agora seguem o `TEAM` do mv (`equipe.ts` segue como fonte única).
 
 ### Equipe (`equipe.ts`)
 

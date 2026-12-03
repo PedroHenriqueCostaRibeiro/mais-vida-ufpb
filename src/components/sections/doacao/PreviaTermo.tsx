@@ -9,7 +9,7 @@ export function PreviaTermo({ termo }: { termo: ConsentTerm }) {
       id="termo-previa"
       className="min-w-0 rounded-[16px] border border-black/15 bg-white p-6 text-ink shadow-[0_24px_50px_-36px_rgba(0,0,0,0.4)] sm:p-8"
     >
-      <p className="flex items-start gap-3 rounded-[12px] bg-lavender-2 p-4 text-sm leading-relaxed font-medium text-violet-text sm:text-base">
+      <p className="flex items-start gap-3 rounded-[12px] bg-lavender-1 p-4 text-sm leading-relaxed font-medium text-violet-text sm:text-base">
         <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
         {termo.notice}
       </p>

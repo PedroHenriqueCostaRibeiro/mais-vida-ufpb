@@ -1,3 +1,4 @@
+import { Eyebrow } from '../../ui/Eyebrow'
 import { ListenButton } from '../../../a11y/ListenButton'
 import { BRAIN_DEATH, BRAIN_DEATH_SECTION } from '../../../content/mv/brainDeath'
 import { Reveal } from '../../ui/Reveal'
@@ -9,10 +10,7 @@ export function Conceito() {
   return (
     <div>
       <Reveal className="max-w-3xl">
-        <p className="flex items-center gap-2 text-sm font-semibold tracking-[0.08em] text-coral-ink uppercase">
-          <span aria-hidden="true" className="inline-block size-2 bg-coral" />
-          {BRAIN_DEATH_SECTION.eyebrow}
-        </p>
+        <Eyebrow>{BRAIN_DEATH_SECTION.eyebrow}</Eyebrow>
         <h4 className="mt-3 text-2xl leading-tight font-medium tracking-[-0.03em] text-balance sm:text-3xl">
           {BRAIN_DEATH_SECTION.title}
         </h4>

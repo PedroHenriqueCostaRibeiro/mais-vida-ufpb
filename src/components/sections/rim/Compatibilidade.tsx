@@ -17,7 +17,7 @@ export function Compatibilidade() {
               <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-ink text-white">
                 <Icone className="size-5" />
               </span>
-              <p className="mt-4 inline-flex rounded-full bg-lavender-2 px-3 py-1 text-sm font-semibold text-violet-text">
+              <p className="mt-4 inline-flex rounded-full bg-lavender-1 px-3 py-1 text-sm font-semibold text-violet-text">
                 Etapa {i + 1} · {s.short}
               </p>
               <h4 className="mt-3 text-xl font-medium tracking-[-0.02em] text-balance">{s.title}</h4>

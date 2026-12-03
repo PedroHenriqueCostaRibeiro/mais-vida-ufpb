@@ -111,7 +111,7 @@ export function MensagemFamilia() {
             href={buildWhatsAppUrl(texto)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#0B6E4F] px-5 font-medium text-white transition-colors hover:bg-[#095c42]"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-success px-5 font-medium text-white transition-colors hover:bg-success/90"
           >
             <MessageCircle aria-hidden="true" className="size-5" />
             Enviar no WhatsApp

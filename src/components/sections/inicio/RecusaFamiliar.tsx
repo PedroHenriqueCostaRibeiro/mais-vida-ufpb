@@ -1,3 +1,4 @@
+import { Eyebrow } from '../../ui/Eyebrow'
 import { ArrowRight, MessageCircleHeart } from 'lucide-react'
 import { REFUSAL_CALLOUT } from '../../../content/mv/home'
 import { GlassButton } from '../../ui/GlassButton'
@@ -14,10 +15,7 @@ export function RecusaFamiliar() {
               <MessageCircleHeart className="size-8 sm:size-10" />
             </span>
             <div className="min-w-0">
-              <h2 id="recusa-familiar-titulo" className="flex items-center gap-2 text-sm font-semibold tracking-[0.08em] text-coral-ink uppercase">
-                <span aria-hidden="true" className="inline-block size-2 bg-coral" />
-                {REFUSAL_CALLOUT.eyebrow}
-              </h2>
+              <Eyebrow as="h2" id="recusa-familiar-titulo">{REFUSAL_CALLOUT.eyebrow}</Eyebrow>
               <p className="mt-3 text-2xl leading-snug font-medium tracking-[-0.02em] text-balance sm:text-3xl">{REFUSAL_CALLOUT.text}</p>
             </div>
             <GlassButton href="#como-ser-doador" className="justify-self-start">

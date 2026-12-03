@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { SITE_SUMMARY } from '../content/mv/site'
@@ -69,5 +69,27 @@ describe('ListenButton', () => {
     render(<Nav />)
     await userEvent.click(screen.getAllByRole('button', { name: 'Ouvir resumo' })[0])
     expect(speak.mock.calls[0][0].text).toBe(SITE_SUMMARY)
+  })
+
+  it('fechar o menu do celular enquanto o resumo fala não corta a voz; ao reabrir dá para parar', async () => {
+    const { speak, cancel } = instalarFala()
+    render(<Nav />)
+    await userEvent.click(screen.getByRole('button', { name: 'Abrir menu' }))
+    const menu = document.getElementById('menu-movel')!
+    await userEvent.click(within(menu).getByRole('button', { name: 'Ouvir resumo' }))
+    expect(speak).toHaveBeenCalledTimes(1)
+    cancel.mockClear()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Fechar menu' }))
+    await waitFor(() => expect(document.getElementById('menu-movel')).toBeNull())
+    expect(cancel).not.toHaveBeenCalled()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Abrir menu' }))
+    const reaberto = document.getElementById('menu-movel')!
+    const parar = within(reaberto).getByRole('button', { name: 'Parar' })
+    expect(parar).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(parar)
+    expect(cancel).toHaveBeenCalledTimes(1)
+    expect(within(reaberto).getByRole('button', { name: 'Ouvir resumo' })).toHaveAttribute('aria-pressed', 'false')
   })
 })

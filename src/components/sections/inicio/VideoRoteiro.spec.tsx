@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { STORYBOARD } from '../../../content/mv/storyboard'
@@ -122,12 +122,14 @@ describe('VideoRoteiro', () => {
     expect(speak).toHaveBeenCalledTimes(2)
   })
 
-  it('com movimento reduzido não avança sozinho', () => {
+  it('com movimento reduzido não mostra Assistir/Pausar, mas Anterior/Próximo e capítulos seguem', async () => {
     mockReducedMotion(true)
-    vi.useFakeTimers()
     render(<VideoRoteiro />)
-    act(() => screen.getByRole('button', { name: 'Assistir' }).click())
-    act(() => vi.advanceTimersByTime(STORYBOARD[0].durationSec * 1000 + 100))
+    expect(screen.queryByRole('button', { name: 'Assistir' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Pausar' })).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Próximo' }))
+    expect(screen.getByRole('heading', { name: STORYBOARD[1].title })).toBeInTheDocument()
+    await userEvent.click(within(screen.getByRole('list', { name: 'Capítulos' })).getAllByRole('button')[0])
     expect(screen.getByRole('heading', { name: STORYBOARD[0].title })).toBeInTheDocument()
   })
 })

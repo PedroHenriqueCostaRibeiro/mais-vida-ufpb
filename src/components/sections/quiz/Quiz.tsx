@@ -101,7 +101,7 @@ export function Quiz() {
                   const estilo = !respondida
                     ? 'border-black/15 hover:border-ink hover:bg-black/[0.02]'
                     : correta
-                      ? 'border-[#0B6E4F] bg-[#E3F6EC]'
+                      ? 'border-success bg-[#E3F6EC]'
                       : minha
                         ? 'border-coral-ink bg-[#FDECEA]'
                         : 'border-black/10 opacity-60'
@@ -117,7 +117,7 @@ export function Quiz() {
                           aria-hidden="true"
                           className={`grid size-8 shrink-0 place-items-center rounded-[8px] text-sm font-semibold ${
                             respondida && correta
-                              ? 'bg-[#0B6E4F] text-white'
+                              ? 'bg-success text-white'
                               : respondida && minha
                                 ? 'bg-coral-ink text-white'
                                 : 'bg-panel text-ink'
@@ -144,7 +144,7 @@ export function Quiz() {
               {respondida && (
                 <>
                   <div id={feedbackId} className="mt-6 rounded-[14px] bg-[#F5F5F5] p-5">
-                    <p className={`font-semibold ${acertou ? 'text-[#0B6E4F]' : 'text-coral-ink'}`}>
+                    <p className={`font-semibold ${acertou ? 'text-success' : 'text-coral-ink'}`}>
                       {acertou ? 'Resposta correta!' : 'Resposta incorreta'}
                     </p>
                     {!acertou && (

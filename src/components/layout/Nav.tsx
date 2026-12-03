@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { ListenButton } from '../../a11y/ListenButton'
+import { useSpeech } from '../../a11y/useSpeech'
 import { site } from '../../content/site'
 import { SITE_SUMMARY } from '../../content/mv/site'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
@@ -37,6 +38,7 @@ export function Nav() {
   const [aberto, setAberto] = useState(false)
   const botaoRef = useRef<HTMLButtonElement>(null)
   const atual = useSecaoAtual()
+  const resumo = useSpeech() // no Nav (sempre montado): fechar o menu do celular não corta a voz
 
   useEffect(() => {
     const aoRolar = () => setEncolhido(window.scrollY > 80)
@@ -119,7 +121,7 @@ export function Nav() {
 
         <motion.div {...sobe(ENTRADA.pilula)} className="flex items-center gap-1 sm:gap-2">
           <FontControls className="hidden lg:flex" />
-          <ListenButton text={SITE_SUMMARY} label={site.acessibilidade.ouvirResumo} className="hidden lg:inline-flex" />
+          <ListenButton text={SITE_SUMMARY} label={site.acessibilidade.ouvirResumo} speech={resumo} className="hidden lg:inline-flex" />
           <a
             href={site.menu.cta.href}
             className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-[#EFEFEF] px-5 text-[15px] font-medium text-ink transition-colors hover:bg-[#E4E4E4] sm:inline-flex lg:hidden xl:inline-flex"
@@ -172,7 +174,7 @@ export function Nav() {
                   {site.menu.cta.rotulo}
                 </a>
                 <FontControls />
-                <ListenButton text={SITE_SUMMARY} label={site.acessibilidade.ouvirResumo} />
+                <ListenButton text={SITE_SUMMARY} label={site.acessibilidade.ouvirResumo} speech={resumo} />
               </li>
             </ul>
           </motion.div>

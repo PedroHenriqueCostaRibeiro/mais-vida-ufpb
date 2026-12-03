@@ -66,7 +66,7 @@ const botao =
 
 /**
  * Vídeo-roteiro em quatro capítulos: "Assistir" avança sozinho após `durationSec` de cada capítulo
- * (e não avança com movimento reduzido); "Narração" lê o capítulo (só com suporte do navegador).
+ * (com movimento reduzido não há "Assistir": só Anterior/Próximo e os capítulos); "Narração" lê o capítulo (só com suporte do navegador).
  */
 export function VideoRoteiro() {
   const [state, dispatch] = useReducer(reducer, INITIAL)
@@ -170,15 +170,17 @@ export function VideoRoteiro() {
               <ChevronLeft aria-hidden="true" className="size-4" />
               Anterior
             </button>
-            <button
-              type="button"
-              aria-pressed={state.playing}
-              onClick={togglePlay}
-              className={`${botao} min-w-[8.5rem] bg-ink text-white hover:bg-ink/85`}
-            >
-              {state.playing ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
-              {state.playing ? 'Pausar' : 'Assistir'}
-            </button>
+            {!reduzido && (
+              <button
+                type="button"
+                aria-pressed={state.playing}
+                onClick={togglePlay}
+                className={`${botao} min-w-[8.5rem] bg-ink text-white hover:bg-ink/85`}
+              >
+                {state.playing ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
+                {state.playing ? 'Pausar' : 'Assistir'}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => goTo(state.index + 1)}
@@ -188,9 +190,11 @@ export function VideoRoteiro() {
               Próximo
               <ChevronRight aria-hidden="true" className="size-4" />
             </button>
-            <span className="px-1 text-sm tabular-nums">
-              {formatTime(state.elapsed)} / {formatTime(duration)}
-            </span>
+            {!reduzido && (
+              <span className="px-1 text-sm tabular-nums">
+                {formatTime(state.elapsed)} / {formatTime(duration)}
+              </span>
+            )}
             {supported && (
               <label className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full px-3 text-sm font-medium hover:bg-white/50 sm:ml-auto">
                 <input

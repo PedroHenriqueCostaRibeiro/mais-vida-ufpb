@@ -1,3 +1,4 @@
+import { Eyebrow } from '../../ui/Eyebrow'
 import { Landmark, ListChecks, Scale, type LucideIcon } from 'lucide-react'
 import { ListenButton } from '../../../a11y/ListenButton'
 import { BRAZIL_LISTEN_LABEL, BRAZIL_SECTION, BRAZIL_SPEECH, BRAZIL_SYSTEM } from '../../../content/mv/brazil'
@@ -14,10 +15,7 @@ export function SistemaBrasil() {
   return (
     <div id="como-funciona" tabIndex={-1} aria-labelledby="como-funciona-titulo" role="group" className="scroll-mt-16 outline-none">
       <Reveal className="max-w-3xl">
-        <p className="flex items-center gap-2 text-sm font-semibold tracking-[0.08em] text-coral-ink uppercase">
-          <span aria-hidden="true" className="inline-block size-2 bg-coral" />
-          {BRAZIL_SECTION.eyebrow}
-        </p>
+        <Eyebrow>{BRAZIL_SECTION.eyebrow}</Eyebrow>
         <h4 id="como-funciona-titulo" className="mt-3 text-2xl leading-tight font-medium tracking-[-0.03em] text-balance sm:text-3xl">
           {BRAZIL_SECTION.title}
         </h4>

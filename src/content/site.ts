@@ -106,7 +106,7 @@ export const site = {
       { nome: 'Disque Saúde', detalhes: ['136'] },
     ],
     avisos: [DISCLAIMERS.medical, DISCLAIMERS.privacy],
-    revisao: 'Última revisão: 02/12/2026',
+    revisao: 'Última revisão: 03/12/2026',
     voltarTopo: 'Voltar ao topo',
   },
 }

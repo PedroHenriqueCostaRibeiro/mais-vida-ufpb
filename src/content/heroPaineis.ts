@@ -18,15 +18,8 @@ export const recusaFamiliar: Numero = {
   fonte: fontes.rbt2025,
 }
 
-export const ateOitoVidas: Numero = {
-  id: 'ate-8-vidas',
-  valor: 8,
-  rotulo: 'vidas podem ser salvas por um único doador',
-  fonte: fontes.abtoNews2025,
-}
-
 export const heroPaineis = {
-  hero: { transplantesRim, recusaFamiliar, ateOitoVidas },
+  hero: { transplantesRim, recusaFamiliar },
 
   paraiba: {
     titulo: 'E na Paraíba?',

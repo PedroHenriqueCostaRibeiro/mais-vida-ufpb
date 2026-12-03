@@ -49,7 +49,7 @@ export function ResultadoQuiz({ acertos, total, respostas, onRefazer }: Props) {
       </p>
       <div aria-hidden="true" className="mx-auto mt-6 flex max-w-sm justify-center gap-1.5">
         {respostas.map((r, i) => (
-          <span key={i} className={`h-3 flex-1 rounded-[3px] ${r === QUIZ[i].correctIndex ? 'bg-[#0B6E4F]' : 'bg-coral-ink/70'}`} />
+          <span key={i} className={`h-3 flex-1 rounded-[3px] ${r === QUIZ[i].correctIndex ? 'bg-success' : 'bg-coral-ink/70'}`} />
         ))}
       </div>
       <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink">{mensagem(acertos)}</p>

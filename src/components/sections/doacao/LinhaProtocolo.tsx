@@ -1,3 +1,4 @@
+import { Eyebrow } from '../../ui/Eyebrow'
 import { motion, useScroll, useSpring } from 'motion/react'
 import { useRef, type RefObject } from 'react'
 import { PROTOCOL_SECTION, PROTOCOL_STEPS } from '../../../content/mv/protocol'
@@ -34,10 +35,7 @@ export function LinhaProtocolo() {
   return (
     <div>
       <Reveal className="max-w-3xl">
-        <p className="flex items-center gap-2 text-sm font-semibold tracking-[0.08em] text-coral-ink uppercase">
-          <span aria-hidden="true" className="inline-block size-2 bg-coral" />
-          {PROTOCOL_SECTION.eyebrow}
-        </p>
+        <Eyebrow>{PROTOCOL_SECTION.eyebrow}</Eyebrow>
         <h4 className="mt-3 text-2xl leading-tight font-medium tracking-[-0.03em] text-balance sm:text-3xl">
           {PROTOCOL_SECTION.title}
         </h4>

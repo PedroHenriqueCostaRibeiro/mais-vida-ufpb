@@ -1,3 +1,4 @@
+import { Eyebrow } from './Eyebrow'
 import type { ReactNode } from 'react'
 import { Reveal } from './Reveal'
 
@@ -9,10 +10,7 @@ export function Subsecao({ id, eyebrow, titulo, intro, children }: Props) {
     <div id={id} className="scroll-mt-16">
       <Reveal className="max-w-3xl">
         {eyebrow && (
-          <p className="flex items-center gap-2 text-sm font-semibold tracking-[0.08em] text-coral-ink uppercase">
-            <span aria-hidden="true" className="inline-block size-2 bg-coral" />
-            {eyebrow}
-          </p>
+          <Eyebrow>{eyebrow}</Eyebrow>
         )}
         <h3 className="mt-3 text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.1] font-medium tracking-[-0.02em] text-balance">
           {titulo}

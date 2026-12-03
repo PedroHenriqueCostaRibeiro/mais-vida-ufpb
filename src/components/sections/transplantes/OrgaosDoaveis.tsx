@@ -24,7 +24,7 @@ export function OrgaosDoaveis() {
 
   return (
     <Subsecao id="orgaos-doaveis" titulo={DONATABLE_COPY.title}>
-      <p className="mb-5 inline-flex rounded-full bg-lavender-2 px-4 py-2 text-base font-medium text-violet-text">
+      <p className="mb-5 inline-flex rounded-full bg-lavender-1 px-4 py-2 text-base font-medium text-violet-text">
         {DONATABLE_COPY.livesBadge}
       </p>
       <div>
