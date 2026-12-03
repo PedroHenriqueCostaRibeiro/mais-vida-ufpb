@@ -42,7 +42,7 @@ export const site = {
     ponto: 'Destaque {n} de {total}',
     painelPessoa: {
       chip: 'Vida que continua',
-      alt: 'Pessoa sorrindo, em fundo claro verde e azul',
+      alt: 'Mulher idosa sorrindo, de cardigã rosa, numa sala de estar colorida',
     },
     painelDados: {
       titulo: 'Transplantes de rim em 2025',
@@ -52,7 +52,6 @@ export const site = {
       verMais: 'Ver os números',
     },
     painelFlor: {
-      alt: 'Pétalas de flor em tom coral',
       recusaTitulo: 'Recusa familiar',
       recusaTexto: 'quase metade das famílias disse não em 2025',
       recusaFonte: 'RBT/ABTO 2025',

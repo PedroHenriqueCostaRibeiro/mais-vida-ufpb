@@ -28,6 +28,9 @@ export const quemSomos = {
   },
   contato: { rotulo: 'Contato do projeto', texto: 'A confirmar com a equipe' },
 
+  creditosFotos:
+    'Fotos da abertura: Vitaly Gariev e aw (@wwwawphoto), via Unsplash, sob a Licença da Unsplash. As histórias usam iniciais no lugar de fotos.',
+
   avaliacao: {
     titulo: 'Avaliação piloto',
     intro: 'Este site está em teste. Conte o que achou: sua nota fica salva só neste aparelho.',

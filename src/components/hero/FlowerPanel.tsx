@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import fotoPadrao from '../../assets/img/flor.webp'
 import { numeros } from '../../content/numeros'
 import { site } from '../../content/site'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
@@ -17,7 +18,7 @@ const ALTURAS = Array.from({ length: BARRAS }, (_, i) => {
 type Props = { foto?: string }
 
 /** Painel 3: flor coral + cartão de vidro "Recusa familiar" + cartão "Até 8 vidas". */
-export function FlowerPanel({ foto }: Props) {
+export function FlowerPanel({ foto = fotoPadrao }: Props) {
   const reduz = usePrefersReducedMotion()
   const p = site.hero.painelFlor
   const recusa = numeros.hero.recusaFamiliar
@@ -25,7 +26,8 @@ export function FlowerPanel({ foto }: Props) {
 
   return (
     <div className="painel painel-flor">
-      {foto ? <img src={foto} alt={p.alt} className="painel-flor-foto" /> : <div aria-hidden="true" className="painel-flor-petalas" />}
+      {/* foto decorativa: o conteúdo do painel está nos cartões */}
+      <img src={foto} alt="" className="painel-flor-foto" decoding="async" />
 
       <div className="cartao-vidro">
         <p className="cartao-vidro-titulo">{p.recusaTitulo}</p>
