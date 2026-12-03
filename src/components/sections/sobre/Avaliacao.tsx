@@ -1,7 +1,7 @@
 import { Star } from 'lucide-react'
 import { useRef, useState, type KeyboardEvent } from 'react'
-import { quemSomos } from '../../content/quemSomos'
-import { gravarLocal, lerLocal } from '../../lib/storage'
+import { sobreElio } from '../../../content/sobreElio'
+import { gravarLocal, lerLocal } from '../../../lib/storage'
 
 const CHAVE = 'mv:avaliacao'
 const ESTRELAS = [1, 2, 3, 4, 5]
@@ -12,7 +12,7 @@ function notaValida(v: unknown): number {
 
 /** Avaliação por estrelas, salva só neste aparelho (funciona em memória se não houver armazenamento). */
 export function Avaliacao() {
-  const a = quemSomos.avaliacao
+  const a = sobreElio.avaliacao
   const [nota, setNota] = useState(() => notaValida(lerLocal<unknown>(CHAVE, 0)))
   const refs = useRef<(HTMLButtonElement | null)[]>([])
 

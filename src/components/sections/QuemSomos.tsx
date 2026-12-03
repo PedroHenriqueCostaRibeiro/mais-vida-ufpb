@@ -1,11 +1,12 @@
 import { ClipboardCheck, ExternalLink, GraduationCap, Quote } from 'lucide-react'
 import { equipe } from '../../content/equipe'
 import { quemSomos } from '../../content/quemSomos'
+import { sobreElio } from '../../content/sobreElio'
 import { referencias } from '../../content/referencias'
 import { PixelHeart } from '../ui/PixelHeart'
 import { Reveal } from '../ui/Reveal'
 import { Section } from '../ui/Section'
-import { Avaliacao } from './Avaliacao'
+import { Avaliacao } from './sobre/Avaliacao'
 
 export function QuemSomos() {
   const q = quemSomos
@@ -50,8 +51,8 @@ export function QuemSomos() {
               </dd>
             </div>
             <div>
-              <dt className="text-[0.95rem] text-muted">{q.contato.rotulo}</dt>
-              <dd className="font-medium">{q.contato.texto}</dd>
+              <dt className="text-[0.95rem] text-muted">{sobreElio.contato.rotulo}</dt>
+              <dd className="font-medium">{sobreElio.contato.texto}</dd>
             </div>
           </dl>
         </Reveal>
@@ -64,11 +65,11 @@ export function QuemSomos() {
       <Reveal className="mt-3">
         <div className="rounded-[16px] bg-page p-7 sm:p-9">
           <p className="inline-flex rounded-full bg-lavender-1 px-3 py-1 text-sm font-semibold text-violet-text">
-            {q.depoimentosRotulo}
+            {sobreElio.depoimentosRotulo}
           </p>
-          <p className="mt-2 text-[0.95rem] text-muted">{q.depoimentosAviso}</p>
+          <p className="mt-2 text-[0.95rem] text-muted">{sobreElio.depoimentosAviso}</p>
           <ul className="mt-5 grid gap-3 md:grid-cols-3">
-            {q.depoimentos.map((d) => (
+            {sobreElio.depoimentos.map((d) => (
               <li key={d.id} className="rounded-[14px] bg-panel p-5">
                 <Quote aria-hidden="true" className="size-5 text-coral-ink" />
                 <blockquote className="mt-2 leading-relaxed">{d.texto}</blockquote>
