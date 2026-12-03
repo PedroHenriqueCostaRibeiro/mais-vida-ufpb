@@ -96,8 +96,8 @@ export function RimFiltro() {
         <svg ref={ref} aria-hidden="true" viewBox="0 0 400 300" className="block h-auto w-full select-none">
           <defs>
             <linearGradient id={`corpo-${uid}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#dcebfb" stopOpacity={0.35} />
-              <stop offset="100%" stopColor="#dcebfb" stopOpacity={0.1} />
+              <stop offset="0%" stopColor="var(--color-sky)" stopOpacity={0.35} />
+              <stop offset="100%" stopColor="var(--color-sky)" stopOpacity={0.1} />
             </linearGradient>
           </defs>
           <path d="M-10 92H152" strokeWidth={24} strokeLinecap="round" className="stroke-coral/30" />

@@ -17,7 +17,10 @@ function reduzirMovimento() {
   }))
 }
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  Reflect.deleteProperty(window, 'speechSynthesis')
+})
 
 describe('BlocoRim', () => {
   it('tem a seção #rim com o h2 do bloco', () => {
@@ -31,6 +34,22 @@ describe('BlocoRim', () => {
     const fila = screen.getByText((_, el) => el?.tagName === "P" && el.textContent === KIDNEY.ckdParagraphs[2])
     expect(fila.textContent).toContain(KIDNEY_QUEUE_PHRASE)
     for (const p of KIDNEY.ckdParagraphs.slice(0, 2)) expect(screen.getByText(p)).toBeInTheDocument()
+  })
+
+  it('DRC: Ouvir lê os parágrafos juntos', async () => {
+    const speak = vi.fn()
+    class Fala {
+      constructor(public text = '') {}
+    }
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: { speak, cancel() {}, getVoices: () => [], speaking: false },
+    })
+    vi.stubGlobal('SpeechSynthesisUtterance', Fala)
+    const { container } = render(<BlocoRim />)
+    await userEvent.click(within(container.querySelector('#rim') as HTMLElement).getByRole('button', { name: KIDNEY.listenLabel }))
+    expect(speak.mock.calls[0][0].text).toBe(KIDNEY.ckdParagraphs.join(' '))
+    expect(screen.getByText(KIDNEY_SECTION.eyebrow!)).toBeInTheDocument()
   })
 
   it('compatibilidade: 3 etapas na ordem ABO → HLA → Prova cruzada', () => {
@@ -85,8 +104,6 @@ describe('BlocoRim', () => {
     ])
   })
 })
-
-
 
 describe('SemanaHemodialise', () => {
   it('blocos só nos dias de sessão e frase com os dias para leitores de tela', async () => {
