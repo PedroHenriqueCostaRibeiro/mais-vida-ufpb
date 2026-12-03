@@ -31,13 +31,13 @@ export function Avaliacao() {
   }
 
   return (
-    <div className="rounded-[16px] bg-ink p-7 text-white sm:p-9">
+    <div className="rounded-[16px] bg-ink p-5 text-white sm:p-9">
       <h3 className="text-2xl font-medium tracking-[-0.03em]">{a.titulo}</h3>
       <p className="mt-2 text-white/80">{a.intro}</p>
       <p id="avaliacao-pergunta" className="mt-6 font-medium">
         {a.pergunta}
       </p>
-      <div role="radiogroup" aria-labelledby="avaliacao-pergunta" className="mt-3 flex gap-1">
+      <div role="radiogroup" aria-labelledby="avaliacao-pergunta" className="mt-3 flex flex-wrap gap-1">
         {ESTRELAS.map((n) => {
           const marcada = n <= nota
           return (
@@ -53,7 +53,7 @@ export function Avaliacao() {
               tabIndex={nota === n || (nota === 0 && n === 1) ? 0 : -1}
               onClick={() => escolher(n)}
               onKeyDown={(e) => aoTeclar(e, n)}
-              className="grid size-12 place-items-center rounded-[12px] transition-transform hover:scale-110 focus-visible:outline-white"
+              className="grid size-11 place-items-center sm:size-12 rounded-[12px] transition-transform hover:scale-110 focus-visible:outline-white"
             >
               <Star
                 aria-hidden="true"

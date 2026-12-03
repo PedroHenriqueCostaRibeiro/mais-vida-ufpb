@@ -20,11 +20,11 @@ export function BlocoSobre() {
         <Equipe />
         <PlanoValidacao />
 
-        <div className="grid gap-3 lg:grid-cols-[1fr_1.4fr]">
-          <Reveal>
+        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+          <Reveal className="min-w-0">
             <Avaliacao />
           </Reveal>
-          <Reveal delay={0.08} className="min-w-0 rounded-[16px] bg-page p-7 sm:p-9">
+          <Reveal delay={0.08} className="min-w-0 rounded-[16px] bg-page p-5 sm:p-9">
             <p className="inline-flex rounded-full bg-lavender-1 px-3 py-1 text-sm font-semibold text-violet-text">
               {sobreElio.depoimentosRotulo}
             </p>
