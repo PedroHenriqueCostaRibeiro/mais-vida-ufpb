@@ -98,33 +98,6 @@
   font-size: 1.05rem;
 }
 
-.hero-secundario {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  min-height: 44px;
-  margin-top: 0.8rem;
-  padding: 0 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--color-nav-ink);
-  text-decoration: underline;
-  text-decoration-color: rgb(0 0 0 / 0.25);
-  text-underline-offset: 4px;
-}
-
-.hero-secundario:hover {
-  color: var(--color-ink);
-  text-decoration-color: currentColor;
-}
-
-.hero-secundario-icone {
-  width: 1em;
-  height: 1em;
-}
-
 /* fio pixelado */
 .fio rect {
   fill: var(--color-coral);
@@ -570,12 +543,6 @@
     font-size: calc(22 * var(--u));
   }
 
-  .hero-secundario {
-    min-height: max(32px, calc(40 * var(--u)));
-    margin-top: calc(6 * var(--u));
-    font-size: calc(17 * var(--u));
-  }
-
   .hero-faixa-area {
     position: absolute;
     bottom: calc(45 * var(--u));
@@ -605,5 +572,45 @@
 
   .hero-pontos {
     display: none;
+  }
+}
+
+/* ---------- números do texto ---------- */
+
+.hero-numeros {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.9rem 1.5rem;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 0;
+  list-style: none;
+}
+
+.hero-numero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.hero-numero-valor {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.hero-numero-rotulo {
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+
+@media (min-width: 40rem) {
+  .hero-numeros {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

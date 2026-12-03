@@ -1,23 +1,16 @@
+// Teste: modelo de rim no lugar da foto da senhora (a anterior continua em assets/img/pessoa.webp).
+import fotoPadrao from '../../assets/img/rim.webp'
 import { site } from '../../content/site'
 import { Chip } from '../ui/Chip'
-import { CELULAS_CORACAO } from '../ui/PixelHeart'
 
 type Props = { foto?: string }
 
-/** Painel 1: pessoa sorrindo sobre o gradiente menta → céu, com o chip "Vida que continua". */
-export function PersonPanel({ foto }: Props) {
+/** Painel 1: pessoa sorrindo, com o chip "Vida que continua". */
+export function PersonPanel({ foto = fotoPadrao }: Props) {
   const p = site.hero.painelPessoa
   return (
     <div className="painel painel-pessoa">
-      {foto ? (
-        <img src={foto} alt={p.alt} className="painel-pessoa-foto" />
-      ) : (
-        <svg aria-hidden="true" viewBox="0 0 7 6" className="painel-pessoa-coracao">
-          {CELULAS_CORACAO.map(({ col, lin }) => (
-            <rect key={`${col}-${lin}`} x={col + 0.12} y={lin + 0.12} width={0.76} height={0.76} rx={0.1} />
-          ))}
-        </svg>
-      )}
+      <img src={foto} alt={p.alt} className="painel-pessoa-foto" decoding="async" />
       <Chip className="painel-pessoa-chip">{p.chip}</Chip>
     </div>
   )

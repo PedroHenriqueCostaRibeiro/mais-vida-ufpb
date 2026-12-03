@@ -1,8 +1,9 @@
-import { ArrowDown } from 'lucide-react'
 import { motion } from 'motion/react'
+import { STATS } from '../../content/mv/stats'
 import { site } from '../../content/site'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { EASE, ENTRADA } from '../ui/entrada'
+import { ContadorValor } from '../ui/ContadorValor'
 import { GlassButton } from '../ui/GlassButton'
 import { PanelStrip } from './PanelStrip'
 import { PixelThread } from './PixelThread'
@@ -32,7 +33,7 @@ export function Hero({ fotoPessoa, fotoFlor }: Props) {
             {h.titulo.map((linha, i) => (
               <span key={linha} className="hero-linha">
                 <motion.span className="hero-linha-texto" {...sobe(ENTRADA.titulo + i * ENTRADA.passoTitulo, '108%')}>
-                  {linha}
+                  {i === h.titulo.length - 1 ? <span className="text-coral-ink">{linha}</span> : linha}
                 </motion.span>
                 {i < h.titulo.length - 1 ? ' ' : null}
               </span>
@@ -40,8 +41,7 @@ export function Hero({ fotoPessoa, fotoFlor }: Props) {
           </h1>
 
           <motion.p className="hero-subtitulo" {...sobe(ENTRADA.subtitulo, 12)}>
-            {h.subtitulo[0]} <br />
-            {h.subtitulo[1]}
+            {h.subtitulo}
           </motion.p>
 
           <div className="hero-acoes">
@@ -54,7 +54,11 @@ export function Hero({ fotoPessoa, fotoFlor }: Props) {
                     'data-animating': 'true',
                     initial: { opacity: 0, scale: 0.96 },
                     animate: { opacity: 1, scale: 1 },
-                    transition: { duration: 0.7, ease: EASE, delay: ENTRADA.botao },
+                    transition: {
+                      duration: 0.7,
+                      ease: EASE,
+                      delay: ENTRADA.botao,
+                    },
                   })}
             >
               <GlassButton href={h.cta.href} className="hero-botao">
@@ -64,15 +68,25 @@ export function Hero({ fotoPessoa, fotoFlor }: Props) {
               </GlassButton>
             </motion.div>
           </div>
-
-          <motion.a href={h.secundario.href} className="hero-secundario" {...sobe(ENTRADA.botao + 0.2, 8)}>
-            {h.secundario.rotulo}
-            <ArrowDown aria-hidden="true" className="hero-secundario-icone" />
-          </motion.a>
         </div>
 
         <PanelStrip fotoPessoa={fotoPessoa} fotoFlor={fotoFlor} />
       </div>
+
+      <motion.ul className="hero-numeros" aria-label={h.rotuloNumeros} {...sobe(ENTRADA.botao + 0.3, 8)}>
+        {h.numeros.map((n) => (
+          <li key={n.label} className="hero-numero">
+            <strong className="hero-numero-valor">
+              {'statId' in n ? (
+                <ContadorValor valor={STATS[n.statId].value} casas={STATS[n.statId].decimals} />
+              ) : (
+                n.value
+              )}
+            </strong>
+            <span className="hero-numero-rotulo">{n.label}</span>
+          </li>
+        ))}
+      </motion.ul>
     </section>
   )
 }

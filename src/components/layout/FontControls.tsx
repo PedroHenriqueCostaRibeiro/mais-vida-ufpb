@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { site } from '../../content/site'
 import { gravarLocal, lerLocal } from '../../lib/storage'
 
-export const NIVEIS_FONTE = [87.5, 100, 112.5, 125] as const
+export const NIVEIS_FONTE = [87.5, 100, 112.5, 125, 137.5, 150] as const
 const PADRAO = 112.5
 const CHAVE = 'mv:fonte'
 const EVENTO = 'mv:fonte'
@@ -23,12 +23,14 @@ function nivelInicial(): number {
   return aplicado ?? PADRAO
 }
 
-/** Controles A−/A+ do tamanho do texto (87,5% a 125%), salvos localmente. */
+/** Controles A−/A+ do tamanho do texto (87,5% a 150%), salvos localmente. */
 export function FontControls({ className = '' }: { className?: string }) {
   const [nivel, setNivel] = useState(nivelInicial)
 
   useEffect(() => {
     document.documentElement.style.fontSize = `${nivel}%`
+    // acima de 125% os links do topo não cabem: o menu vira ☰ (variante fonte-grande, em index.css)
+    document.documentElement.toggleAttribute('data-fonte-grande', nivel > 125)
   }, [nivel])
 
   // mantém várias instâncias (menu desktop e móvel) em sincronia

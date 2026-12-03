@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react'
 import { motion } from 'motion/react'
-import { numeros } from '../../content/numeros'
+import { heroPaineis } from '../../content/heroPaineis'
 import { site } from '../../content/site'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { formatarNumero } from '../../lib/formatar'
@@ -46,7 +46,7 @@ const CORAL: Ponto[] = [
 export function DataPanel() {
   const reduz = usePrefersReducedMotion()
   const p = site.hero.painelDados
-  const n = numeros.hero.transplantesRim
+  const n = heroPaineis.hero.transplantesRim
   const [fimCoral, fimVioleta] = [CORAL.at(-1)!, VIOLETA.at(-1)!]
 
   const desenha = (atraso: number) =>

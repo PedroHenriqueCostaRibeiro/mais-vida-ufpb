@@ -1,27 +1,35 @@
 import type { Link } from './types'
+import { equipe } from './equipe'
+import { HERO, HERO_ACTIONS } from './mv/home'
+import { CREDITS, DISCLAIMERS } from './mv/site'
+
+// Título do hero em duas linhas: o trecho anterior ao destaque e o destaque (HERO.titleHighlight).
+const DESTAQUE_INICIO = HERO.title.indexOf(HERO.titleHighlight)
 
 // Textos gerais: barra, menu, hero, acessibilidade, créditos e rodapé.
 export const site = {
   nome: 'Mais Vida',
   descricao:
-    'Site educativo sobre morte encefálica, doação de órgãos e transplante renal, feito por acadêmicos de Medicina da UFPB com a SBN – Regional Paraíba.',
+    `Site educativo sobre transplante, doação de órgãos e morte encefálica, com foco no rim, feito por acadêmicos de Medicina da UFPB com a ${equipe.parceiro}.`,
 
   pularConteudo: 'Pular para o conteúdo',
 
-  anuncio: {
-    texto: 'Em 2025, 45% das famílias disseram não à doação. Conversar antes muda isso.',
-    link: { rotulo: 'Entenda por quê', href: '#familia' } satisfies Link,
+  instituicoes: {
+    eyebrow: 'Realização',
+    titulo: 'Instituições responsáveis',
+    rotuloLogos: 'Logos das instituições',
   },
 
   menu: {
     rotuloNav: 'Navegação principal',
     links: [
-      { rotulo: 'Morte encefálica', href: '#morte-encefalica' },
-      { rotulo: 'Doação', href: '#doacao' },
+      { rotulo: 'Transplantes', href: '#transplantes' },
       { rotulo: 'Rim', href: '#rim' },
-      { rotulo: 'Família', href: '#familia' },
-      { rotulo: 'Mitos', href: '#mitos' },
+      { rotulo: 'Doação', href: '#processo-doacao' },
+      { rotulo: 'Relatos', href: '#relatos' },
+      { rotulo: 'Dúvidas', href: '#duvidas' },
       { rotulo: 'Quiz', href: '#quiz' },
+      { rotulo: 'Sobre', href: '#sobre' },
     ] satisfies Link[],
     cta: { rotulo: 'Fazer o quiz', href: '#quiz' } satisfies Link,
     abrir: 'Abrir menu',
@@ -30,19 +38,17 @@ export const site = {
   },
 
   hero: {
-    titulo: ['Doar órgãos começa', 'com uma conversa em família'] as const,
-    subtitulo: [
-      'Informação ética e acessível sobre morte encefálica, doação e transplante —',
-      'para você decidir com calma e contar sua vontade a quem você ama.',
-    ] as const,
-    cta: { rotulo: 'Converse com sua família', href: '#familia' } satisfies Link,
-    secundario: { rotulo: 'Entenda a morte encefálica', href: '#morte-encefalica' } satisfies Link,
+    titulo: [HERO.title.slice(0, DESTAQUE_INICIO).trim(), HERO.titleHighlight] as const,
+    subtitulo: HERO.subtitle,
+    cta: { rotulo: HERO_ACTIONS.primary.label, href: HERO_ACTIONS.primary.to } satisfies Link,
+    numeros: HERO.numbers,
+    rotuloNumeros: 'Números do cenário',
     rotuloPaineis: 'Destaques',
     rotuloPontos: 'Escolher destaque',
     ponto: 'Destaque {n} de {total}',
     painelPessoa: {
       chip: 'Vida que continua',
-      alt: 'Pessoa sorrindo, em fundo claro verde e azul',
+      alt: 'Mão segurando um modelo anatômico de rim, cortado ao meio para mostrar o interior',
     },
     painelDados: {
       titulo: 'Transplantes de rim em 2025',
@@ -52,7 +58,6 @@ export const site = {
       verMais: 'Ver os números',
     },
     painelFlor: {
-      alt: 'Pétalas de flor em tom coral',
       recusaTitulo: 'Recusa familiar',
       recusaTexto: 'quase metade das famílias disse não em 2025',
       recusaFonte: 'RBT/ABTO 2025',
@@ -67,11 +72,25 @@ export const site = {
     diminuir: 'Diminuir fonte',
     aumentar: 'Aumentar fonte',
     progresso: 'Progresso de leitura',
+    ouvirResumo: 'Ouvir resumo',
+    ouvirCurto: 'Ouvir',
   },
 
   rodape: {
     marca: 'Mais Vida',
-    parceiros: 'UFPB · SBN – Regional Paraíba (SBN-PB)',
+    creditos: CREDITS,
+    linksTitulo: 'Neste site',
+    links: [
+      { rotulo: 'Início', href: '#inicio' },
+      { rotulo: 'Transplantes', href: '#transplantes' },
+      { rotulo: 'Rim', href: '#rim' },
+      { rotulo: 'Processo de doação', href: '#processo-doacao' },
+      { rotulo: 'Relatos', href: '#relatos' },
+      { rotulo: 'Dúvidas', href: '#duvidas' },
+      { rotulo: 'Quiz', href: '#quiz' },
+      { rotulo: 'Sobre', href: '#sobre' },
+      { rotulo: 'Referências', href: '#referencias' },
+    ] satisfies Link[],
     contatosTitulo: 'Onde buscar informação oficial',
     contatos: [
       {
@@ -80,8 +99,8 @@ export const site = {
       },
       { nome: 'Disque Saúde', detalhes: ['136'] },
     ],
-    aviso: 'Conteúdo educativo; não substitui orientação profissional.',
-    revisao: 'Última revisão: 02/12/2026',
+    avisos: [DISCLAIMERS.medical, DISCLAIMERS.privacy],
+    revisao: 'Última revisão: 03/12/2026',
     voltarTopo: 'Voltar ao topo',
   },
 }

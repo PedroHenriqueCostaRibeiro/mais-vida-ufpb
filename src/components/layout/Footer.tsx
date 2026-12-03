@@ -20,7 +20,26 @@ export function Footer() {
             {r.marca}
           </p>
           <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-white/75">{site.descricao}</p>
-          <p className="mt-4 text-[0.95rem] text-white/75">{r.parceiros}</p>
+          <ul className="mt-4 space-y-1 text-[0.95rem] text-white/75">
+            {r.creditos.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+          <nav aria-label={r.linksTitulo} className="mt-6">
+            <h2 className="text-sm font-semibold tracking-[0.08em] text-white/70 uppercase">{r.linksTitulo}</h2>
+            <ul className="mt-2 flex flex-wrap gap-x-4">
+              {r.links.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className="inline-flex min-h-11 min-w-11 items-center text-white/85 underline decoration-white/40 underline-offset-4 hover:text-white hover:decoration-white"
+                  >
+                    {l.rotulo}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <div>
@@ -53,9 +72,12 @@ export function Footer() {
 
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 py-6 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>
-            {r.aviso} <span className="whitespace-nowrap">{r.revisao}</span>
-          </p>
+          <div className="space-y-1">
+            {r.avisos.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+            <p className="whitespace-nowrap">{r.revisao}</p>
+          </div>
           <a
             href="#inicio"
             className="inline-flex min-h-11 items-center gap-2 self-start rounded-full px-1 text-white/85 hover:text-white sm:self-auto"
