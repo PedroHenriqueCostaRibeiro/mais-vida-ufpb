@@ -1,5 +1,6 @@
 import { blocos } from '../../../content/blocos'
 import { Section } from '../../ui/Section'
+import { Constelacao } from './Constelacao'
 import { OrgaosDoaveis } from './OrgaosDoaveis'
 import { VivoFalecido } from './VivoFalecido'
 
@@ -8,7 +9,7 @@ export function BlocoTransplantes() {
     <Section id="transplantes" {...blocos.transplantes}>
       <div className="space-y-16 sm:space-y-20">
         <OrgaosDoaveis />
-        {/* Tarefa 6: inserir <Constelacao /> aqui */}
+        <Constelacao />
         <VivoFalecido />
       </div>
     </Section>
