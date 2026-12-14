@@ -6,14 +6,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:arquivo": "vite build --mode arquivo-unico",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint --deny-warnings",
     "formatar": "prettier --write .",
     "testar": "prettier --check . && oxlint --deny-warnings && tsc --noEmit && vitest run",
-    "check": "npm run testar && vite build && node scripts/check-build.mjs",
-    "entrega": "npm run check && node scripts/entrega.mjs",
+    "check": "npm run testar && vite build && node scripts/check-build.mjs web",
+    "entrega": "npm run testar && vite build --mode arquivo-unico && node scripts/check-build.mjs arquivo-unico && node scripts/entrega.mjs",
     "publicar": "node scripts/guarda-publicacao.mjs && npm run check && node scripts/publicar.mjs"
   },
   "dependencies": {
