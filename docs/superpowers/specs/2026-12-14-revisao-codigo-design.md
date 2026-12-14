@@ -31,6 +31,7 @@
 
 - **Sem cabeçalhos de segurança em produção** (só HSTS, que a Vercel põe). **Decisão:** a publicação grava um `vercel.json` na `gh-pages` com:
   - CSP: sem `unsafe-inline` em scripts. Scripts inline entram por hash sha256 calculado sobre o build; o único host externo é `https://vlibras.gov.br`.
+    - **Ajuste de 14/12/2026 (decisão do Pedro, opção 1):** o VLibras 7.12 redireciona (302) os arquivos de `vlibras.gov.br/app/` para `https://cdn.jsdelivr.net/gh/spbgovbr-vlibras/`. A CSP libera só esse caminho do jsdelivr (não o host inteiro) em `script-src`, `img-src` e `font-src`, e `frame-src https://vlibras.gov.br` para o iframe do avatar.
   - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` fechando câmera, microfone, geolocalização e pagamento, e `X-Frame-Options: DENY` junto com `frame-ancestors 'none'`.
   - O GitHub Pages não aceita cabeçalhos e continua sem eles. O endereço oficial (QR Code) é o da Vercel.
 - **VLibras:** o `onload` inline do `index.html` impede uma CSP sem `unsafe-inline`. **Decisão:** carregar o VLibras pelo bundle (`src/a11y/vlibras.ts`).
