@@ -49,4 +49,11 @@ describe('vercelJson', () => {
   it('aplica os cabeçalhos a todas as rotas', () => {
     expect(JSON.parse(vercelJson(html)).headers[0].source).toBe('/(.*)')
   })
+
+  it('cache longo e imutável nos assets (nomes com hash)', () => {
+    expect(JSON.parse(vercelJson(html)).headers[1]).toEqual({
+      source: '/assets/(.*)',
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+    })
+  })
 })

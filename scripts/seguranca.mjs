@@ -46,6 +46,20 @@ export function cabecalhosSeguranca(html, { relatorio = false } = {}) {
   ]
 }
 
+/** Os assets do build web têm hash no nome: podem ficar em cache por um ano. */
+export const CACHE_ASSETS = { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }
+
 export function vercelJson(html, opcoes) {
-  return JSON.stringify({ headers: [{ source: '/(.*)', headers: cabecalhosSeguranca(html, opcoes) }] }, null, 2) + '\n'
+  return (
+    JSON.stringify(
+      {
+        headers: [
+          { source: '/(.*)', headers: cabecalhosSeguranca(html, opcoes) },
+          { source: '/assets/(.*)', headers: [CACHE_ASSETS] },
+        ],
+      },
+      null,
+      2,
+    ) + '\n'
+  )
 }
