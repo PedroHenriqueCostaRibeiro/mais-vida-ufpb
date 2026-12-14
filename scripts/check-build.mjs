@@ -2,9 +2,13 @@
 // - arquivo-unico: dist-arquivo/index.html é um único HTML autocontido. Falha (exit 1) se: houver outro
 //   arquivo na pasta; o HTML passar de 6 MB; existir <script src> ou <link href> externo que não seja do
 //   VLibras; existir <script type="module" src=...>.
-// - web: dist/index.html existe (as conferências do build em partes vêm em scripts/manifesto.mjs).
+// - web: dist/ em partes; ver conferirWeb() abaixo.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
+import { importsEstaticos } from './manifesto.mjs'
+
+// JS da primeira carga do build web. Medido em 14/12/2026: 579.535 bytes; limite = medida + 10%.
+const LIMITE_JS_INICIAL = Math.ceil(579535 * 1.1)
 
 const MODO = process.argv[2]
 if (MODO !== 'web' && MODO !== 'arquivo-unico') {
@@ -12,12 +16,47 @@ if (MODO !== 'web' && MODO !== 'arquivo-unico') {
   process.exit(1)
 }
 
-if (MODO === 'web') {
-  if (!existsSync(join('dist', 'index.html'))) {
-    console.error('ERRO: dist/index.html não foi gerado. Rode "vite build" antes.')
+if (MODO === 'web') conferirWeb()
+
+/**
+ * Build web (dist/), em partes. Falha se: alguma URL de <script src> ou <link href> do index.html não for
+ * relativa (./), data: ou #; o termo .docx não for carregado sob demanda; o JS da primeira carga passar do limite.
+ */
+function conferirWeb() {
+  const indice = join('dist', 'index.html')
+  const caminhoManifesto = join('dist', '.vite', 'manifest.json')
+  if (!existsSync(indice) || !existsSync(caminhoManifesto)) {
+    console.error('ERRO: dist/index.html ou dist/.vite/manifest.json não existe. Rode "vite build" antes.')
     process.exit(1)
   }
-  console.log('OK: dist/index.html (build web)')
+  const html = readFileSync(indice, 'utf8')
+  const manifesto = JSON.parse(readFileSync(caminhoManifesto, 'utf8'))
+  const errosWeb = []
+
+  const relativa = (url) => url.startsWith('./') || url.startsWith('data:') || url.startsWith('#')
+  for (const m of html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)\s*=\s*["']([^"']*)["']/gi)) {
+    if (!relativa(m[1])) errosWeb.push(`URL não relativa no index.html: ${m[1]} (quebra no subcaminho do GitHub Pages)`)
+  }
+
+  if (!manifesto['src/lib/consentDocx.ts']?.isDynamicEntry) {
+    errosWeb.push('src/lib/consentDocx.ts não é carregado sob demanda (isDynamicEntry)')
+  }
+
+  const jsInicial = importsEstaticos(manifesto)
+    .map((chave) => manifesto[chave].file)
+    .filter((arquivo) => arquivo.endsWith('.js'))
+    .reduce((soma, arquivo) => soma + statSync(join('dist', arquivo)).size, 0)
+  if (jsInicial > LIMITE_JS_INICIAL) {
+    errosWeb.push(
+      `JS inicial com ${(jsInicial / 1024).toFixed(1)} KB (limite ${(LIMITE_JS_INICIAL / 1024).toFixed(1)} KB)`,
+    )
+  }
+
+  if (errosWeb.length) {
+    for (const e of errosWeb) console.error('ERRO:', e)
+    process.exit(1)
+  }
+  console.log(`OK: dist/index.html (build web, JS inicial ${(jsInicial / 1024).toFixed(1)} KB)`)
   process.exit(0)
 }
 
