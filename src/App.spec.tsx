@@ -22,6 +22,14 @@ describe('App', () => {
     for (const h of alvos) expect(document.getElementById(h.slice(1)), h).not.toBeNull()
   })
 
+  it('todo campo de texto tem borda com contraste de 3:1 (border-black/55)', () => {
+    const { container } = render(<App />)
+    const campos = [...container.querySelectorAll<HTMLInputElement>('input[type=text], input[type=search]')]
+    expect(campos.length).toBeGreaterThan(0)
+    const fracos = campos.filter((c) => !c.className.split(/\s+/).includes('border-black/55'))
+    expect(fracos.map((c) => c.id || c.name || c.type)).toEqual([])
+  })
+
   it('nenhum link interno usa rota do mv', () => {
     const { container } = render(<App />)
     expect(container.querySelectorAll('a[href^="/"]')).toHaveLength(0)

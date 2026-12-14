@@ -70,7 +70,7 @@ export function BuscaFaq() {
           onChange={(e) => setConsulta(e.target.value)}
           placeholder={FAQ_SEARCH_PLACEHOLDER}
           autoComplete="off"
-          className="block min-h-12 w-full rounded-full border border-black/20 bg-page pr-12 pl-12 text-base placeholder:text-[#6b6d71] focus:border-violet-text [&::-webkit-search-cancel-button]:hidden"
+          className="block min-h-12 w-full rounded-full border border-black/55 bg-page pr-12 pl-12 text-base placeholder:text-[#6b6d71] focus:border-violet-text [&::-webkit-search-cancel-button]:hidden"
         />
         {consulta && (
           <button

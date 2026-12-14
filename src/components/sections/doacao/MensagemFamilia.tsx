@@ -62,7 +62,7 @@ export function MensagemFamilia() {
               setAviso('')
               setFalhou(false)
             }}
-            className="mt-2 block min-h-12 w-full rounded-[12px] border border-black/20 bg-page px-4 text-base focus:border-violet-text"
+            className="mt-2 block min-h-12 w-full rounded-[12px] border border-black/55 bg-page px-4 text-base focus:border-violet-text"
           />
         </div>
 
