@@ -9,3 +9,8 @@ assets-originais/
 .agents/
 .claude/
 skills-lock.json
+# material de terceiros e cópias locais: ficam no disco, fora do git
+docs/index.html
+docs/links.txt
+docs/*.pdf
+img/
