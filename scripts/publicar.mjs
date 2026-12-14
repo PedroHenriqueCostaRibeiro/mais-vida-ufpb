@@ -7,6 +7,7 @@
 // Uso: npm run publicar   (roda o check antes)
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
+import { verificarPublicacao } from './guarda-publicacao.mjs'
 import { vercelJson } from './seguranca.mjs'
 
 const BRANCH = 'gh-pages'
@@ -19,6 +20,9 @@ if (!existsSync(ARQUIVO)) {
   console.error(`ERRO: ${ARQUIVO} não existe. Rode "npm run check" antes.`)
   process.exit(1)
 }
+
+// só da main limpa e igual a origin/main (de novo aqui, caso o script seja rodado direto)
+verificarPublicacao()
 
 // blobs do site
 const blobSite = git(['hash-object', '-w', ARQUIVO])
