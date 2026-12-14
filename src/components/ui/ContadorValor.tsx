@@ -1,7 +1,7 @@
 import { useInView } from 'motion/react'
 import { useRef } from 'react'
 import { useCountUp } from '../../hooks/useCountUp'
-import { formatNumber } from '../../lib/mv/format'
+import { formatarNumero } from '../../lib/formatar'
 
 type Props = { valor: number; casas?: number; sufixo?: string; className?: string; duracaoMs?: number }
 
@@ -13,11 +13,11 @@ export function ContadorValor({ valor, casas = 0, sufixo = '', className = '', d
   return (
     <span ref={ref} className={`tabular-nums ${className}`}>
       <span aria-hidden="true">
-        {formatNumber(atual, casas)}
+        {formatarNumero(atual, casas)}
         {sufixo}
       </span>
       <span className="sr-only">
-        {formatNumber(valor, casas)}
+        {formatarNumero(valor, casas)}
         {sufixo}
       </span>
     </span>

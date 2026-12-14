@@ -3,7 +3,7 @@ import { FUNNEL_ITEMS, FUNNEL_SCALE, FUNNEL_SECTION } from '../../../content/mv/
 import { STATS } from '../../../content/mv/stats'
 import type { StatId } from '../../../content/mv/types'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
-import { formatNumber, formatPercent } from '../../../lib/mv/format'
+import { formatarNumero, formatarPercentual } from '../../../lib/formatar'
 import { ContadorValor } from '../../ui/ContadorValor'
 import { EASE } from '../../ui/entrada'
 import { Reveal } from '../../ui/Reveal'
@@ -25,7 +25,7 @@ type Item = (typeof FUNNEL_ITEMS)[number]
 
 function frase(item: Item): string {
   const valor = STATS[item.statId].value
-  return `${formatNumber(valor)} ${item.label} (${formatPercent(valor / STATS[item.base as StatId].value, 0)} ${item.baseLabel})`
+  return `${formatarNumero(valor)} ${item.label} (${formatarPercentual(valor / STATS[item.base as StatId].value, 0)} ${item.baseLabel})`
 }
 
 function Barra({ razao, indice, className }: { razao: number; indice: number; className: string }) {
@@ -57,8 +57,8 @@ export function FunilDoacao() {
         <div aria-hidden="true" className="min-w-0 rounded-card bg-page p-5 sm:p-8 lg:p-10">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-dashed border-black/15 pb-5">
             <p className="text-sm font-semibold text-ink">
-              <span className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{formatNumber(TOTAL)}</span>{' '}
-              <span className="text-muted">= {formatPercent(1, 0)}</span>
+              <span className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{formatarNumero(TOTAL)}</span>{' '}
+              <span className="text-muted">= {formatarPercentual(1, 0)}</span>
             </p>
             <p className="text-sm text-muted">{FUNNEL_SCALE.label}</p>
           </div>

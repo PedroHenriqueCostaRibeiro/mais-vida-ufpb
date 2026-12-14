@@ -26,3 +26,8 @@ export function formatarVariacao(razao: number, casas = 1): string {
   }
   return f.format(razao)
 }
+
+/** Formata uma razão como percentual (0,527 → "52,7%"). */
+export function formatarPercentual(razao: number, casas = 1): string {
+  return `${formatarNumero(razao * 100, casas)}%`
+}

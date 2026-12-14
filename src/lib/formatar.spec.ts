@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatarNumero, formatarVariacao } from './formatar'
+import { formatarNumero, formatarPercentual, formatarVariacao } from './formatar'
 
 describe('formatarNumero', () => {
   it('usa ponto como separador de milhar', () => {
@@ -10,6 +10,7 @@ describe('formatarNumero', () => {
   it('usa vírgula decimal com casas fixas', () => {
     expect(formatarNumero(11, 1)).toBe('11,0')
     expect(formatarNumero(20.3, 1)).toBe('20,3')
+    expect(formatarNumero(20.2, 1)).toBe('20,2')
   })
 
   it('arredonda valores intermediários (contadores)', () => {
@@ -25,5 +26,15 @@ describe('formatarVariacao', () => {
 
   it('zero sem sinal', () => {
     expect(formatarVariacao(0)).toBe('0,0%')
+  })
+})
+
+describe('formatarPercentual', () => {
+  it('converte a razão em percentual com uma casa por padrão', () => {
+    expect(formatarPercentual(38925 / 73877)).toBe('52,7%')
+  })
+
+  it('aceita o número de casas', () => {
+    expect(formatarPercentual(4200 / 9261, 0)).toBe('45%')
   })
 })

@@ -16,7 +16,7 @@ import {
 import { DISCLAIMERS } from '../../../content/mv/site'
 import { STATS } from '../../../content/mv/stats'
 import { STORIES } from '../../../content/mv/stories'
-import { formatNumber, formatPercent } from '../../../lib/mv/format'
+import { formatarNumero, formatarPercentual } from '../../../lib/formatar'
 import { CenarioNumeros } from './CenarioNumeros'
 import { FunilDoacao } from './FunilDoacao'
 import { OQueETransplante } from './OQueETransplante'
@@ -46,7 +46,7 @@ describe('Hero com o texto novo', () => {
     globalThis.__REDUCED_MOTION__ = true
     render(<Hero />)
     expect(screen.getByText(HERO.numbers[0].value)).toBeInTheDocument()
-    expect(screen.getAllByText(formatNumber(STATS.waitingListKidney2025.value)).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(formatarNumero(STATS.waitingListKidney2025.value)).length).toBeGreaterThan(0)
     expect(screen.getByText(HERO.numbers[2].value)).toBeInTheDocument()
     for (const n of HERO.numbers) expect(screen.getByText(n.label)).toBeInTheDocument()
   })
@@ -73,7 +73,7 @@ describe('CenarioNumeros', () => {
     expect(screen.getByRole('heading', { level: 2, name: IMPACT_SECTION.title })).toBeInTheDocument()
     for (const id of IMPACT_STATS) {
       const s = STATS[id]
-      expect(screen.getAllByText(formatNumber(s.value, s.decimals)).length).toBeGreaterThan(0)
+      expect(screen.getAllByText(formatarNumero(s.value, s.decimals)).length).toBeGreaterThan(0)
       expect(screen.getByText(s.label)).toBeInTheDocument()
       expect(screen.getAllByText(new RegExp(s.source.replace(/[()]/g, '\\$&'))).length).toBeGreaterThan(0)
     }
@@ -101,7 +101,7 @@ describe('FunilDoacao', () => {
     expect(screen.getByRole('heading', { level: 2, name: FUNNEL_SECTION.title })).toBeInTheDocument()
     for (const i of FUNNEL_ITEMS) {
       const v = STATS[i.statId].value
-      const frase = `${formatNumber(v)} ${i.label} (${formatPercent(v / STATS[i.base].value, 0)} ${i.baseLabel})`
+      const frase = `${formatarNumero(v)} ${i.label} (${formatarPercentual(v / STATS[i.base].value, 0)} ${i.baseLabel})`
       expect(screen.getByText(frase)).toBeInTheDocument()
     }
     expect(screen.getByText(FUNNEL_SCALE.label)).toBeInTheDocument()

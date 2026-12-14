@@ -1,4 +1,4 @@
-import { formatNumber, formatPercent } from '../../lib/mv/format'
+import { formatarNumero, formatarPercentual } from '../../lib/formatar'
 import { LIVES_PER_DONOR } from './organs'
 import { STATS } from './stats'
 import type { SectionCopy, StatId } from './types'
@@ -86,12 +86,12 @@ export const IMPACT_STATS: StatId[] = [
 export const FUNNEL_SECTION: SectionCopy = {
   eyebrow: 'Funil da doação',
   title: `Para onde vão os potenciais doadores (${STATS.potentialDonors2024.year})`,
-  intro: `Em ${STATS.potentialDonors2024.year}, ${formatNumber(STATS.potentialDonors2024.value)} potenciais doadores foram notificados no Brasil. Veja quantos chegaram a doar — e onde o caminho se interrompeu.`,
+  intro: `Em ${STATS.potentialDonors2024.year}, ${formatarNumero(STATS.potentialDonors2024.value)} potenciais doadores foram notificados no Brasil. Veja quantos chegaram a doar — e onde o caminho se interrompeu.`,
 }
 
 /** Escala das barras do funil: cada barra cheia equivale aos potenciais doadores notificados. */
 export const FUNNEL_SCALE = {
-  label: `Barra cheia = ${formatNumber(STATS.potentialDonors2024.value)} potenciais doadores notificados`,
+  label: `Barra cheia = ${formatarNumero(STATS.potentialDonors2024.value)} potenciais doadores notificados`,
   source: `Fonte: ${STATS.potentialDonors2024.source}`,
 } as const
 
@@ -145,7 +145,7 @@ export const FUNNEL_ITEMS: {
 
 /** Proporção de recusas em palavras ("Quase metade" entre 40% e 50%); fora dessa faixa, o percentual arredondado. */
 function refusalShareInWords(ratio: number): string {
-  return ratio >= 0.4 && ratio < 0.5 ? 'Quase metade' : formatPercent(ratio, 0)
+  return ratio >= 0.4 && ratio < 0.5 ? 'Quase metade' : formatarPercentual(ratio, 0)
 }
 
 export const REFUSAL_CALLOUT = {
