@@ -2,6 +2,8 @@ import type { Link } from './types'
 import { equipe } from './equipe'
 import { HERO, HERO_ACTIONS } from './mv/home'
 import { CREDITS, DISCLAIMERS } from './mv/site'
+import { STATS, razao } from './mv/stats'
+import { formatarVariacao } from '../lib/formatar'
 
 // Título do hero em duas linhas: o trecho anterior ao destaque e o destaque (HERO.titleHighlight).
 const DESTAQUE_INICIO = HERO.title.indexOf(HERO.titleHighlight)
@@ -52,7 +54,7 @@ export const site = {
     },
     painelDados: {
       titulo: 'Transplantes de rim em 2025',
-      variacao: '+5,9% vs 2024',
+      variacao: `${formatarVariacao(razao('kidneyTransplants2025', 'kidneyTransplants2024') - 1)} vs ${STATS.kidneyTransplants2024.year}`,
       texto: 'recorde no Brasil',
       fonte: 'Fonte: RBT/ABTO 2025',
       verMais: 'Ver os números',

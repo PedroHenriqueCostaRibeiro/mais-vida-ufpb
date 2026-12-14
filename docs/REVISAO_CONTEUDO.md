@@ -33,7 +33,7 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
   Correção:
 - [ ] Em 2025 foram feitos 6.697 transplantes de rim, recorde no Brasil — fonte: RBT/ABTO 2025
   Correção:
-- [ ] Os transplantes de rim cresceram +5,9% em relação a 2024 — fonte: RBT/ABTO 2025. **Atenção:** a `motivacao.md` cita 6.297 transplantes de rim em 2024, o que daria +6,4%. Confirmar qual número de 2024 usar.
+- [ ] Os transplantes de rim cresceram +5,9% em relação a 2024 — fonte: RBT/ABTO 2025. **Atenção:** a `motivacao.md` cita 6.297 transplantes de rim em 2024, o que daria +6,4%. Confirmar qual número de 2024 usar. Resolvido em 14/12/2026: a RBT 2025 traz 6.325 transplantes de rim em 2024 (+5,9%) e 20,3 doadores pmp; `stats.ts` usa esses valores.
   Correção:
 - [ ] Um único doador pode salvar até 8 vidas — fonte: ABTO News nº 9/2025
   Correção:
@@ -50,7 +50,7 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
   Correção:
 - [ ] 173.408 pessoas fazem diálise no Brasil — fonte: Censo Brasileiro de Diálise, SBN 2025
   Correção:
-- [ ] Paraíba: 11,0 doadores por milhão de habitantes; Brasil: 20,3 — fonte: RBT/ABTO 2025. **Atenção:** a `motivacao.md` cita 20,2 (Ministério da Saúde). Confirmar qual usar.
+- [ ] Paraíba: 11,0 doadores por milhão de habitantes; Brasil: 20,3 — fonte: RBT/ABTO 2025. **Atenção:** a `motivacao.md` cita 20,2 (Ministério da Saúde). Confirmar qual usar. Resolvido em 14/12/2026: a RBT 2025 traz 6.325 transplantes de rim em 2024 (+5,9%) e 20,3 doadores pmp; `stats.ts` usa esses valores.
   Correção:
 - [ ] Paraíba: 49% de recusa familiar nas entrevistas — fonte: RBT/ABTO 2025
   Correção:

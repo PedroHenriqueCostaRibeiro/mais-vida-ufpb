@@ -12,6 +12,15 @@ export type StatId =
   | 'familyRefusals2024'
   | 'medicalContraindications2024'
   | 'cardiacArrestLosses2024'
+  | 'kidneyTransplants2025'
+  | 'kidneyTransplantsDeceased2025'
+  | 'kidneyTransplantsLiving2025'
+  | 'familyInterviews2025'
+  | 'familyRefusals2025'
+  | 'pbEffectiveDonorsPmp2025'
+  | 'pbFamilyRefusalRate2025'
+  | 'pbKidneyTransplants2025'
+  | 'pbKidneyWaitingList2025'
 
 export type Stat = {
   id: StatId
@@ -20,6 +29,8 @@ export type Stat = {
   year: number
   source: string
   decimals?: number
+  /** Sufixo exibido depois do valor (ex.: "%"). */
+  suffix?: string
 }
 
 export type SectionCopy = { eyebrow?: string; title: string; intro?: string }

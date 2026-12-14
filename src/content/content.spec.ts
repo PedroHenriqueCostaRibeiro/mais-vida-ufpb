@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { equipe } from './equipe'
-import { STATS } from './mv/stats'
+import { site } from './site'
+import { STATS, razao } from './mv/stats'
 import { MYTHS } from './mv/myths'
 import { QUIZ } from './mv/quiz'
 import { STORIES } from './mv/stories'
@@ -77,6 +79,29 @@ describe('conteúdo', () => {
       expect(s.source.length).toBeGreaterThan(0)
       expect(s.year).toBeGreaterThanOrEqual(2024)
     }
+  })
+
+  it('variação do rim calculada pela série da RBT 2025', () => {
+    expect(site.hero.painelDados.variacao).toBe('+5,9% vs 2024')
+  })
+
+  it('rim 2025 = doador falecido + doador vivo', () => {
+    expect(STATS.kidneyTransplantsDeceased2025.value + STATS.kidneyTransplantsLiving2025.value).toBe(
+      STATS.kidneyTransplants2025.value,
+    )
+  })
+
+  it('recusa de 2025 calculada', () => {
+    expect(Math.round(razao('familyRefusals2025', 'familyInterviews2025') * 100)).toBe(45)
+    expect(STATS.familyRefusals2025.label).toBe('recusas familiares em 2025 (45% das entrevistas)')
+  })
+
+  it('a Paraíba cita o Brasil pelo mesmo número de STATS', () => {
+    expect(STATS.pbEffectiveDonorsPmp2025.label).toBe('doadores por milhão de habitantes (Brasil: 20,3)')
+  })
+
+  it('site.ts não tem percentual escrito à mão', () => {
+    expect(readFileSync('src/content/site.ts', 'utf8')).not.toMatch(/\d\s?%/)
   })
 
   it('o parceiro é a Sociedade Paraibana de Nefrologia', () => {

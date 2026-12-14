@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatarNumero } from './formatar'
+import { formatarNumero, formatarVariacao } from './formatar'
 
 describe('formatarNumero', () => {
   it('usa ponto como separador de milhar', () => {
@@ -14,5 +14,16 @@ describe('formatarNumero', () => {
 
   it('arredonda valores intermediários (contadores)', () => {
     expect(formatarNumero(6696.6)).toBe('6.697')
+  })
+})
+
+describe('formatarVariacao', () => {
+  it('mostra o sinal e uma casa decimal', () => {
+    expect(formatarVariacao(6697 / 6325 - 1)).toBe('+5,9%')
+    expect(formatarVariacao(-0.02)).toBe('-2,0%')
+  })
+
+  it('zero sem sinal', () => {
+    expect(formatarVariacao(0)).toBe('0,0%')
   })
 })
