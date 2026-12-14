@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cabecalhosSeguranca, hashesDeScriptsInline, politicaCsp, vercelJson } from './seguranca.mjs'
+import { CDN_VLIBRAS, cabecalhosSeguranca, hashesDeScriptsInline, politicaCsp, vercelJson } from './seguranca.mjs'
 
 const html = '<script>alert(1)</script><script type="module" src="./a.js"></script>'
 const HASH = "'sha256-bhHHL3z2vDgxUt0W3dWQOrprscmda2Y5pLsLg4GF+pI='"
@@ -14,6 +14,17 @@ describe('politicaCsp', () => {
   it('libera scripts inline por hash, sem unsafe-inline', () => {
     expect(politicaCsp(html)).toContain(`script-src 'self' ${HASH} https://vlibras.gov.br`)
     expect(politicaCsp(html)).not.toMatch(/script-src[^;]*'unsafe-inline'/)
+  })
+
+  it('libera o VLibras: o iframe do avatar e só o caminho do VLibras no jsdelivr (para onde o gov.br redireciona)', () => {
+    const csp = politicaCsp(html)
+    expect(csp).toContain('frame-src https://vlibras.gov.br')
+    for (const diretiva of ['script-src', 'img-src', 'font-src']) {
+      const valor = csp.split('; ').find((d) => d.startsWith(`${diretiva} `))
+      expect(valor).toContain(`https://vlibras.gov.br ${CDN_VLIBRAS}`)
+    }
+    expect(CDN_VLIBRAS).toBe('https://cdn.jsdelivr.net/gh/spbgovbr-vlibras/')
+    expect(csp).not.toMatch(/https:\/\/cdn\.jsdelivr\.net(?!\/gh\/spbgovbr-vlibras\/)/)
   })
 
   it('proíbe o site dentro de frames', () => {

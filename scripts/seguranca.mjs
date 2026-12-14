@@ -4,6 +4,8 @@
 import { createHash } from 'node:crypto'
 
 export const HOST_VLIBRAS = 'https://vlibras.gov.br'
+/** O gov.br redireciona os arquivos do VLibras (302) para este caminho no jsdelivr. Só o caminho, não o host inteiro. */
+export const CDN_VLIBRAS = 'https://cdn.jsdelivr.net/gh/spbgovbr-vlibras/'
 
 /** 'sha256-<base64>' do texto exato de cada <script> sem src. */
 export function hashesDeScriptsInline(html) {
@@ -16,16 +18,17 @@ export function hashesDeScriptsInline(html) {
 }
 
 export function politicaCsp(html) {
-  const scripts = ["'self'", ...hashesDeScriptsInline(html), HOST_VLIBRAS].join(' ')
+  const scripts = ["'self'", ...hashesDeScriptsInline(html), HOST_VLIBRAS, CDN_VLIBRAS].join(' ')
   return [
     "default-src 'self'",
     `script-src ${scripts}`,
     `style-src 'self' 'unsafe-inline' ${HOST_VLIBRAS}`,
-    `img-src 'self' data: blob: ${HOST_VLIBRAS}`,
-    `font-src 'self' data: ${HOST_VLIBRAS}`,
+    `img-src 'self' data: blob: ${HOST_VLIBRAS} ${CDN_VLIBRAS}`,
+    `font-src 'self' data: ${HOST_VLIBRAS} ${CDN_VLIBRAS}`,
     `connect-src 'self' ${HOST_VLIBRAS} https://*.vlibras.gov.br`,
     `media-src 'self' blob: ${HOST_VLIBRAS}`,
     "worker-src 'self' blob:",
+    `frame-src ${HOST_VLIBRAS}`,
     "frame-ancestors 'none'",
     "base-uri 'none'",
     "form-action 'none'",
