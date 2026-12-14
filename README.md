@@ -9,7 +9,9 @@ Site educativo sobre transplante, doação de órgãos e morte encefálica, com 
 ```bash
 npm install
 npm run dev      # servidor de desenvolvimento em http://localhost:5173
-npm run testar   # tsc + Vitest
+npm run testar   # Prettier (--check) + oxlint + tsc + Vitest
+npm run formatar # aplica o Prettier em todo o código
+npm run lint     # oxlint (regras de hooks do React incluídas)
 npm run check    # testar + build + conferência do build (scripts/check-build.mjs)
 ```
 

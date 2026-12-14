@@ -59,6 +59,7 @@
 - O termo junta os órgãos numa string com dois espaços e a prévia separa de volta com `split('  ')`. **Decisão:** o termo expõe a lista.
 - Pastas `content/mv/` e `lib/mv/` herdadas do projeto portado. **Decisão:** juntar em `content/` e `lib/`.
 - Estilo misturado (aspas duplas e ponto e vírgula em 5 arquivos) e nenhum linter. **Decisão:** Prettier e ESLint.
+  - **Ajuste de 14/12/2026 (decisão do Pedro, opção 1):** o `typescript-eslint` não aceita o TypeScript 7 (sem a API JS clássica). O linter é o **oxlint**, com as regras de hooks do React (`rules-of-hooks` como erro, `exhaustive-deps` como aviso, avisos reprovam o `testar`).
 
 ### 5. Peso da página
 
