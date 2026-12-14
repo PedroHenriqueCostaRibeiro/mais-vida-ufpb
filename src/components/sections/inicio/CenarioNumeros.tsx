@@ -2,8 +2,7 @@ import { MapPin } from 'lucide-react'
 import { heroPaineis } from '../../../content/heroPaineis'
 import { IMPACT_SECTION, IMPACT_STATS } from '../../../content/mv/home'
 import { STATS } from '../../../content/mv/stats'
-import { Contador, LinhaFonte } from '../../ui/Contador'
-import { ContadorValor } from '../../ui/ContadorValor'
+import { ContadorValor, LinhaFonte } from '../../ui/ContadorValor'
 import { Reveal } from '../../ui/Reveal'
 import { Section } from '../../ui/Section'
 
@@ -50,13 +49,21 @@ export function CenarioNumeros() {
             <p className="mt-3 leading-relaxed text-muted">{pb.intro}</p>
           </div>
           <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            {pb.itens.map((n) => (
-              <li key={n.id} className="flex min-w-0 flex-col border-t border-black/10 pt-4">
-                <Contador numero={n} className="text-[2.2rem] leading-none font-semibold tracking-[-0.03em]" />
-                <span className="mt-2 leading-snug text-ink">{n.rotulo}</span>
-                <LinhaFonte numero={n} className="mt-1" />
-              </li>
-            ))}
+            {pb.itens.map((id) => {
+              const s = STATS[id]
+              return (
+                <li key={id} className="flex min-w-0 flex-col border-t border-black/10 pt-4">
+                  <ContadorValor
+                    valor={s.value}
+                    casas={s.decimals}
+                    sufixo={s.suffix}
+                    className="text-[2.2rem] leading-none font-semibold tracking-[-0.03em]"
+                  />
+                  <span className="mt-2 leading-snug text-ink">{s.label}</span>
+                  <LinhaFonte fonte={s.source} className="mt-1" />
+                </li>
+              )
+            })}
           </ul>
         </article>
       </Reveal>

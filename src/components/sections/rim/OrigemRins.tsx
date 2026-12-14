@@ -1,14 +1,16 @@
 import { motion } from 'motion/react'
+import { STATS } from '../../../content/mv/stats'
 import { rim } from '../../../content/rim'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
-import { Contador, LinhaFonte } from '../../ui/Contador'
+import { ContadorValor, LinhaFonte } from '../../ui/ContadorValor'
 import { EASE } from '../../ui/entrada'
 import { Subsecao } from '../../ui/Subsecao'
 
 export function OrigemRins() {
   const reduz = usePrefersReducedMotion()
-  const { titulo, itens } = rim.doadores
-  const total = itens.reduce((s, n) => s + n.valor, 0)
+  const { titulo } = rim.doadores
+  const itens = rim.doadores.itens.map((id) => STATS[id])
+  const total = itens.reduce((soma, s) => soma + s.value, 0)
   const cor = (i: number) => (i === 0 ? 'bg-coral' : 'bg-violet')
   return (
     <Subsecao id="origem-rins" titulo={titulo}>
@@ -16,12 +18,12 @@ export function OrigemRins() {
         <div aria-hidden="true" className="flex h-4 overflow-hidden rounded-full bg-white/10">
           {itens.map((n, i) =>
             reduz ? (
-              <span key={n.id} className={cor(i)} style={{ width: `${(n.valor / total) * 100}%` }} />
+              <span key={n.id} className={cor(i)} style={{ width: `${(n.value / total) * 100}%` }} />
             ) : (
               <motion.span
                 key={n.id}
                 className={cor(i)}
-                style={{ width: `${(n.valor / total) * 100}%`, transformOrigin: 'left' }}
+                style={{ width: `${(n.value / total) * 100}%`, transformOrigin: 'left' }}
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true }}
@@ -35,10 +37,15 @@ export function OrigemRins() {
             <li key={n.id} className="flex min-w-0 flex-col">
               <span className="flex items-center gap-2">
                 <span aria-hidden="true" className={`size-3 rounded-[3px] ${cor(i)}`} />
-                <Contador numero={n} className="text-4xl font-semibold tracking-[-0.03em]" />
+                <ContadorValor
+                  valor={n.value}
+                  casas={n.decimals}
+                  sufixo={n.suffix}
+                  className="text-4xl font-semibold tracking-[-0.03em]"
+                />
               </span>
-              <span className="mt-1 text-white/85">{n.rotulo}</span>
-              <LinhaFonte numero={n} escuro className="mt-1" />
+              <span className="mt-1 text-white/85">{n.label}</span>
+              <LinhaFonte fonte={n.source} escuro className="mt-1" />
             </li>
           ))}
         </ul>

@@ -54,26 +54,14 @@ describe('conteúdo', () => {
     expect(achados).toEqual([])
   })
 
-  it('todo Numero tem fonte com ano >= 2024', () => {
-    const semFonte: string[] = []
-    let total = 0
-    for (const [arquivo, mod] of Object.entries(modulos)) {
-      percorrer(mod, (v, caminho) => {
-        if (!v || typeof v !== 'object' || Array.isArray(v)) return
-        const o = v as Record<string, unknown>
-        if (typeof o.valor !== 'number') return
-        total++
-        const fonte = o.fonte as { rotulo?: unknown; ano?: unknown } | undefined
-        const ok =
-          fonte && typeof fonte.rotulo === 'string' && fonte.rotulo.length > 0 && typeof fonte.ano === 'number' && fonte.ano >= 2024
-        if (!ok) semFonte.push(`${arquivo}${caminho}`)
-      })
+  it('heroPaineis.ts e rim.ts não digitam números: leem STATS', () => {
+    for (const arquivo of ['src/content/heroPaineis.ts', 'src/content/rim.ts']) {
+      expect(readFileSync(arquivo, 'utf8')).not.toMatch(/valor:\s*\d/)
     }
-    expect(total).toBeGreaterThan(3)
-    expect(semFonte).toEqual([])
+    expect(readFileSync('src/content/heroPaineis.ts', 'utf8')).not.toMatch(/Brasil: \d/)
   })
 
-  it('todo Stat tem fonte e ano >= 2024', () => {
+  it('todo Stat tem year >= 2024 e source não vazio', () => {
     expect(Object.keys(STATS).length).toBeGreaterThan(0)
     for (const s of Object.values(STATS)) {
       expect(s.source.length).toBeGreaterThan(0)

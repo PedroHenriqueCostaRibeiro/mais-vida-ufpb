@@ -1,5 +1,5 @@
-import { fontes } from './fontes'
-import type { Bloco, Numero } from './types'
+import type { StatId } from './mv/types'
+import type { Bloco } from './types'
 
 export const rim = {
   dialise: {
@@ -21,9 +21,6 @@ export const rim = {
 
   doadores: {
     titulo: 'De onde vieram os rins transplantados em 2025',
-    itens: [
-      { id: 'rim-falecido', valor: 5844, rotulo: 'com doador falecido', fonte: fontes.rbt2025 },
-      { id: 'rim-vivo', valor: 853, rotulo: 'com doador vivo', fonte: fontes.rbt2025 },
-    ] satisfies Numero[],
+    itens: ['kidneyTransplantsDeceased2025', 'kidneyTransplantsLiving2025'] satisfies StatId[],
   },
 }

@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react'
 import { motion } from 'motion/react'
-import { heroPaineis } from '../../content/heroPaineis'
+import { STATS } from '../../content/mv/stats'
 import { site } from '../../content/site'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { formatarNumero } from '../../lib/formatar'
@@ -46,7 +46,6 @@ const CORAL: Ponto[] = [
 export function DataPanel() {
   const reduz = usePrefersReducedMotion()
   const p = site.hero.painelDados
-  const n = heroPaineis.hero.transplantesRim
   const [fimCoral, fimVioleta] = [CORAL.at(-1)!, VIOLETA.at(-1)!]
 
   const desenha = (atraso: number) =>
@@ -77,7 +76,7 @@ export function DataPanel() {
             <ChevronRight aria-hidden="true" />
           </a>
         </div>
-        <p className="cartao-dados-numero">{formatarNumero(n.valor)}</p>
+        <p className="cartao-dados-numero">{formatarNumero(STATS.kidneyTransplants2025.value)}</p>
         <p className="cartao-dados-linha">
           <Chip>{p.variacao}</Chip>
           <span>{p.texto}</span>

@@ -84,6 +84,14 @@ describe('CenarioNumeros', () => {
     const secao = container.querySelector('#numeros') as HTMLElement
     expect(within(secao).getByRole('heading', { name: 'E na Paraíba?' })).toBeInTheDocument()
   })
+
+  it('o cartão da Paraíba cita o Brasil pelo STATS e mostra a fonte de cada número', () => {
+    globalThis.__REDUCED_MOTION__ = true
+    render(<CenarioNumeros />)
+    const cartao = screen.getByRole('article', { name: 'E na Paraíba?' })
+    expect(within(cartao).getByText('doadores por milhão de habitantes (Brasil: 20,3)')).toBeInTheDocument()
+    expect(within(cartao).getAllByText(/^Fonte: RBT\/ABTO/)).toHaveLength(4)
+  })
 })
 
 describe('FunilDoacao', () => {
