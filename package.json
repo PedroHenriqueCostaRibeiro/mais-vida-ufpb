@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "check": "vite build && node scripts/check-build.mjs",
+    "testar": "tsc --noEmit && vitest run",
+    "check": "npm run testar && vite build && node scripts/check-build.mjs",
     "entrega": "npm run check && node scripts/entrega.mjs",
     "publicar": "npm run check && node scripts/publicar.mjs"
   },
