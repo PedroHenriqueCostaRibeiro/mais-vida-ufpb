@@ -57,12 +57,11 @@ describe('BlocoSobre', () => {
     expect(refs!.querySelectorAll('li')).toHaveLength(REFERENCES.length)
   })
 
-  it('avaliação por estrelas, depoimentos piloto, contato e créditos', () => {
+  it('sem avaliação, depoimentos fictícios nem contato provisório', () => {
     render(<BlocoSobre />)
-    expect(screen.getByRole('radiogroup')).toBeInTheDocument()
-    expect(screen.getByText(sobreElio.depoimentosAviso)).toBeInTheDocument()
-    for (const d of sobreElio.depoimentos) expect(screen.getByText(d.texto)).toBeInTheDocument()
-    expect(screen.getByText(sobreElio.contato.texto)).toBeInTheDocument()
+    expect(screen.queryByRole('radiogroup')).toBeNull()
+    expect(screen.queryByText(/A confirmar/)).toBeNull()
+    expect(screen.queryByText(/Participante,/)).toBeNull()
     expect(screen.getByText(sobreElio.creditosFotos)).toBeInTheDocument()
   })
 })

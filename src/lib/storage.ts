@@ -26,3 +26,11 @@ export function gravarLocal<T>(chave: string, valor: T): void {
     // sem armazenamento: o valor continua só em memória
   }
 }
+
+export function apagarLocal(chave: string): void {
+  try {
+    armazenamento()?.removeItem(chave)
+  } catch {
+    // sem armazenamento: não há o que apagar
+  }
+}

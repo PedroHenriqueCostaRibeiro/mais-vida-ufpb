@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { gravarLocal, lerLocal } from './storage'
+import { apagarLocal, gravarLocal, lerLocal } from './storage'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -43,6 +43,29 @@ describe('lerLocal / gravarLocal', () => {
     try {
       expect(lerLocal('x', 'p')).toBe('p')
       expect(() => gravarLocal('x', 'v')).not.toThrow()
+    } finally {
+      Object.defineProperty(window, 'localStorage', original)
+    }
+  })
+})
+
+describe('apagarLocal', () => {
+  it('remove a chave', () => {
+    localStorage.setItem('mv:avaliacao', '3')
+    apagarLocal('mv:avaliacao')
+    expect(localStorage.getItem('mv:avaliacao')).toBeNull()
+  })
+
+  it('não lança quando o próprio acesso a localStorage lança erro', () => {
+    const original = Object.getOwnPropertyDescriptor(window, 'localStorage')!
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      get() {
+        throw new DOMException('negado', 'SecurityError')
+      },
+    })
+    try {
+      expect(() => apagarLocal('mv:avaliacao')).not.toThrow()
     } finally {
       Object.defineProperty(window, 'localStorage', original)
     }
