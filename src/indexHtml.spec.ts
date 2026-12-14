@@ -20,6 +20,18 @@ describe('index.html', () => {
     expect(doc.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(site.descricao)
   })
 
+  it('sem handlers inline (on...=), para a CSP não precisar de unsafe-inline', () => {
+    expect(html).not.toMatch(/\son[a-z]+\s*=/i)
+  })
+
+  it('nenhum script externo: o VLibras entra pelo bundle', () => {
+    expect(doc.querySelector('script[src^="http"]')).toBeNull()
+  })
+
+  it('o contêiner do VLibras continua no HTML', () => {
+    expect(doc.querySelector('div[vw]')).not.toBeNull()
+  })
+
   it('o aviso só aparece depois de um atraso (não pisca quando o site carrega)', () => {
     const aviso = doc.getElementById('sem-js')!
     expect(aviso.getAttribute('style') ?? '').toMatch(/animation:[^;]*\ds/)

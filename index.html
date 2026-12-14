@@ -44,18 +44,13 @@
       </div>
     </div>
 
-    <!-- VLibras (gov.br): único recurso externo. Sem internet, falha em silêncio. -->
+    <!-- VLibras (gov.br): único recurso externo, carregado por src/a11y/vlibras.ts. Sem internet, falha em silêncio. -->
     <div vw class="enabled">
       <div vw-access-button class="active"></div>
       <div vw-plugin-wrapper>
         <div class="vw-plugin-top-wrapper"></div>
       </div>
     </div>
-    <script
-      async
-      src="https://vlibras.gov.br/app/vlibras-plugin.js"
-      onload="try{if(window.VLibras){new window.VLibras.Widget('https://vlibras.gov.br/app')}}catch(e){}"
-    ></script>
 
     <script type="module" src="/src/main.tsx"></script>
   </body>
