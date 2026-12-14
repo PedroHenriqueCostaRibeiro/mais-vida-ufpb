@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { equipe } from './equipe'
+import { RELATOS_PUBLICADOS } from './relatosPublicados'
 import { site } from './site'
 import { STATS, razao } from './mv/stats'
 import { MYTHS } from './mv/myths'
@@ -90,6 +91,15 @@ describe('conteúdo', () => {
 
   it('site.ts não tem percentual escrito à mão', () => {
     expect(readFileSync('src/content/site.ts', 'utf8')).not.toMatch(/\d\s?%/)
+  })
+
+  it('relatos publicados: 3 itens, trechos curtos e links https', () => {
+    expect(RELATOS_PUBLICADOS).toHaveLength(3)
+    expect(new Set(RELATOS_PUBLICADOS.map((r) => r.id)).size).toBe(3)
+    for (const r of RELATOS_PUBLICADOS) {
+      expect(r.trecho.trim().split(/\s+/).length).toBeLessThan(15)
+      expect(r.url).toMatch(/^https:\/\//)
+    }
   })
 
   it('o parceiro é a Sociedade Paraibana de Nefrologia', () => {

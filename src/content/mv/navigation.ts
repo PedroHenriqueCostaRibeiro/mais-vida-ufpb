@@ -27,7 +27,8 @@ export const ROUTES: RouteItem[] = [
   {
     path: '/relatos',
     label: 'Relatos',
-    description: 'Leia histórias ilustrativas de quem saiu da fila de espera e cartas de gratidão às famílias doadoras.',
+    description:
+      'Leia relatos reais publicados na imprensa e em canais oficiais, histórias ilustrativas de quem saiu da fila de espera e cartas de gratidão às famílias doadoras.',
   },
   {
     path: '/duvidas',

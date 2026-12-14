@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MotionGlobalConfig } from 'motion/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { DISCLAIMERS } from '../../../content/mv/site'
+import { RELATOS_PUBLICADOS } from '../../../content/relatosPublicados'
 import { GRATITUDE_LETTERS, STORIES, STORIES_COPY } from '../../../content/mv/stories'
 import { BlocoRelatos } from './BlocoRelatos'
 
@@ -31,10 +32,26 @@ describe('BlocoRelatos', () => {
   })
 
   it('cartas de gratidão sem botão de escrita', () => {
-    render(<BlocoRelatos />)
-    expect(screen.getAllByRole('figure')).toHaveLength(GRATITUDE_LETTERS.length)
+    const { container } = render(<BlocoRelatos />)
+    expect(within(container.querySelector('#cartas') as HTMLElement).getAllByRole('figure')).toHaveLength(
+      GRATITUDE_LETTERS.length,
+    )
     expect(screen.getByText(STORIES_COPY.lettersReality)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Escrever carta/ })).toBeNull()
+  })
+
+  it('relatos publicados: trecho em blockquote e link para a fonte em nova aba', () => {
+    const { container } = render(<BlocoRelatos />)
+    for (const r of RELATOS_PUBLICADOS) {
+      const citacao = [...container.querySelectorAll('blockquote')].find((b) => b.textContent?.includes(r.trecho))
+      expect(citacao).toBeDefined()
+      const figura = citacao!.closest('figure') as HTMLElement
+      const link = within(figura).getByRole('link', { name: new RegExp(r.veiculo) })
+      expect(link).toHaveAttribute('href', r.url)
+      expect(link).toHaveAttribute('target', '_blank')
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+      expect(link).toHaveTextContent('(abre em nova aba)')
+    }
   })
 
   it('o cartão que sai fica aria-hidden e inert logo após o clique', async () => {
