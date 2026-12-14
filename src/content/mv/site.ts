@@ -42,5 +42,9 @@ export const DISCLAIMERS = {
   storiesLabel:
     'Histórias ilustrativas, baseadas em situações comuns na fila de transplante. Nomes e detalhes são fictícios.',
   medical: 'Conteúdo educativo. Não substitui a orientação da sua equipe de saúde.',
-  privacy: 'Seus dados ficam só neste aparelho: nada é enviado nem armazenado.',
+  /** Formulários (termo e mensagem): o que a pessoa digita. */
+  privacy: 'O que você digita aqui fica só neste aparelho: nada é enviado.',
+  /** Rodapé: o site como um todo, inclusive o VLibras. */
+  privacySite:
+    'O que você digita nos formulários não sai deste aparelho. O site guarda só o tamanho de letra escolhido. O tradutor VLibras, do gov.br, guarda as próprias preferências e, quando você o usa, envia o texto escolhido para tradução.',
 } as const

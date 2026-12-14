@@ -30,6 +30,11 @@ describe('App', () => {
     expect(fracos.map((c) => c.id || c.name || c.type)).toEqual([])
   })
 
+  it('nenhum aviso promete que nada é armazenado', () => {
+    const { container } = render(<App />)
+    expect(container.textContent).not.toContain('nem armazenado')
+  })
+
   it('nenhum link interno usa rota do mv', () => {
     const { container } = render(<App />)
     expect(container.querySelectorAll('a[href^="/"]')).toHaveLength(0)
@@ -66,7 +71,10 @@ describe('App', () => {
     const rodape = screen.getByRole('contentinfo')
     for (const c of CREDITS) expect(rodape).toHaveTextContent(c)
     expect(rodape).toHaveTextContent(DISCLAIMERS.medical)
-    expect(rodape).toHaveTextContent(DISCLAIMERS.privacy)
+    expect(rodape).toHaveTextContent(
+      'O que você digita nos formulários não sai deste aparelho. O site guarda só o tamanho de letra escolhido. O tradutor VLibras, do gov.br, guarda as próprias preferências e, quando você o usa, envia o texto escolhido para tradução.',
+    )
+    expect(rodape).toHaveTextContent(DISCLAIMERS.privacySite)
     expect(rodape).toHaveTextContent('Sociedade Paraibana de Nefrologia')
   })
 })
