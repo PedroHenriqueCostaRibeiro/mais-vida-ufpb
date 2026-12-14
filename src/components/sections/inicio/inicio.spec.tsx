@@ -12,10 +12,10 @@ import {
   LIFE_IMPACT,
   REFUSAL_CALLOUT,
   TRANSPLANT_INTRO,
-} from '../../../content/mv/home'
-import { DISCLAIMERS } from '../../../content/mv/site'
-import { STATS } from '../../../content/mv/stats'
-import { STORIES } from '../../../content/mv/stories'
+} from '../../../content/home'
+import { DISCLAIMERS } from '../../../content/geral'
+import { STATS } from '../../../content/stats'
+import { STORIES } from '../../../content/stories'
 import { formatarNumero, formatarPercentual } from '../../../lib/formatar'
 import { CenarioNumeros } from './CenarioNumeros'
 import { FunilDoacao } from './FunilDoacao'

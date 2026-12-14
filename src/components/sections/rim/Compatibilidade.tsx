@@ -1,5 +1,5 @@
 import { Dna, Droplet, FlaskConical } from 'lucide-react'
-import { KIDNEY } from '../../../content/mv/kidney'
+import { KIDNEY } from '../../../content/kidney'
 import { Subsecao } from '../../ui/Subsecao'
 
 const ICONES = [Droplet, Dna, FlaskConical]

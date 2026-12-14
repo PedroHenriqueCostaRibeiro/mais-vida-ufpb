@@ -1,4 +1,4 @@
-import { BRAIN_DEATH } from '../../../content/mv/brainDeath'
+import { BRAIN_DEATH } from '../../../content/brainDeath'
 
 const DESTAQUE = 0 // a coluna da Morte Encefálica (a primeira comparada)
 

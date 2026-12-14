@@ -2,9 +2,9 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MotionGlobalConfig } from 'motion/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { DISCLAIMERS } from '../../../content/mv/site'
+import { DISCLAIMERS } from '../../../content/geral'
 import { RELATOS_PUBLICADOS } from '../../../content/relatosPublicados'
-import { GRATITUDE_LETTERS, STORIES, STORIES_COPY } from '../../../content/mv/stories'
+import { GRATITUDE_LETTERS, STORIES, STORIES_COPY } from '../../../content/stories'
 import { BlocoRelatos } from './BlocoRelatos'
 
 afterEach(() => {

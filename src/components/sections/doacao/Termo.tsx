@@ -1,11 +1,11 @@
 import { Download, ShieldCheck } from 'lucide-react'
 import { useId, useState } from 'react'
 import { ListenButton } from '../../../a11y/ListenButton'
-import { CONSENT, CONSENT_LISTEN_LABEL, CONSENT_SECTION, CONSENT_SPEECH } from '../../../content/mv/consent'
-import { DISCLAIMERS } from '../../../content/mv/site'
-import type { OrganId, RelationshipId } from '../../../content/mv/types'
-import { buildConsentTerm, type ConsentInput } from '../../../lib/mv/consentTerm'
-import { downloadBlob } from '../../../lib/mv/download'
+import { CONSENT, CONSENT_LISTEN_LABEL, CONSENT_SECTION, CONSENT_SPEECH } from '../../../content/consent'
+import { DISCLAIMERS } from '../../../content/geral'
+import type { OrganId, RelationshipId } from '../../../content/types'
+import { buildConsentTerm, type ConsentInput } from '../../../lib/consentTerm'
+import { downloadBlob } from '../../../lib/download'
 import { Reveal } from '../../ui/Reveal'
 import { SegmentedToggle, abaId, painelId } from '../../ui/SegmentedToggle'
 import { PreviaTermo } from './PreviaTermo'
@@ -55,7 +55,7 @@ export function Termo() {
     setOcupado(true)
     setErro('')
     try {
-      const { exportConsentDocx } = await import('../../../lib/mv/consentDocx')
+      const { exportConsentDocx } = await import('../../../lib/consentDocx')
       downloadBlob(
         await exportConsentDocx(termo),
         modo === 'branco' ? 'termo-doacao-mais-vida-em-branco.docx' : 'termo-doacao-mais-vida.docx',

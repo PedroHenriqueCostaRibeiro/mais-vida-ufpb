@@ -1,6 +1,6 @@
 import { RotateCcw, Users } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-import { QUIZ, QUIZ_RESULT_MESSAGES } from '../../../content/mv/quiz'
+import { QUIZ, QUIZ_RESULT_MESSAGES } from '../../../content/quiz'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 
 type Props = { acertos: number; total: number; respostas: (number | null)[]; onRefazer: () => void }

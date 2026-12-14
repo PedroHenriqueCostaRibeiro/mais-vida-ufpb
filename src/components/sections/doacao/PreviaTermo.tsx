@@ -1,5 +1,5 @@
 import { Info } from 'lucide-react'
-import { organLabel, type ConsentTerm } from '../../../lib/mv/consentTerm'
+import { organLabel, type ConsentTerm } from '../../../lib/consentTerm'
 
 /** Folha do termo (modelo educativo), atualizada a cada edição do formulário. */
 export function PreviaTermo({ termo }: { termo: ConsentTerm }) {

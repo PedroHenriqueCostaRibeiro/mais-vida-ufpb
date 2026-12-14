@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { QUIZ, QUIZ_RESULT_MESSAGES } from '../../../content/mv/quiz'
+import { QUIZ, QUIZ_RESULT_MESSAGES } from '../../../content/quiz'
 import { BlocoQuiz } from './BlocoQuiz'
 
 const confetti = vi.hoisted(() => vi.fn())

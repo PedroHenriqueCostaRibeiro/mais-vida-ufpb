@@ -1,9 +1,9 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it } from 'vitest'
-import { FAQ, FAQ_COPY } from '../../../content/mv/faq'
-import { MYTHS } from '../../../content/mv/myths'
-import { searchFaq } from '../../../lib/mv/faqSearch'
+import { FAQ, FAQ_COPY } from '../../../content/faq'
+import { MYTHS } from '../../../content/myths'
+import { searchFaq } from '../../../lib/faqSearch'
 import { BlocoDuvidas } from './BlocoDuvidas'
 
 afterEach(() => {

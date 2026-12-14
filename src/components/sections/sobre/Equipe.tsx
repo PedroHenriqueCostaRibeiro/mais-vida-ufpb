@@ -1,5 +1,5 @@
 import { equipe } from '../../../content/equipe'
-import { TEAM_SECTION } from '../../../content/mv/team'
+import { TEAM_SECTION } from '../../../content/team'
 import { Reveal } from '../../ui/Reveal'
 import { Subsecao } from '../../ui/Subsecao'
 

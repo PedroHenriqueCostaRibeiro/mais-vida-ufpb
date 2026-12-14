@@ -1,9 +1,9 @@
 import { Check, Copy, MessageCircle, ShieldCheck } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
-import { FAMILY_MESSAGE_SECTION, RECIPIENTS } from '../../../content/mv/familyMessage'
-import { DISCLAIMERS } from '../../../content/mv/site'
-import type { RecipientId } from '../../../content/mv/types'
-import { buildFamilyMessage, buildWhatsAppUrl } from '../../../lib/mv/whatsapp'
+import { FAMILY_MESSAGE_SECTION, RECIPIENTS } from '../../../content/familyMessage'
+import { DISCLAIMERS } from '../../../content/geral'
+import type { RecipientId } from '../../../content/types'
+import { buildFamilyMessage, buildWhatsAppUrl } from '../../../lib/whatsapp'
 import { Reveal } from '../../ui/Reveal'
 import { CartaoMensagem } from './CartaoMensagem'
 

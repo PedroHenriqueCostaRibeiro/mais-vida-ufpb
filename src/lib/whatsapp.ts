@@ -1,5 +1,5 @@
-import { RECIPIENTS } from "../../content/mv/familyMessage";
-import type { RecipientId } from "../../content/mv/types";
+import { RECIPIENTS } from "../content/familyMessage";
+import type { RecipientId } from "../content/types";
 
 export function buildFamilyMessage(input: {
   name: string;

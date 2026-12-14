@@ -1,7 +1,7 @@
 import { Eyebrow } from '../../ui/Eyebrow'
 import { motion, useScroll, useSpring } from 'motion/react'
 import { useRef, type RefObject } from 'react'
-import { PROTOCOL_SECTION, PROTOCOL_STEPS } from '../../../content/mv/protocol'
+import { PROTOCOL_SECTION, PROTOCOL_STEPS } from '../../../content/protocol'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import { Reveal } from '../../ui/Reveal'
 

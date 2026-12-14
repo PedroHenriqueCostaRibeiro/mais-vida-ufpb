@@ -1,4 +1,4 @@
-import { CABECALHOS, DONOR_PAGE_SHORTCUTS } from '../../../content/mv/navigation'
+import { CABECALHOS, DONOR_PAGE_SHORTCUTS } from '../../../content/navigation'
 import { Subsecao } from '../../ui/Subsecao'
 import { ConversaFamilia } from './ConversaFamilia'
 import { MensagemFamilia } from './MensagemFamilia'

@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
-import { DONATABLE_COPY, ORGANS, ORGAN_GROUP_LABELS } from '../../../content/mv/organs'
-import type { DonatableId } from '../../../content/mv/types'
+import { DONATABLE_COPY, ORGANS, ORGAN_GROUP_LABELS } from '../../../content/organs'
+import type { DonatableId } from '../../../content/types'
 import { OrganIcon } from '../../ui/OrganIcon'
 import { Reveal } from '../../ui/Reveal'
 import { SegmentedToggle, abaId, painelId } from '../../ui/SegmentedToggle'

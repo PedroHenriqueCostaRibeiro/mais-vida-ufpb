@@ -1,4 +1,4 @@
-import type { QuizQuestion } from "../../content/mv/types";
+import type { QuizQuestion } from "../content/types";
 
 export type QuizState = {
   total: number;

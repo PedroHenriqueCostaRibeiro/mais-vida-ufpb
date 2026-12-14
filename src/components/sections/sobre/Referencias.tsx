@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react'
-import { REFERENCES, REFERENCES_SECTION } from '../../../content/mv/references'
+import { REFERENCES, REFERENCES_SECTION } from '../../../content/references'
 import { Reveal } from '../../ui/Reveal'
 import { Subsecao } from '../../ui/Subsecao'
 

@@ -1,6 +1,6 @@
 import { motion, useInView } from 'motion/react'
 import { useId, useRef } from 'react'
-import { KIDNEY } from '../../../content/mv/kidney'
+import { KIDNEY } from '../../../content/kidney'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 
 /** Duração de uma volta do ciclo (s). */

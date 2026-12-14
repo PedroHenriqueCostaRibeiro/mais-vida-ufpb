@@ -1,7 +1,7 @@
 import { CalendarCheck, Clock } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useId, useState } from 'react'
-import { DIALYSIS_SCHEDULE, WEEK_COPY, WEEK_DAYS, type WeekDayId } from '../../../content/mv/kidney'
+import { DIALYSIS_SCHEDULE, WEEK_COPY, WEEK_DAYS, type WeekDayId } from '../../../content/kidney'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import { EASE } from '../../ui/entrada'
 import { SegmentedToggle, abaId, painelId } from '../../ui/SegmentedToggle'

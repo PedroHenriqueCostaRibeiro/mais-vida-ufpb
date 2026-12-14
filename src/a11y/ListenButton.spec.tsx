@@ -1,7 +1,7 @@
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { SITE_SUMMARY } from '../content/mv/site'
+import { SITE_SUMMARY } from '../content/geral'
 import { Nav } from '../components/layout/Nav'
 import { ListenButton } from './ListenButton'
 

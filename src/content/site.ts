@@ -1,8 +1,8 @@
 import type { Link } from './types'
 import { equipe } from './equipe'
-import { HERO, HERO_ACTIONS } from './mv/home'
-import { CREDITS, DISCLAIMERS } from './mv/site'
-import { STATS, razao } from './mv/stats'
+import { HERO, HERO_ACTIONS } from './home'
+import { CREDITS, DISCLAIMERS } from './geral'
+import { STATS, razao } from './stats'
 import { formatarVariacao } from '../lib/formatar'
 
 // Título do hero em duas linhas: o trecho anterior ao destaque e o destaque (HERO.titleHighlight).

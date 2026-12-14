@@ -1,5 +1,5 @@
 import { Brain, Clock, PillBottle, Thermometer } from 'lucide-react'
-import { BRAIN_DEATH } from '../../../content/mv/brainDeath'
+import { BRAIN_DEATH } from '../../../content/brainDeath'
 import { Reveal } from '../../ui/Reveal'
 
 const ICONES = [Brain, Clock, PillBottle, Thermometer]

@@ -18,7 +18,7 @@ Para testar o build com os mesmos cabeçalhos de segurança do site no ar:
 
 ## Números e fontes
 
-- `src/content/mv/stats.ts` é a **fonte única** dos números do site. Componentes e textos leem `STATS`; nenhum arquivo digita número de novo.
+- `src/content/stats.ts` é a **fonte única** dos números do site. Componentes e textos leem `STATS`; nenhum arquivo digita número de novo.
 - **Regra R16:** percentual e variação são calculados a partir dos valores (`razao`, `formatarVariacao`), nunca escritos à mão. Um teste em `src/content/content.spec.ts` falha se `site.ts` tiver um percentual digitado.
 - Os números de 2025 e a série do rim vêm do **RBT 2025 (ABTO)**. O que ainda falta conferir está em `docs/REVISAO_CONTEUDO.md`.
 - Relatos reais (`src/content/relatosPublicados.ts`): trecho literal com menos de 15 palavras, conferido na página de origem, com nome, veículo, data e link.
@@ -55,7 +55,7 @@ src/
   App.tsx             ordem dos blocos
   a11y/               VLibras, ouvir resumo
   components/         hero, layout, ui e sections/ (um bloco por pasta)
-  content/            textos e números (mv/: conteúdo portado; stats.ts é a fonte dos números)
+  content/            textos e números (stats.ts é a fonte dos números)
   lib/                formatação, armazenamento local, termo .docx, busca do FAQ, quiz
   hooks/              rolagem suave, contadores, movimento reduzido
 scripts/              check, publicação, guarda, cabeçalhos, servidor local, entrega, logos

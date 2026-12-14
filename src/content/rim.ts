@@ -1,4 +1,4 @@
-import type { StatId } from './mv/types'
+import type { StatId } from './types'
 import type { Bloco } from './types'
 
 export const rim = {

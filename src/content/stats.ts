@@ -1,5 +1,5 @@
 import type { Stat, StatId } from './types'
-import { formatarNumero, formatarPercentual } from '../../lib/formatar'
+import { formatarNumero, formatarPercentual } from '../lib/formatar'
 
 /** Valores de todos os números, para os rótulos que citam um percentual entre eles. */
 type Values = Record<StatId, number>

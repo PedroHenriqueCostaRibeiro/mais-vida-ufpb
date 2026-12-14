@@ -1,4 +1,4 @@
-import type { FaqCategory, FaqItem } from "../../content/mv/types";
+import type { FaqCategory, FaqItem } from "../content/types";
 import { normalizeText } from "./normalize";
 
 export function searchFaq(

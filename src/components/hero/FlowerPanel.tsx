@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import foto from '../../assets/img/flor.webp'
-import { razao } from '../../content/mv/stats'
+import { razao } from '../../content/stats'
 import { site } from '../../content/site'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { formatarNumero } from '../../lib/formatar'

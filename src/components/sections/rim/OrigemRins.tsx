@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { STATS } from '../../../content/mv/stats'
+import { STATS } from '../../../content/stats'
 import { rim } from '../../../content/rim'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import { ContadorValor, LinhaFonte } from '../../ui/ContadorValor'

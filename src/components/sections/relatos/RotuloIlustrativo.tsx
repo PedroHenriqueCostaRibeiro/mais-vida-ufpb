@@ -1,5 +1,5 @@
 import { Info } from 'lucide-react'
-import { DISCLAIMERS } from '../../../content/mv/site'
+import { DISCLAIMERS } from '../../../content/geral'
 
 /** Aviso de que relatos e cartas são ilustrativos (nos relatos e nas cartas de gratidão). */
 export function RotuloIlustrativo() {

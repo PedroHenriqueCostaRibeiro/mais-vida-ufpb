@@ -1,8 +1,8 @@
 import { ArrowDown, ArrowRight, Info } from 'lucide-react'
-import { LIFE_IMPACT } from '../../../content/mv/home'
-import { DISCLAIMERS } from '../../../content/mv/site'
-import { STORIES } from '../../../content/mv/stories'
-import type { Story } from '../../../content/mv/types'
+import { LIFE_IMPACT } from '../../../content/home'
+import { DISCLAIMERS } from '../../../content/geral'
+import { STORIES } from '../../../content/stories'
+import type { Story } from '../../../content/types'
 import { Reveal } from '../../ui/Reveal'
 import { Section } from '../../ui/Section'
 

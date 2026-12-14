@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest'
 import { equipe } from './equipe'
 import { RELATOS_PUBLICADOS } from './relatosPublicados'
 import { site } from './site'
-import { STATS, razao } from './mv/stats'
-import { MYTHS } from './mv/myths'
-import { QUIZ } from './mv/quiz'
-import { STORIES } from './mv/stories'
+import { STATS, razao } from './stats'
+import { MYTHS } from './myths'
+import { QUIZ } from './quiz'
+import { STORIES } from './stories'
 
 // Todos os módulos de conteúdo (menos tipos e testes), carregados de uma vez.
-const modulos = import.meta.glob<Record<string, unknown>>(['./*.ts', './mv/*.ts', '!./*.spec.ts', '!./types.ts', '!./mv/types.ts'], {
+const modulos = import.meta.glob<Record<string, unknown>>(['./*.ts', '!./*.spec.ts', '!./types.ts'], {
   eager: true,
 })
 

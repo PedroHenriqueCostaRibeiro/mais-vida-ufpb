@@ -1,5 +1,5 @@
 import { blocos } from '../../../content/blocos'
-import { ABOUT_TEXT } from '../../../content/mv/team'
+import { ABOUT_TEXT } from '../../../content/team'
 import { sobreElio } from '../../../content/sobreElio'
 import { Reveal } from '../../ui/Reveal'
 import { Section } from '../../ui/Section'

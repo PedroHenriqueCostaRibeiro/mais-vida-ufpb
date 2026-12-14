@@ -1,6 +1,6 @@
 import { Bone, Eye, Heart, HeartPulse, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
-import type { DonatableId } from '../../content/mv/types'
+import type { DonatableId } from '../../content/types'
 
 const LUCIDE: Partial<Record<DonatableId, LucideIcon>> = {
   coracao: Heart,

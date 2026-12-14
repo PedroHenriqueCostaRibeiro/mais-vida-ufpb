@@ -1,6 +1,6 @@
-import type { StatId } from './mv/types'
+import type { StatId } from './types'
 
-// Cartão "E na Paraíba?": os números vêm de STATS (src/content/mv/stats.ts).
+// Cartão "E na Paraíba?": os números vêm de STATS (src/content/stats.ts).
 export const heroPaineis = {
   paraiba: {
     titulo: 'E na Paraíba?',

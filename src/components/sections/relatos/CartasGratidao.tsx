@@ -1,5 +1,5 @@
 import { Quote } from 'lucide-react'
-import { GRATITUDE_LETTERS, LETTERS_SECTION, STORIES_COPY } from '../../../content/mv/stories'
+import { GRATITUDE_LETTERS, LETTERS_SECTION, STORIES_COPY } from '../../../content/stories'
 import { Reveal } from '../../ui/Reveal'
 import { Subsecao } from '../../ui/Subsecao'
 import { RotuloIlustrativo } from './RotuloIlustrativo'

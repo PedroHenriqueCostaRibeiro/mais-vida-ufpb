@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import App from './App'
-import { CREDITS, DISCLAIMERS } from './content/mv/site'
+import { CREDITS, DISCLAIMERS } from './content/geral'
 
 describe('App', () => {
   it('renderiza o título principal', () => {

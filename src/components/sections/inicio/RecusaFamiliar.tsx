@@ -1,6 +1,6 @@
 import { Eyebrow } from '../../ui/Eyebrow'
 import { ArrowRight, MessageCircleHeart } from 'lucide-react'
-import { REFUSAL_CALLOUT } from '../../../content/mv/home'
+import { REFUSAL_CALLOUT } from '../../../content/home'
 import { GlassButton } from '../../ui/GlassButton'
 import { Reveal } from '../../ui/Reveal'
 

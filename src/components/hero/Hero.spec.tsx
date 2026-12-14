@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { HERO, HERO_ACTIONS } from '../../content/mv/home'
+import { HERO, HERO_ACTIONS } from '../../content/home'
 import { site } from '../../content/site'
 import { Hero } from './Hero'
 

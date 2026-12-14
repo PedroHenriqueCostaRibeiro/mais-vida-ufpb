@@ -1,5 +1,5 @@
-import { CONSENT } from "../../content/mv/consent";
-import type { OrganId, RelationshipId } from "../../content/mv/types";
+import { CONSENT } from "../content/consent";
+import type { OrganId, RelationshipId } from "../content/types";
 
 export const BLANK = "______________________";
 

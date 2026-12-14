@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { FAQ } from "../../content/mv/faq";
+import { FAQ } from "../content/faq";
 import { searchFaq } from "./faqSearch";
 
 test("busca ignora acentos e caixa", () => {

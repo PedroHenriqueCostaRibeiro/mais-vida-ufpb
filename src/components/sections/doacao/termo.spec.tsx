@@ -1,16 +1,16 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { CONSENT_LISTEN_LABEL, CONSENT_SPEECH } from '../../../content/mv/consent'
-import { DISCLAIMERS } from '../../../content/mv/site'
-import { BLANK, organsLine, type ConsentTerm } from '../../../lib/mv/consentTerm'
+import { CONSENT_LISTEN_LABEL, CONSENT_SPEECH } from '../../../content/consent'
+import { DISCLAIMERS } from '../../../content/geral'
+import { BLANK, organsLine, type ConsentTerm } from '../../../lib/consentTerm'
 import { Termo } from './Termo'
 
-vi.mock('../../../lib/mv/consentDocx', () => ({ exportConsentDocx: vi.fn(async () => new Blob(['x'])) }))
-vi.mock('../../../lib/mv/download', () => ({ downloadBlob: vi.fn() }))
+vi.mock('../../../lib/consentDocx', () => ({ exportConsentDocx: vi.fn(async () => new Blob(['x'])) }))
+vi.mock('../../../lib/download', () => ({ downloadBlob: vi.fn() }))
 
-import { exportConsentDocx } from '../../../lib/mv/consentDocx'
-import { downloadBlob } from '../../../lib/mv/download'
+import { exportConsentDocx } from '../../../lib/consentDocx'
+import { downloadBlob } from '../../../lib/download'
 
 const exportar = vi.mocked(exportConsentDocx)
 const baixar = vi.mocked(downloadBlob)

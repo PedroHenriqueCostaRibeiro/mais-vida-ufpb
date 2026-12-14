@@ -1,7 +1,7 @@
 import { Eyebrow } from '../../ui/Eyebrow'
 import { Landmark, ListChecks, Scale, type LucideIcon } from 'lucide-react'
 import { ListenButton } from '../../../a11y/ListenButton'
-import { BRAZIL_LISTEN_LABEL, BRAZIL_SECTION, BRAZIL_SPEECH, BRAZIL_SYSTEM } from '../../../content/mv/brazil'
+import { BRAZIL_LISTEN_LABEL, BRAZIL_SECTION, BRAZIL_SPEECH, BRAZIL_SYSTEM } from '../../../content/brazil'
 import { Reveal } from '../../ui/Reveal'
 
 const ICONES: Record<string, LucideIcon> = {

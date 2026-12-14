@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { BRAIN_DEATH } from '../../../content/mv/brainDeath'
+import { BRAIN_DEATH } from '../../../content/brainDeath'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import { EASE } from '../../ui/entrada'
 

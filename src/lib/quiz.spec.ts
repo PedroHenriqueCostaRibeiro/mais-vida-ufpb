@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { QUIZ } from "../../content/mv/quiz";
+import { QUIZ } from "../content/quiz";
 import { initQuiz, quizReducer, quizScore } from "./quiz";
 
 describe("quiz", () => {

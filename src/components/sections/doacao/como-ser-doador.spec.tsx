@@ -2,9 +2,9 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { familia } from '../../../content/familia'
-import { BRAZIL_LISTEN_LABEL, BRAZIL_SPEECH } from '../../../content/mv/brazil'
-import { DONOR_PAGE_SHORTCUTS } from '../../../content/mv/navigation'
-import { buildFamilyMessage, buildWhatsAppUrl } from '../../../lib/mv/whatsapp'
+import { BRAZIL_LISTEN_LABEL, BRAZIL_SPEECH } from '../../../content/brazil'
+import { DONOR_PAGE_SHORTCUTS } from '../../../content/navigation'
+import { buildFamilyMessage, buildWhatsAppUrl } from '../../../lib/whatsapp'
 import { ComoSerDoador } from './ComoSerDoador'
 
 function falarFalso() {

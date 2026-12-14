@@ -1,6 +1,6 @@
 import { Eyebrow } from '../../ui/Eyebrow'
 import { ListenButton } from '../../../a11y/ListenButton'
-import { BRAIN_DEATH, BRAIN_DEATH_SECTION } from '../../../content/mv/brainDeath'
+import { BRAIN_DEATH, BRAIN_DEATH_SECTION } from '../../../content/brainDeath'
 import { Reveal } from '../../ui/Reveal'
 import { TabelaComparativa } from './TabelaComparativa'
 import { TracadosEncefalo } from './TracadosEncefalo'

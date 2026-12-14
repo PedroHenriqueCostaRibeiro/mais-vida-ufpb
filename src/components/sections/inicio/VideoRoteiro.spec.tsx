@@ -1,8 +1,8 @@
 import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { STORYBOARD } from '../../../content/mv/storyboard'
-import { STORYBOARD_PLAYER, STORYBOARD_SECTION } from '../../../content/mv/home'
+import { STORYBOARD } from '../../../content/storyboard'
+import { STORYBOARD_PLAYER, STORYBOARD_SECTION } from '../../../content/home'
 import { VideoRoteiro } from './VideoRoteiro'
 
 function installSpeechMock() {

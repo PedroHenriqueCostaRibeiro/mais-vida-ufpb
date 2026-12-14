@@ -1,4 +1,4 @@
-import { CABECALHOS, type Cabecalho as CabecalhoMv } from './mv/navigation'
+import { CABECALHOS, type Cabecalho as CabecalhoMv } from './navigation'
 
 export type BlocoId = 'transplantes' | 'rim' | 'processo-doacao' | 'relatos' | 'duvidas' | 'quiz' | 'sobre'
 
@@ -6,7 +6,7 @@ type Cabecalho = { eyebrow: string; titulo: string; intro: string }
 
 const de = (c: CabecalhoMv) => ({ titulo: c.title ?? c.label, intro: c.description })
 
-// Cabeçalhos dos blocos da página. Títulos e introduções vêm de CABECALHOS (mv/navigation.ts);
+// Cabeçalhos dos blocos da página. Títulos e introduções vêm de CABECALHOS (navigation.ts);
 // "rim" e "processo-doacao" têm texto próprio (ver docs/REVISAO_CONTEUDO.md).
 export const blocos: Record<BlocoId, Cabecalho> = {
   transplantes: { eyebrow: 'O básico', ...de(CABECALHOS.transplantes) },

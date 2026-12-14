@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { STATS } from '../../content/mv/stats'
+import { STATS } from '../../content/stats'
 import { site } from '../../content/site'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { EASE, ENTRADA } from '../ui/entrada'

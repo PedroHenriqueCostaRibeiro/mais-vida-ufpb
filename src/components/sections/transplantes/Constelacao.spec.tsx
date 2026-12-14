@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { LIVES_CONSTELLATION } from '../../../content/mv/home'
-import { LIVES_PER_DONOR } from '../../../content/mv/organs'
+import { LIVES_CONSTELLATION } from '../../../content/home'
+import { LIVES_PER_DONOR } from '../../../content/organs'
 import { Constelacao } from './Constelacao'
 
 afterEach(() => vi.unstubAllGlobals())

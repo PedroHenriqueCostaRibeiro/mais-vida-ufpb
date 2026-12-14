@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { equipe } from '../../../content/equipe'
-import { REFERENCES } from '../../../content/mv/references'
-import { SITE } from '../../../content/mv/site'
-import { VALIDATION_FORM } from '../../../content/mv/method'
+import { REFERENCES } from '../../../content/references'
+import { SITE } from '../../../content/geral'
+import { VALIDATION_FORM } from '../../../content/method'
 import { sobreElio } from '../../../content/sobreElio'
 import { BlocoSobre } from './BlocoSobre'
 

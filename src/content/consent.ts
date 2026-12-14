@@ -1,4 +1,4 @@
-import { DISCLAIMERS } from './site'
+import { DISCLAIMERS } from './geral'
 import type { OrganId, RelationshipId, SectionCopy } from './types'
 
 export const CONSENT_SECTION: SectionCopy = {

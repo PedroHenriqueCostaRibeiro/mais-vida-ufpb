@@ -1,5 +1,5 @@
 import { Activity, ShieldCheck } from 'lucide-react'
-import { KIDNEY, WEEK_COPY } from '../../../content/mv/kidney'
+import { KIDNEY, WEEK_COPY } from '../../../content/kidney'
 import { Subsecao } from '../../ui/Subsecao'
 import { SemanaHemodialise } from './SemanaHemodialise'
 

@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { DONOR_TYPES, ORGANS } from '../../../content/mv/organs'
+import { DONOR_TYPES, ORGANS } from '../../../content/organs'
 import { SegmentedToggle } from '../../ui/SegmentedToggle'
 import { BlocoTransplantes } from './BlocoTransplantes'
 

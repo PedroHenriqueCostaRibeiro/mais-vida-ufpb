@@ -1,5 +1,5 @@
 import { Hourglass } from 'lucide-react'
-import { KIDNEY, KIDNEY_SECTION } from '../../../content/mv/kidney'
+import { KIDNEY, KIDNEY_SECTION } from '../../../content/kidney'
 import { Subsecao } from '../../ui/Subsecao'
 import { ListenButton } from '../../../a11y/ListenButton'
 import { RimFiltro } from './RimFiltro'

@@ -5,8 +5,8 @@ import {
   VALIDATION_INSTRUMENTS_INTRO,
   VALIDATION_KINDS,
   VALIDATION_SECTION,
-} from '../../../content/mv/method'
-import { SITE } from '../../../content/mv/site'
+} from '../../../content/method'
+import { SITE } from '../../../content/geral'
 import { Reveal } from '../../ui/Reveal'
 import { Subsecao } from '../../ui/Subsecao'
 

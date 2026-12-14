@@ -1,4 +1,4 @@
-import { formatarNumero, formatarPercentual } from '../../lib/formatar'
+import { formatarNumero, formatarPercentual } from '../lib/formatar'
 import { LIVES_PER_DONOR } from './organs'
 import { STATS } from './stats'
 import type { SectionCopy, StatId } from './types'

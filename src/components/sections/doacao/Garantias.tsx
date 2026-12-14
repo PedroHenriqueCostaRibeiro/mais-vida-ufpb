@@ -1,6 +1,6 @@
 import { Eyebrow } from '../../ui/Eyebrow'
 import { ListenButton } from '../../../a11y/ListenButton'
-import { DONATION_SAFEGUARDS, DONATION_SAFEGUARDS_SPEECH } from '../../../content/mv/brainDeath'
+import { DONATION_SAFEGUARDS, DONATION_SAFEGUARDS_SPEECH } from '../../../content/brainDeath'
 import { Reveal } from '../../ui/Reveal'
 
 /** Abertura: as 4 garantias que existem antes de qualquer doação, com leitura em voz alta. */

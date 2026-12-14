@@ -1,5 +1,5 @@
 import { ArrowRight, HandHeart, HeartPulse, Landmark, type LucideIcon } from 'lucide-react'
-import { TRANSPLANT_INTRO } from '../../../content/mv/home'
+import { TRANSPLANT_INTRO } from '../../../content/home'
 import { Reveal } from '../../ui/Reveal'
 import { Section } from '../../ui/Section'
 

@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { DONOR_TYPES, DONOR_TYPES_SECTION } from '../../../content/mv/organs'
+import { DONOR_TYPES, DONOR_TYPES_SECTION } from '../../../content/organs'
 import { SegmentedToggle, abaId, painelId } from '../../ui/SegmentedToggle'
 import { Subsecao } from '../../ui/Subsecao'
 

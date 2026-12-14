@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react'
 import { motion } from 'motion/react'
-import { STATS } from '../../content/mv/stats'
+import { STATS } from '../../content/stats'
 import { site } from '../../content/site'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { formatarNumero } from '../../lib/formatar'
