@@ -17,10 +17,10 @@ const PASSO = 0.28
 /** Ícone de cada órgão da constelação (os mesmos de "O que pode ser doado"). */
 const ICONE: Record<(typeof LIVES_PER_DONOR)[number], DonatableId> = {
   Rim: 'rins',
-  'Fígado': 'figado',
-  'Coração': 'coracao',
-  'Pulmão': 'pulmoes',
-  'Pâncreas': 'pancreas',
+  Fígado: 'figado',
+  Coração: 'coracao',
+  Pulmão: 'pulmoes',
+  Pâncreas: 'pancreas',
   Intestino: 'intestino',
 }
 
@@ -31,7 +31,9 @@ const PESSOAS = LIVES_PER_DONOR.map((orgao, i) => {
   const cos = Math.cos(ang)
   const sin = Math.sin(ang)
   const em = (r: number) => ({ x: arred(50 + r * cos), y: arred(50 + r * sin) })
-  const pontos = Array.from({ length: PONTOS }, (_, k) => em(RAIO_INICIO + ((RAIO_FIM - RAIO_INICIO) * k) / (PONTOS - 1)))
+  const pontos = Array.from({ length: PONTOS }, (_, k) =>
+    em(RAIO_INICIO + ((RAIO_FIM - RAIO_INICIO) * k) / (PONTOS - 1)),
+  )
   return { orgao, i, ...em(RAIO_PESSOA), pontos }
 })
 
@@ -39,13 +41,19 @@ const PESSOAS = LIVES_PER_DONOR.map((orgao, i) => {
 export function Constelacao() {
   const parado = usePrefersReducedMotion()
   const anima = (delay: number, de: TargetAndTransition, para: TargetAndTransition) =>
-    parado ? {} : { initial: de, whileInView: para, viewport: { once: true, amount: 0.4 }, transition: { delay, duration: 0.35 } }
+    parado
+      ? {}
+      : { initial: de, whileInView: para, viewport: { once: true, amount: 0.4 }, transition: { delay, duration: 0.35 } }
 
   return (
     <Reveal>
       {/* role="img" fica no desenho, não na <figure>: assim a legenda continua acessível */}
       <figure className="mx-auto max-w-xl min-w-0">
-        <div role="img" aria-label={LIVES_CONSTELLATION.label} className="relative mx-auto aspect-square w-full max-w-md">
+        <div
+          role="img"
+          aria-label={LIVES_CONSTELLATION.label}
+          className="relative mx-auto aspect-square w-full max-w-md"
+        >
           <motion.div
             {...anima(0, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1 })}
             className="absolute top-1/2 left-1/2 w-[18%] -translate-x-1/2 -translate-y-1/2 text-coral"
@@ -77,7 +85,9 @@ export function Constelacao() {
             </motion.div>
           ))}
         </div>
-        <figcaption className="mt-4 text-center text-lg text-pretty text-muted">{LIVES_CONSTELLATION.caption}</figcaption>
+        <figcaption className="mt-4 text-center text-lg text-pretty text-muted">
+          {LIVES_CONSTELLATION.caption}
+        </figcaption>
       </figure>
     </Reveal>
   )

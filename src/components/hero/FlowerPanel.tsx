@@ -29,9 +29,7 @@ export function FlowerPanel() {
 
       <div className="cartao-vidro">
         <p className="cartao-vidro-titulo">{p.recusaTitulo}</p>
-        <p className="cartao-vidro-numero">
-          {formatarNumero(recusa)}%
-        </p>
+        <p className="cartao-vidro-numero">{formatarNumero(recusa)}%</p>
         <div aria-hidden="true" className="medidor">
           {ALTURAS.map((h, i) => (
             <motion.span

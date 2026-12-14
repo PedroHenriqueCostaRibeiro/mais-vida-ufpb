@@ -24,7 +24,11 @@ function instalarFala() {
     configurable: true,
     writable: true,
   })
-  Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: FakeUtterance, configurable: true, writable: true })
+  Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+    value: FakeUtterance,
+    configurable: true,
+    writable: true,
+  })
   return { speak, cancel }
 }
 

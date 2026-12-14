@@ -36,7 +36,12 @@ export function OrgaosDoaveis() {
           onChange={setGrupo}
         />
       </div>
-      <div role="tabpanel" id={painelId(idBase)} aria-labelledby={abaId(idBase, grupo)} className="mt-6 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+      <div
+        role="tabpanel"
+        id={painelId(idBase)}
+        aria-labelledby={abaId(idBase, grupo)}
+        className="mt-6 grid gap-8 lg:grid-cols-[1.2fr_1fr]"
+      >
         <div>
           <p className="text-sm font-semibold tracking-[0.08em] text-muted uppercase">{ORGAN_GROUP_LABELS[grupo]}</p>
           <div role="group" aria-label={ORGAN_GROUP_LABELS[grupo]} className="mt-3 flex flex-wrap gap-2.5">
@@ -71,11 +76,15 @@ export function OrgaosDoaveis() {
                 <OrganIcon id={atual.id} className="size-7" />
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold tracking-[0.08em] text-muted uppercase">{DONATABLE_COPY.kind[atual.kind]}</p>
+                <p className="text-sm font-semibold tracking-[0.08em] text-muted uppercase">
+                  {DONATABLE_COPY.kind[atual.kind]}
+                </p>
                 <h4 className="text-2xl font-medium tracking-[-0.02em] break-words">{atual.name}</h4>
               </div>
             </div>
-            <p className="mt-5 text-sm font-semibold tracking-[0.08em] text-muted uppercase">{DONATABLE_COPY.benefitLabel}</p>
+            <p className="mt-5 text-sm font-semibold tracking-[0.08em] text-muted uppercase">
+              {DONATABLE_COPY.benefitLabel}
+            </p>
             {/* O texto vem em minúsculas do conteúdo; a primeira letra sobe só na tela. */}
             <p className="mt-1 text-xl leading-snug first-letter:uppercase">{atual.benefit}</p>
           </div>

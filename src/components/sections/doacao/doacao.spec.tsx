@@ -1,7 +1,12 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { DONATION_SAFEGUARDS, DONATION_SAFEGUARDS_SPEECH, BRAIN_DEATH, BRAIN_DEATH_SECTION } from '../../../content/brainDeath'
+import {
+  DONATION_SAFEGUARDS,
+  DONATION_SAFEGUARDS_SPEECH,
+  BRAIN_DEATH,
+  BRAIN_DEATH_SECTION,
+} from '../../../content/brainDeath'
 import { PROTOCOL_SECTION, PROTOCOL_STEPS } from '../../../content/protocol'
 import { diagnostico } from '../../../content/diagnostico'
 import { morteEncefalica } from '../../../content/morteEncefalica'
@@ -39,7 +44,9 @@ describe('BlocoDoacao: quando doar', () => {
     const { container } = render(<BlocoDoacao />)
     expect(container.querySelector('section#processo-doacao')).not.toBeNull()
     const sub = container.querySelector('#quando-doar')!
-    expect(within(sub as HTMLElement).getByRole('heading', { level: 3, name: 'Quando um órgão pode ser doado?' })).toBeInTheDocument()
+    expect(
+      within(sub as HTMLElement).getByRole('heading', { level: 3, name: 'Quando um órgão pode ser doado?' }),
+    ).toBeInTheDocument()
   })
 
   it('abertura: garantias numeradas antes do conceito, e o Ouvir lê todas', async () => {
@@ -48,9 +55,11 @@ describe('BlocoDoacao: quando doar', () => {
     const sub = container.querySelector('#quando-doar') as HTMLElement
     const titulo = within(sub).getByRole('heading', { level: 4, name: DONATION_SAFEGUARDS.title })
     const lista = titulo.closest('div')!.parentElement!.querySelector('ol')!
-    expect(within(lista).getAllByRole('heading', { level: 5 }).map((h) => h.textContent)).toEqual(
-      DONATION_SAFEGUARDS.items.map((i) => i.title),
-    )
+    expect(
+      within(lista)
+        .getAllByRole('heading', { level: 5 })
+        .map((h) => h.textContent),
+    ).toEqual(DONATION_SAFEGUARDS.items.map((i) => i.title))
     const conceito = within(sub).getByRole('heading', { level: 4, name: BRAIN_DEATH_SECTION.title })
     expect(titulo.compareDocumentPosition(conceito) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     await userEvent.click(within(sub).getByRole('button', { name: DONATION_SAFEGUARDS.listenLabel }))

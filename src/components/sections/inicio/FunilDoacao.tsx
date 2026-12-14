@@ -52,7 +52,13 @@ function Barra({ razao, indice, className }: { razao: number; indice: number; cl
  */
 export function FunilDoacao() {
   return (
-    <Section id="funil" eyebrow={FUNNEL_SECTION.eyebrow ?? ''} titulo={FUNNEL_SECTION.title} intro={FUNNEL_SECTION.intro} tom="cinza">
+    <Section
+      id="funil"
+      eyebrow={FUNNEL_SECTION.eyebrow ?? ''}
+      titulo={FUNNEL_SECTION.title}
+      intro={FUNNEL_SECTION.intro}
+      tom="cinza"
+    >
       <Reveal>
         <div aria-hidden="true" className="min-w-0 rounded-card bg-page p-5 sm:p-8 lg:p-10">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-dashed border-black/15 pb-5">
@@ -67,7 +73,10 @@ export function FunilDoacao() {
               const valor = STATS[item.statId].value
               const cor = CORES[item.statId] ?? COR_PADRAO
               return (
-                <div key={item.statId} className="grid gap-2 sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-center sm:gap-6">
+                <div
+                  key={item.statId}
+                  className="grid gap-2 sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-center sm:gap-6"
+                >
                   <div className="flex min-w-0 items-baseline justify-between gap-3 sm:block">
                     <span className="block text-sm font-medium text-ink">{item.shortLabel}</span>
                     <span className="block text-xl font-semibold tracking-[-0.02em] sm:mt-0.5 sm:text-2xl">

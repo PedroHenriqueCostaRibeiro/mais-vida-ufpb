@@ -16,7 +16,10 @@ export function highlightSegments(text: string, query: string): Segment[] {
   const end: number[] = []
   let i = 0
   for (const ch of text) {
-    const piece = ch.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+    const piece = ch
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .toLowerCase()
     for (let k = 0; k < piece.length; k++) {
       start.push(i)
       end.push(i + ch.length)

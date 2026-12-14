@@ -18,12 +18,25 @@ const MOSTRADOS = LIFE_IMPACT.storyIds.map(relato)
 /** "O que muda depois do transplante": antes e depois de três relatos ilustrativos. */
 export function VidasTransformadas() {
   return (
-    <Section id="vidas-transformadas" eyebrow={LIFE_IMPACT.eyebrow} titulo={LIFE_IMPACT.title} intro={LIFE_IMPACT.intro}>
+    <Section
+      id="vidas-transformadas"
+      eyebrow={LIFE_IMPACT.eyebrow}
+      titulo={LIFE_IMPACT.title}
+      intro={LIFE_IMPACT.intro}
+    >
       <ul className="grid gap-3 md:grid-cols-3">
         {MOSTRADOS.map((s, i) => (
-          <Reveal as="li" key={s.id} delay={0.06 * i} className="flex min-w-0 flex-col rounded-card border border-black/10 bg-page p-6 sm:p-7">
+          <Reveal
+            as="li"
+            key={s.id}
+            delay={0.06 * i}
+            className="flex min-w-0 flex-col rounded-card border border-black/10 bg-page p-6 sm:p-7"
+          >
             <div className="flex items-center gap-4">
-              <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-lavender-1 text-lg font-semibold text-violet-text">
+              <span
+                aria-hidden="true"
+                className="grid size-12 shrink-0 place-items-center rounded-full bg-lavender-1 text-lg font-semibold text-violet-text"
+              >
                 {s.name.replace(/^(Dona|Seu)\s+/, '').charAt(0)}
               </span>
               <div className="min-w-0">
@@ -40,7 +53,9 @@ export function VidasTransformadas() {
               </div>
               <ArrowDown aria-hidden="true" className="mx-auto size-5 shrink-0 text-coral-ink" />
               <div className="rounded-[12px] bg-lavender-1 p-4">
-                <dt className="text-sm font-semibold tracking-wide text-violet-text uppercase">{LIFE_IMPACT.afterLabel}</dt>
+                <dt className="text-sm font-semibold tracking-wide text-violet-text uppercase">
+                  {LIFE_IMPACT.afterLabel}
+                </dt>
                 <dd className="mt-1 leading-relaxed text-ink">{s.after}</dd>
               </div>
             </dl>

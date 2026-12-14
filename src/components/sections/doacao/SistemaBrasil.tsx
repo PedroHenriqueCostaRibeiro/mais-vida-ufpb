@@ -13,10 +13,19 @@ const ICONES: Record<string, LucideIcon> = {
 /** Os 3 pilares do sistema brasileiro, com leitura em voz alta. Alvo do atalho `#como-funciona`. */
 export function SistemaBrasil() {
   return (
-    <div id="como-funciona" tabIndex={-1} aria-labelledby="como-funciona-titulo" role="group" className="scroll-mt-16 outline-none">
+    <div
+      id="como-funciona"
+      tabIndex={-1}
+      aria-labelledby="como-funciona-titulo"
+      role="group"
+      className="scroll-mt-16 outline-none"
+    >
       <Reveal className="max-w-3xl">
         <Eyebrow>{BRAZIL_SECTION.eyebrow}</Eyebrow>
-        <h4 id="como-funciona-titulo" className="mt-3 text-2xl leading-tight font-medium tracking-[-0.03em] text-balance sm:text-3xl">
+        <h4
+          id="como-funciona-titulo"
+          className="mt-3 text-2xl leading-tight font-medium tracking-[-0.03em] text-balance sm:text-3xl"
+        >
           {BRAZIL_SECTION.title}
         </h4>
         <p className="mt-4 text-lg leading-relaxed text-pretty text-muted">{BRAZIL_SYSTEM.intro}</p>
@@ -28,7 +37,10 @@ export function SistemaBrasil() {
           return (
             <Reveal as="li" key={item.id} delay={0.05 * i} className="min-w-0">
               <div className="h-full rounded-[16px] bg-page p-6 sm:p-7">
-                <span aria-hidden="true" className="grid size-12 place-items-center rounded-[12px] bg-lavender-2 text-violet-text">
+                <span
+                  aria-hidden="true"
+                  className="grid size-12 place-items-center rounded-[12px] bg-lavender-2 text-violet-text"
+                >
                   <Icone className="size-6" />
                 </span>
                 <p className="mt-5 inline-block rounded-full bg-lavender-1 px-3 py-1 text-sm font-semibold text-violet-text">

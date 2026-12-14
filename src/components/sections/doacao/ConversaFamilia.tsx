@@ -7,7 +7,9 @@ export function ConversaFamilia() {
   return (
     <div>
       <Reveal className="max-w-3xl">
-        <h4 className="text-2xl leading-tight font-medium tracking-[-0.03em] text-balance sm:text-3xl">{familia.titulo}</h4>
+        <h4 className="text-2xl leading-tight font-medium tracking-[-0.03em] text-balance sm:text-3xl">
+          {familia.titulo}
+        </h4>
         <p className="mt-4 text-lg leading-relaxed text-pretty text-muted">{familia.intro}</p>
       </Reveal>
       <h5 className="mt-8 text-xl font-medium tracking-[-0.02em]">{familia.dicasTitulo}</h5>
@@ -15,7 +17,10 @@ export function ConversaFamilia() {
         {familia.dicas.map((d, i) => (
           <Reveal as="li" key={d.id} delay={0.05 * i} className="min-w-0">
             <div className="h-full rounded-[16px] bg-page p-6">
-              <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-violet-text text-lg font-medium text-white">
+              <span
+                aria-hidden="true"
+                className="grid size-10 place-items-center rounded-full bg-violet-text text-lg font-medium text-white"
+              >
                 {i + 1}
               </span>
               <h6 className="mt-4 text-lg leading-snug font-medium tracking-[-0.02em]">{d.titulo}</h6>
@@ -25,7 +30,10 @@ export function ConversaFamilia() {
         ))}
       </ol>
       <Reveal>
-        <aside aria-labelledby="familia-legitimo" className="mt-8 rounded-[16px] bg-linear-to-b from-lavender-1 to-lavender-2 p-7 sm:p-8">
+        <aside
+          aria-labelledby="familia-legitimo"
+          className="mt-8 rounded-[16px] bg-linear-to-b from-lavender-1 to-lavender-2 p-7 sm:p-8"
+        >
           <span aria-hidden="true" className="grid size-12 place-items-center rounded-[12px] bg-violet-text text-white">
             <Users className="size-6" />
           </span>

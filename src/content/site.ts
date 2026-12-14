@@ -11,8 +11,7 @@ const DESTAQUE_INICIO = HERO.title.indexOf(HERO.titleHighlight)
 // Textos gerais: barra, menu, hero, acessibilidade, créditos e rodapé.
 export const site = {
   nome: 'Mais Vida',
-  descricao:
-    `Site educativo sobre transplante, doação de órgãos e morte encefálica, com foco no rim, feito por acadêmicos de Medicina da UFPB com a ${equipe.parceiro}.`,
+  descricao: `Site educativo sobre transplante, doação de órgãos e morte encefálica, com foco no rim, feito por acadêmicos de Medicina da UFPB com a ${equipe.parceiro}.`,
 
   pularConteudo: 'Pular para o conteúdo',
 

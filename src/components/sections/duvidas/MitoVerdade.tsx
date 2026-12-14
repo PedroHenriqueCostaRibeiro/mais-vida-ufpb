@@ -71,7 +71,11 @@ function Cartao({ item, resposta, onResponder }: CartaoProps) {
       <span className="flex flex-wrap items-center gap-2">
         <Selo tipo={item.kind} />
         <span className={`text-sm font-medium ${claro ? 'text-white' : 'text-ink'}`}>
-          {resposta === 'revelado' ? MYTHS_COPY.revealed : resposta === item.kind ? MYTHS_COPY.correct : MYTHS_COPY.wrong}
+          {resposta === 'revelado'
+            ? MYTHS_COPY.revealed
+            : resposta === item.kind
+              ? MYTHS_COPY.correct
+              : MYTHS_COPY.wrong}
         </span>
       </span>
       <p className={`mt-3 text-[0.95rem] italic ${claro ? 'text-white/75' : 'text-muted'}`}>“{item.statement}”</p>
@@ -118,7 +122,12 @@ export function MitoVerdade() {
           {MYTHS_COPY.score(acertos, MYTHS.length)}
         </p>
         {/* aria-disabled (e não disabled): quem o ativou pelo teclado não perde o foco quando tudo é revelado. */}
-        <button type="button" onClick={revelarTodos} aria-disabled={tudo || undefined} className={`${BOTAO} px-6 aria-disabled:opacity-60`}>
+        <button
+          type="button"
+          onClick={revelarTodos}
+          aria-disabled={tudo || undefined}
+          className={`${BOTAO} px-6 aria-disabled:opacity-60`}
+        >
           {MYTHS_COPY.revealAll}
         </button>
       </div>

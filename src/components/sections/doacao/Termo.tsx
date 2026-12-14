@@ -26,7 +26,13 @@ const CAMPO =
 /** Montador do termo: estado só em useState (nada vai para storage, URL ou rede). */
 export function Termo() {
   const idBase = useId()
-  const ids = { nome: `${idBase}-nome`, doc: `${idBase}-doc`, par: `${idBase}-par`, doador: `${idBase}-doador`, cidade: `${idBase}-cidade` }
+  const ids = {
+    nome: `${idBase}-nome`,
+    doc: `${idBase}-doc`,
+    par: `${idBase}-par`,
+    doador: `${idBase}-doador`,
+    cidade: `${idBase}-cidade`,
+  }
   const [modo, setModo] = useState<Modo>('preenchido')
   const [rascunho, setRascunho] = useState<Rascunho>({
     declarantName: '',
@@ -185,7 +191,8 @@ export function Termo() {
             </div>
           ) : (
             <p className="text-lg leading-relaxed text-muted">
-              O modelo em branco traz todos os campos vazios para você imprimir e preencher à mão, junto com sua família.
+              O modelo em branco traz todos os campos vazios para você imprimir e preencher à mão, junto com sua
+              família.
             </p>
           )}
 

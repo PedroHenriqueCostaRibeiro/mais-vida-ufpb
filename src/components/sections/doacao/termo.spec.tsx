@@ -73,7 +73,10 @@ describe('Termo', () => {
     expect(preencher).toHaveAttribute('aria-controls', painel.id)
     expect(painel).toHaveAttribute('aria-labelledby', preencher.id)
     await userEvent.click(screen.getByRole('tab', { name: 'Em branco' }))
-    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', screen.getByRole('tab', { name: 'Em branco' }).id)
+    expect(screen.getByRole('tabpanel')).toHaveAttribute(
+      'aria-labelledby',
+      screen.getByRole('tab', { name: 'Em branco' }).id,
+    )
   })
 
   it('marcar e desmarcar todos os órgãos', async () => {

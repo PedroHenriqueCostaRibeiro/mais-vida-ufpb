@@ -6,7 +6,8 @@ export const BRAZIL_SECTION: SectionCopy = {
 }
 
 export const BRAZIL_SYSTEM = {
-  intro: 'O Brasil possui o maior programa público de transplantes do mundo, garantindo gratuitamente pelo Sistema Único de Saúde (SUS).',
+  intro:
+    'O Brasil possui o maior programa público de transplantes do mundo, garantindo gratuitamente pelo Sistema Único de Saúde (SUS).',
   items: [
     {
       id: 'snt-sus',

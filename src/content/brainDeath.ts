@@ -79,11 +79,19 @@ export const BRAIN_DEATH = {
     rows: [
       {
         criterion: 'Circulação sanguínea no cérebro',
-        values: ['Ausente (zero fluxo de sangue cerebral)', 'Presente (o cérebro recebe sangue)', 'Presente (o cérebro recebe sangue)'],
+        values: [
+          'Ausente (zero fluxo de sangue cerebral)',
+          'Presente (o cérebro recebe sangue)',
+          'Presente (o cérebro recebe sangue)',
+        ],
       },
       {
         criterion: 'Atividade elétrica cerebral',
-        values: ['Inexistente (silêncio elétrico total)', 'Presente, porém reduzida', 'Presente (mantém ciclos de sono e vigília)'],
+        values: [
+          'Inexistente (silêncio elétrico total)',
+          'Presente, porém reduzida',
+          'Presente (mantém ciclos de sono e vigília)',
+        ],
       },
       {
         criterion: 'Respiração espontânea',
@@ -95,7 +103,11 @@ export const BRAIN_DEATH = {
       },
       {
         criterion: 'Possibilidade de recuperação',
-        values: ['Nenhuma (quadro irreversível)', 'Sim, pode acordar e recuperar funções', 'Variável conforme a extensão da lesão'],
+        values: [
+          'Nenhuma (quadro irreversível)',
+          'Sim, pode acordar e recuperar funções',
+          'Variável conforme a extensão da lesão',
+        ],
       },
     ] as { criterion: string; values: [string, string, string] }[],
   },

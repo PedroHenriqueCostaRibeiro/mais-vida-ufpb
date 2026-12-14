@@ -25,6 +25,14 @@ export function ContadorValor({ valor, casas = 0, sufixo = '', className = '', d
 }
 
 /** Linha de fonte padrão: "Fonte: RBT/ABTO 2025". */
-export function LinhaFonte({ fonte, className = '', escuro = false }: { fonte: string; className?: string; escuro?: boolean }) {
+export function LinhaFonte({
+  fonte,
+  className = '',
+  escuro = false,
+}: {
+  fonte: string
+  className?: string
+  escuro?: boolean
+}) {
   return <span className={`text-[0.8rem] ${escuro ? 'text-white/75' : 'text-muted'} ${className}`}>Fonte: {fonte}</span>
 }

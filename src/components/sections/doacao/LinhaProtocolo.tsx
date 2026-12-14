@@ -58,7 +58,10 @@ export function LinhaProtocolo() {
               >
                 {i + 1}
               </span>
-              <div data-testid="protocol-step" className="min-w-0 rounded-[16px] border border-black/10 bg-page p-5 sm:p-6">
+              <div
+                data-testid="protocol-step"
+                className="min-w-0 rounded-[16px] border border-black/10 bg-page p-5 sm:p-6"
+              >
                 <p className="text-sm font-semibold tracking-[0.06em] text-coral-ink uppercase">Etapa {i + 1}</p>
                 <h5 className="mt-1 text-xl font-medium tracking-[-0.02em]">{etapa.title}</h5>
                 <p className="mt-2 leading-relaxed text-ink">{etapa.text}</p>

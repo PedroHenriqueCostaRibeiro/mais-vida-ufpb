@@ -31,7 +31,8 @@ export const STORIES: Story[] = [
     ageLabel: '44 anos',
     city: 'Campina Grande - PB',
     organ: 'rim',
-    before: 'A Doença Renal Crônica me obrigou a interromper minha rotina de trabalho por causa dos horários da diálise.',
+    before:
+      'A Doença Renal Crônica me obrigou a interromper minha rotina de trabalho por causa dos horários da diálise.',
     after:
       'Recebi um rim compatível pela fila única do SUS. Hoje tenho saúde, energia e incentivo todas as famílias a conversarem.',
   },
@@ -41,7 +42,8 @@ export const STORIES: Story[] = [
     ageLabel: '29 anos',
     city: 'Recife - PE',
     organ: 'coracao',
-    before: 'Ficava exausto ao dar poucos passos dentro de casa e aguardei 11 meses internado por um coração compatível.',
+    before:
+      'Ficava exausto ao dar poucos passos dentro de casa e aguardei 11 meses internado por um coração compatível.',
     after: 'Voltei a dar aulas de música e celebro cada dia como um presente de generosidade.',
   },
   {

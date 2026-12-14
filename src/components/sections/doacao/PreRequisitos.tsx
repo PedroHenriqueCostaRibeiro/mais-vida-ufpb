@@ -19,7 +19,10 @@ export function PreRequisitos() {
           return (
             <Reveal as="li" key={p.title} delay={0.05 * i} className="min-w-0">
               <div className="h-full rounded-[16px] bg-page p-6">
-                <span aria-hidden="true" className="grid size-12 place-items-center rounded-[12px] bg-lavender-2 text-violet-text">
+                <span
+                  aria-hidden="true"
+                  className="grid size-12 place-items-center rounded-[12px] bg-lavender-2 text-violet-text"
+                >
                   <Icone className="size-6" />
                 </span>
                 <h5 className="mt-5 text-lg font-medium tracking-[-0.02em]">{p.title}</h5>

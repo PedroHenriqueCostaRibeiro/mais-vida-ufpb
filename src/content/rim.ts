@@ -8,13 +8,13 @@ export const rim = {
       {
         id: 'hemodialise',
         titulo: 'Hemodiálise',
-        texto: 'Uma máquina filtra o sangue numa clínica. Em geral, são sessões de cerca de 4 horas, 3 vezes por semana.',
+        texto:
+          'Uma máquina filtra o sangue numa clínica. Em geral, são sessões de cerca de 4 horas, 3 vezes por semana.',
       },
       {
         id: 'peritoneal',
         titulo: 'Diálise peritoneal',
-        texto:
-          'Feita em casa, todos os dias. Usa a membrana que reveste a barriga por dentro (peritônio) como filtro.',
+        texto: 'Feita em casa, todos os dias. Usa a membrana que reveste a barriga por dentro (peritônio) como filtro.',
       },
     ] satisfies Bloco[],
   },

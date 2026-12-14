@@ -14,7 +14,9 @@ export function PreviaTermo({ termo }: { termo: ConsentTerm }) {
         {termo.notice}
       </p>
       <p className="mt-6 text-center text-xs leading-relaxed text-muted">{termo.header}</p>
-      <h4 className="mt-4 text-center text-xl font-medium tracking-[-0.02em] text-balance sm:text-2xl">{termo.title}</h4>
+      <h4 className="mt-4 text-center text-xl font-medium tracking-[-0.02em] text-balance sm:text-2xl">
+        {termo.title}
+      </h4>
       <p className="mt-5 text-sm leading-relaxed text-pretty">{termo.legalBasis}</p>
       <dl className="mt-6 divide-y divide-black/15 border-y border-black/15">
         {termo.fields.map((campo) => (

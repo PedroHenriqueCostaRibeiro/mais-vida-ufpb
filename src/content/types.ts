@@ -68,14 +68,7 @@ export type QuizQuestion = {
 
 export type OrganId = 'rins' | 'coracao' | 'pulmoes' | 'figado' | 'pancreas' | 'corneas' | 'tecidos'
 export type DonatableId = Exclude<OrganId, 'tecidos'> | 'intestino' | 'pele' | 'ossos' | 'valvas'
-export type RelationshipId =
-  | 'titular'
-  | 'conjuge'
-  | 'pai-mae'
-  | 'filho-filha'
-  | 'irmao-irma'
-  | 'avo-avo'
-  | 'neto-neta'
+export type RelationshipId = 'titular' | 'conjuge' | 'pai-mae' | 'filho-filha' | 'irmao-irma' | 'avo-avo' | 'neto-neta'
 export type RecipientId = 'familia' | 'mae' | 'pai' | 'conjuge' | 'irmaos' | 'filhos'
 
 export type StoryboardChapter = {

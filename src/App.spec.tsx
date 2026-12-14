@@ -11,14 +11,28 @@ describe('App', () => {
 
   it('os blocos aparecem na ordem pedida', () => {
     const { container } = render(<App />)
-    const ordem = ['o-que-e', 'numeros', 'funil', 'video-roteiro', 'transplantes', 'rim', 'processo-doacao', 'relatos', 'duvidas', 'quiz', 'sobre']
+    const ordem = [
+      'o-que-e',
+      'numeros',
+      'funil',
+      'video-roteiro',
+      'transplantes',
+      'rim',
+      'processo-doacao',
+      'relatos',
+      'duvidas',
+      'quiz',
+      'sobre',
+    ]
     const ids = [...container.querySelectorAll('main section[id]')].map((s) => s.id).filter((id) => ordem.includes(id))
     expect(ids).toEqual(ordem)
   })
 
   it('todo link interno aponta para um elemento que existe', () => {
     const { container } = render(<App />)
-    const alvos = new Set([...container.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href')!).filter((h) => h.length > 1))
+    const alvos = new Set(
+      [...container.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href')!).filter((h) => h.length > 1),
+    )
     for (const h of alvos) expect(document.getElementById(h.slice(1)), h).not.toBeNull()
   })
 
@@ -62,7 +76,13 @@ describe('App', () => {
       ['Quiz', '#quiz'],
       ['Sobre', '#sobre'],
     ]
-    const links = within(nav).getAllByRole('link').filter((a) => esperado.some(([, h]) => a.getAttribute('href') === h && a.textContent === esperado.find(([, x]) => x === h)![0]))
+    const links = within(nav)
+      .getAllByRole('link')
+      .filter((a) =>
+        esperado.some(
+          ([, h]) => a.getAttribute('href') === h && a.textContent === esperado.find(([, x]) => x === h)![0],
+        ),
+      )
     expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual(esperado)
   })
 

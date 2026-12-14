@@ -102,7 +102,14 @@ export function DataPanel() {
                   })}
             />
           ))}
-          <line x1={fimCoral[0]} x2={fimCoral[0]} y1={fimCoral[1] + 8} y2={128} stroke="#C9C9CC" strokeDasharray="3 3" />
+          <line
+            x1={fimCoral[0]}
+            x2={fimCoral[0]}
+            y1={fimCoral[1] + 8}
+            y2={128}
+            stroke="#C9C9CC"
+            strokeDasharray="3 3"
+          />
           <motion.path
             d={caminhoSuave(VIOLETA)}
             fill="none"
@@ -124,7 +131,14 @@ export function DataPanel() {
             <circle cx={fimCoral[0]} cy={fimCoral[1]} r={5.2} fill="var(--color-coral)" />
           </motion.g>
           <motion.g style={{ transformBox: 'fill-box', transformOrigin: 'center' }} {...surge(ENTRADA.pontos + 0.1)}>
-            <circle cx={fimVioleta[0]} cy={fimVioleta[1]} r={5} fill="#fff" stroke="var(--color-violet)" strokeWidth={2.6} />
+            <circle
+              cx={fimVioleta[0]}
+              cy={fimVioleta[1]}
+              r={5}
+              fill="#fff"
+              stroke="var(--color-violet)"
+              strokeWidth={2.6}
+            />
           </motion.g>
         </svg>
         <p className="cartao-dados-fonte">{p.fonte}</p>

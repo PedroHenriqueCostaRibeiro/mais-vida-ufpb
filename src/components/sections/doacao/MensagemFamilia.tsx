@@ -43,7 +43,9 @@ export function MensagemFamilia() {
     <div className="grid gap-8 rounded-[16px] border border-black/10 bg-page p-6 shadow-[0_24px_50px_-36px_rgba(0,0,0,0.4)] sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
       <div className="min-w-0">
         <Reveal>
-          <h4 className="text-2xl leading-tight font-medium tracking-[-0.03em] text-balance">{FAMILY_MESSAGE_SECTION.title}</h4>
+          <h4 className="text-2xl leading-tight font-medium tracking-[-0.03em] text-balance">
+            {FAMILY_MESSAGE_SECTION.title}
+          </h4>
           <p className="mt-2 text-muted">{FAMILY_MESSAGE_SECTION.intro}</p>
         </Reveal>
 
@@ -104,7 +106,11 @@ export function MensagemFamilia() {
             onClick={copiar}
             className="inline-flex min-h-12 items-center gap-2 rounded-full border border-black/20 bg-page px-5 font-medium text-ink transition-colors hover:bg-black/[0.04]"
           >
-            {aviso === COPIADO ? <Check aria-hidden="true" className="size-5" /> : <Copy aria-hidden="true" className="size-5" />}
+            {aviso === COPIADO ? (
+              <Check aria-hidden="true" className="size-5" />
+            ) : (
+              <Copy aria-hidden="true" className="size-5" />
+            )}
             Copiar texto
           </button>
           <a

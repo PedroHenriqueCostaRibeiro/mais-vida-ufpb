@@ -1,15 +1,11 @@
-import type { FaqCategory, FaqItem } from "../content/types";
-import { normalizeText } from "./normalize";
+import type { FaqCategory, FaqItem } from '../content/types'
+import { normalizeText } from './normalize'
 
-export function searchFaq(
-  items: FaqItem[],
-  query: string,
-  category: FaqCategory | "todas" = "todas",
-): FaqItem[] {
-  const words = normalizeText(query).split(/\s+/).filter(Boolean);
+export function searchFaq(items: FaqItem[], query: string, category: FaqCategory | 'todas' = 'todas'): FaqItem[] {
+  const words = normalizeText(query).split(/\s+/).filter(Boolean)
   return items.filter((item) => {
-    if (category !== "todas" && item.category !== category) return false;
-    const haystack = normalizeText(`${item.question} ${item.answer}`);
-    return words.every((w) => haystack.includes(w));
-  });
+    if (category !== 'todas' && item.category !== category) return false
+    const haystack = normalizeText(`${item.question} ${item.answer}`)
+    return words.every((w) => haystack.includes(w))
+  })
 }

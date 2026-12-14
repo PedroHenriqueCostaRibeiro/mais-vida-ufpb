@@ -33,14 +33,21 @@ export function SemanaHemodialise() {
     <div className="rounded-[16px] bg-page p-4 sm:p-8">
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <h4 className="text-xl font-medium tracking-[-0.02em] sm:text-2xl">{WEEK_COPY.title}</h4>
-        <SegmentedToggle idBase={idBase} label={WEEK_COPY.toggleLabel} options={OPCOES} value={modo} onChange={setModo} />
+        <SegmentedToggle
+          idBase={idBase}
+          label={WEEK_COPY.toggleLabel}
+          options={OPCOES}
+          value={modo}
+          onChange={setModo}
+        />
       </div>
       <div
         role="tabpanel"
         id={painelId(idBase)}
         aria-labelledby={abaId(idBase, modo)}
         tabIndex={0}
-        className="mt-8 min-w-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+        className="mt-8 min-w-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      >
         <p className="sr-only">{dialise ? WEEK_COPY.dialysisDays : WEEK_COPY.transplantDays}</p>
         <div className="overflow-x-auto">
           <div className="min-w-[560px]">
@@ -54,7 +61,8 @@ export function SemanaHemodialise() {
                     <div
                       className={`relative h-56 w-full overflow-hidden rounded-xl transition-colors duration-500 ${
                         dialise ? 'bg-panel' : 'bg-mint'
-                      }`}>
+                      }`}
+                    >
                       <span className="absolute inset-x-0 top-1/4 border-t border-dashed border-black/20" />
                       <span className="absolute inset-x-0 top-1/2 border-t border-dashed border-black/20" />
                       <span className="absolute inset-x-0 top-3/4 border-t border-dashed border-black/20" />
@@ -73,8 +81,13 @@ export function SemanaHemodialise() {
                               className={`${BLOCO} origin-top`}
                               style={ESTILO_SESSAO}
                               initial={{ scaleY: 0, opacity: 0 }}
-                              animate={{ scaleY: 1, opacity: 1, transition: { delay: ordem * 0.14, duration: 0.5, ease: EASE } }}
-                              exit={{ scaleY: 0, opacity: 0, transition: { duration: 0.3 } }}>
+                              animate={{
+                                scaleY: 1,
+                                opacity: 1,
+                                transition: { delay: ordem * 0.14, duration: 0.5, ease: EASE },
+                              }}
+                              exit={{ scaleY: 0, opacity: 0, transition: { duration: 0.3 } }}
+                            >
                               {WEEK_COPY.sessionLabel}
                             </motion.div>
                           )}
@@ -88,7 +101,10 @@ export function SemanaHemodialise() {
           </div>
         </div>
         <p aria-live="polite" className="mt-8 flex min-h-14 items-center gap-4">
-          <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-lavender-2 text-violet-text">
+          <span
+            aria-hidden="true"
+            className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-lavender-2 text-violet-text"
+          >
             <Icone className="size-5" />
           </span>
           <span className="min-w-0 text-lg leading-snug font-medium text-balance wrap-break-word sm:text-2xl">

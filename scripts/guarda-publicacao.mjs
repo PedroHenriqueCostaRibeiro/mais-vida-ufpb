@@ -10,7 +10,8 @@ export function errosDePublicacao({ branch, status, head, origemMain }) {
   if (branch !== 'main') erros.push(`Publique a partir da main (branch atual: ${branch}).`)
   if (status.trim()) erros.push(`Há mudanças não commitadas:\n${status.trimEnd()}`)
   if (origemMain === null) erros.push('origin/main não existe: faça push da main antes de publicar.')
-  else if (origemMain !== head) erros.push('A main local é diferente de origin/main: faça push ou pull antes de publicar.')
+  else if (origemMain !== head)
+    erros.push('A main local é diferente de origin/main: faça push ou pull antes de publicar.')
   return erros
 }
 

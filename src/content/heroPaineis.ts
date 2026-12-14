@@ -4,7 +4,8 @@ import type { StatId } from './types'
 export const heroPaineis = {
   paraiba: {
     titulo: 'E na Paraíba?',
-    intro: 'O estado ainda tem menos doadores que a média do país. A boa notícia: informação e conversa em família ajudam a mudar isso.',
+    intro:
+      'O estado ainda tem menos doadores que a média do país. A boa notícia: informação e conversa em família ajudam a mudar isso.',
     itens: [
       'pbEffectiveDonorsPmp2025',
       'pbFamilyRefusalRate2025',

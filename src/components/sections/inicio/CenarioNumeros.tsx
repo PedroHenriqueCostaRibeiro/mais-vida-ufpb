@@ -17,13 +17,23 @@ const TONS = [
 export function CenarioNumeros() {
   const pb = heroPaineis.paraiba
   return (
-    <Section id="numeros" eyebrow={IMPACT_SECTION.eyebrow ?? ''} titulo={IMPACT_SECTION.title} intro={IMPACT_SECTION.intro}>
+    <Section
+      id="numeros"
+      eyebrow={IMPACT_SECTION.eyebrow ?? ''}
+      titulo={IMPACT_SECTION.title}
+      intro={IMPACT_SECTION.intro}
+    >
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {IMPACT_STATS.map((id, i) => {
           const s = STATS[id]
           const tom = TONS[i % TONS.length]
           return (
-            <Reveal as="li" key={id} delay={0.06 * i} className={`flex min-w-0 flex-col rounded-card p-7 sm:p-8 ${tom.caixa}`}>
+            <Reveal
+              as="li"
+              key={id}
+              delay={0.06 * i}
+              className={`flex min-w-0 flex-col rounded-card p-7 sm:p-8 ${tom.caixa}`}
+            >
               <ContadorValor
                 valor={s.value}
                 casas={s.decimals}

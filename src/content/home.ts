@@ -39,7 +39,8 @@ export const TRANSPLANT_INTRO: {
   eyebrow: 'Para começar',
   title: 'O que é um transplante?',
   // REVISAR (feedback 2026-12):
-  intro: 'Transplante é a cirurgia que substitui um órgão ou tecido que parou de funcionar por um saudável, vindo de um doador.',
+  intro:
+    'Transplante é a cirurgia que substitui um órgão ou tecido que parou de funcionar por um saudável, vindo de um doador.',
   cards: [
     {
       id: 'quem-precisa',
@@ -156,7 +157,8 @@ export const LIFE_IMPACT = {
   eyebrow: 'Vidas transformadas',
   title: 'O que muda depois do transplante',
   // REVISAR (feedback 2026-12):
-  intro: 'O transplante devolve rotina, trabalho e tempo com quem a gente ama. Veja o antes e o depois de algumas histórias.',
+  intro:
+    'O transplante devolve rotina, trabalho e tempo com quem a gente ama. Veja o antes e o depois de algumas histórias.',
   storyIds: ['helena-costa', 'lucas-andrade', 'beatriz-oliveira'],
   beforeLabel: 'Antes',
   afterLabel: 'Depois',

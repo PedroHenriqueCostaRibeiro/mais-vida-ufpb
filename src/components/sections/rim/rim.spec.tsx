@@ -31,7 +31,7 @@ describe('BlocoRim', () => {
 
   it('DRC: parágrafos com o número da fila', () => {
     render(<BlocoRim />)
-    const fila = screen.getByText((_, el) => el?.tagName === "P" && el.textContent === KIDNEY.ckdParagraphs[2])
+    const fila = screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === KIDNEY.ckdParagraphs[2])
     expect(fila.textContent).toContain(KIDNEY_QUEUE_PHRASE)
     for (const p of KIDNEY.ckdParagraphs.slice(0, 2)) expect(screen.getByText(p)).toBeInTheDocument()
   })
@@ -47,7 +47,9 @@ describe('BlocoRim', () => {
     })
     vi.stubGlobal('SpeechSynthesisUtterance', Fala)
     const { container } = render(<BlocoRim />)
-    await userEvent.click(within(container.querySelector('#rim') as HTMLElement).getByRole('button', { name: KIDNEY.listenLabel }))
+    await userEvent.click(
+      within(container.querySelector('#rim') as HTMLElement).getByRole('button', { name: KIDNEY.listenLabel }),
+    )
     expect(speak.mock.calls[0][0].text).toBe(KIDNEY.ckdParagraphs.join(' '))
     expect(screen.getByText(KIDNEY_SECTION.eyebrow!)).toBeInTheDocument()
   })
@@ -68,7 +70,11 @@ describe('BlocoRim', () => {
   it('tabela hemodiálise × transplante: th com scope e transplante destacado', () => {
     render(<BlocoRim />)
     const tabela = screen.getByRole('table', { name: KIDNEY.comparisonTitle })
-    expect(within(tabela).getAllByRole('columnheader').map((c) => c.textContent)).toEqual(KIDNEY.comparisonColumns)
+    expect(
+      within(tabela)
+        .getAllByRole('columnheader')
+        .map((c) => c.textContent),
+    ).toEqual(KIDNEY.comparisonColumns)
     expect(tabela.querySelectorAll('th[scope="col"]')).toHaveLength(3)
     expect(tabela.querySelectorAll('th[scope="row"]')).toHaveLength(KIDNEY.comparison.length)
     const destacados = [...tabela.querySelectorAll('[data-highlight="true"]')].map((c) => c.textContent)
@@ -115,7 +121,15 @@ describe('SemanaHemodialise', () => {
     expect(grade.closest('.overflow-x-auto')).not.toBeNull()
     const dias = [...grade.querySelectorAll('li')]
     expect(dias.map((li) => li.textContent?.slice(0, 3))).toEqual(['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'])
-    expect(dias.map((li) => li.querySelector('[data-session]') !== null)).toEqual([true, false, true, false, true, false, false])
+    expect(dias.map((li) => li.querySelector('[data-session]') !== null)).toEqual([
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+    ])
     expect(screen.getByText(WEEK_COPY.dialysisDays)).toHaveClass('sr-only')
 
     await userEvent.click(screen.getByRole('tab', { name: WEEK_COPY.transplantLabel }))

@@ -30,7 +30,10 @@ function CartaoRelato({ story }: { story: Story }) {
       className="flex h-full min-w-0 flex-col overflow-hidden rounded-[16px] border border-black/10 bg-page"
     >
       <div className={`relative h-28 bg-linear-to-br ${TONS[story.organ]}`}>
-        <span aria-hidden="true" className="absolute bottom-3 left-5 text-6xl font-semibold tracking-[-0.05em] text-ink/15">
+        <span
+          aria-hidden="true"
+          className="absolute bottom-3 left-5 text-6xl font-semibold tracking-[-0.05em] text-ink/15"
+        >
           {story.name.replace(/^(Dona|Seu)\s+/, '').charAt(0)}
         </span>
         <span className="absolute top-4 left-4 rounded-full bg-page/90 px-3 py-1 text-sm font-medium text-ink">
@@ -42,9 +45,13 @@ function CartaoRelato({ story }: { story: Story }) {
         <p className="mt-1 text-[0.95rem] text-muted">
           {story.ageLabel} · {story.city}
         </p>
-        <p className="mt-5 text-sm font-semibold tracking-[0.06em] text-coral-ink uppercase">{STORIES_COPY.beforeTitle}</p>
+        <p className="mt-5 text-sm font-semibold tracking-[0.06em] text-coral-ink uppercase">
+          {STORIES_COPY.beforeTitle}
+        </p>
         <p className="mt-1 leading-relaxed text-ink">{story.before}</p>
-        <p className="mt-4 text-sm font-semibold tracking-[0.06em] text-coral-ink uppercase">{STORIES_COPY.afterTitle}</p>
+        <p className="mt-4 text-sm font-semibold tracking-[0.06em] text-coral-ink uppercase">
+          {STORIES_COPY.afterTitle}
+        </p>
         <p className="mt-1 leading-relaxed text-ink">{story.after}</p>
         <ListenButton text={`${story.before} ${story.after}`} className="mt-4 self-start" />
       </div>
@@ -58,7 +65,12 @@ export function GradeRelatos() {
   const itens = filtro === 'todos' ? STORIES : STORIES.filter((s) => s.organ === filtro)
 
   return (
-    <Subsecao id="historias" eyebrow={STORIES_SECTION.eyebrow} titulo={STORIES_SECTION.title} intro={STORIES_SECTION.intro}>
+    <Subsecao
+      id="historias"
+      eyebrow={STORIES_SECTION.eyebrow}
+      titulo={STORIES_SECTION.title}
+      intro={STORIES_SECTION.intro}
+    >
       <RotuloIlustrativo />
       <div role="group" aria-label={STORIES_COPY.filterLabel} className="mt-6 flex flex-wrap gap-2">
         {FILTROS.map((f) => (

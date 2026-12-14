@@ -115,11 +115,26 @@ export function RimFiltro() {
             className="stroke-sky/40"
           />
           {GLOMERULOS.map(([cx, cy]) => (
-            <circle key={cx} cx={cx} cy={cy} r={12} strokeWidth={1.5} strokeDasharray="3 3" className="fill-sky/10 stroke-sky/60" />
+            <circle
+              key={cx}
+              cx={cx}
+              cy={cy}
+              r={12}
+              strokeWidth={1.5}
+              strokeDasharray="3 3"
+              className="fill-sky/10 stroke-sky/60"
+            />
           ))}
 
           {reduz ? (
-            <path d={MEMBRANA} fill="none" strokeWidth={2} strokeDasharray="4 6" strokeLinecap="round" className="stroke-sky" />
+            <path
+              d={MEMBRANA}
+              fill="none"
+              strokeWidth={2}
+              strokeDasharray="4 6"
+              strokeLinecap="round"
+              className="stroke-sky"
+            />
           ) : (
             <motion.path
               d={MEMBRANA}
@@ -157,7 +172,8 @@ export function RimFiltro() {
                       rodando
                         ? { duration: VOLTA, ease: 'linear', times: rota.times, repeat: Infinity, delay: p.atraso }
                         : { duration: 0 }
-                    }>
+                    }
+                  >
                     <Forma tipo={p.tipo} />
                   </motion.g>
                 )

@@ -23,7 +23,8 @@ import { Section } from '../../ui/Section'
 const TICK_MS = 200
 
 type State = { index: number; elapsed: number; playing: boolean; ended: boolean }
-type Action = { type: 'goto'; index: number } | { type: 'play' } | { type: 'pause' } | { type: 'tick'; durations: number[] }
+type Action =
+  { type: 'goto'; index: number } | { type: 'play' } | { type: 'pause' } | { type: 'tick'; durations: number[] }
 
 const INITIAL: State = { index: 0, elapsed: 0, playing: false, ended: false }
 
@@ -42,7 +43,8 @@ function reducer(state: State, action: Action): State {
       const duration = action.durations[state.index]
       const elapsed = state.elapsed + TICK_MS
       if (elapsed < duration) return { ...state, elapsed }
-      if (state.index >= action.durations.length - 1) return { ...state, elapsed: duration, playing: false, ended: true }
+      if (state.index >= action.durations.length - 1)
+        return { ...state, elapsed: duration, playing: false, ended: true }
       return { ...state, index: state.index + 1, elapsed: 0 }
     }
   }
@@ -128,7 +130,11 @@ export function VideoRoteiro() {
               {durations.map((d, i) => {
                 const fill = i < state.index ? 1 : i === state.index ? Math.min(state.elapsed / d, 1) : 0
                 return (
-                  <span key={STORYBOARD[i].id} data-progress-segment className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/15">
+                  <span
+                    key={STORYBOARD[i].id}
+                    data-progress-segment
+                    className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink/15"
+                  >
                     <span className="block h-full rounded-full bg-ink" style={{ width: `${fill * 100}%` }} />
                   </span>
                 )
@@ -147,7 +153,9 @@ export function VideoRoteiro() {
                   Capítulo {state.index + 1} de {total} · {chapter.label}
                 </span>
               </p>
-              <h3 className="mt-5 max-w-2xl text-2xl font-medium tracking-[-0.02em] text-balance sm:text-4xl">{chapter.title}</h3>
+              <h3 className="mt-5 max-w-2xl text-2xl font-medium tracking-[-0.02em] text-balance sm:text-4xl">
+                {chapter.title}
+              </h3>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg">{chapter.text}</p>
               <p className="mt-6 inline-flex max-w-full items-start gap-2 rounded-xl bg-ink px-3 py-2 font-medium text-white">
                 <Captions aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
@@ -177,7 +185,11 @@ export function VideoRoteiro() {
                 onClick={togglePlay}
                 className={`${botao} min-w-[8.5rem] bg-ink text-white hover:bg-ink/85`}
               >
-                {state.playing ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
+                {state.playing ? (
+                  <Pause aria-hidden="true" className="size-4" />
+                ) : (
+                  <Play aria-hidden="true" className="size-4" />
+                )}
                 {state.playing ? 'Pausar' : 'Assistir'}
               </button>
             )}

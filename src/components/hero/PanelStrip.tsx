@@ -16,11 +16,7 @@ export function PanelStrip() {
   const trilhoRef = useRef<HTMLUListElement>(null)
   const [ativo, setAtivo] = useState(0)
 
-  const paineis: ReactNode[] = [
-    <PersonPanel key="pessoa" />,
-    <DataPanel key="dados" />,
-    <FlowerPanel key="flor" />,
-  ]
+  const paineis: ReactNode[] = [<PersonPanel key="pessoa" />, <DataPanel key="dados" />, <FlowerPanel key="flor" />]
 
   useEffect(() => {
     const trilho = trilhoRef.current

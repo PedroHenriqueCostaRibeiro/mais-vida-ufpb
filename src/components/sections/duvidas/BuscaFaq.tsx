@@ -62,7 +62,10 @@ export function BuscaFaq() {
         {FAQ_COPY.searchLabel}
       </label>
       <div className="relative mt-2 max-w-2xl">
-        <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" />
+        <Search
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted"
+        />
         <input
           id={campo}
           type="search"

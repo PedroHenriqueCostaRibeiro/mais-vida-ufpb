@@ -14,7 +14,10 @@ export function DoencaRenal() {
           <p>{primeiro}</p>
           <p>{segundo}</p>
           <div className="flex gap-4 rounded-[16px] bg-page p-5 sm:p-6">
-            <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-lavender-2 text-violet-text">
+            <span
+              aria-hidden="true"
+              className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-lavender-2 text-violet-text"
+            >
               <Hourglass className="size-6" />
             </span>
             <p className="min-w-0 font-medium">{fila}</p>

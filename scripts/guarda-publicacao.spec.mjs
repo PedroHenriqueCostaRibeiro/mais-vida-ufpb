@@ -15,7 +15,9 @@ describe('errosDePublicacao', () => {
   })
 
   it('recusa mudanças não commitadas', () => {
-    expect(errosDePublicacao({ ...ok, status: ' M src/App.tsx\n' })).toEqual(['Há mudanças não commitadas:\n M src/App.tsx'])
+    expect(errosDePublicacao({ ...ok, status: ' M src/App.tsx\n' })).toEqual([
+      'Há mudanças não commitadas:\n M src/App.tsx',
+    ])
   })
 
   it('recusa main diferente de origin/main', () => {

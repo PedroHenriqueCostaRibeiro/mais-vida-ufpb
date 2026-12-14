@@ -15,7 +15,12 @@ export const ORGANS: { id: DonatableId; name: string; kind: 'orgao' | 'tecido'; 
   { id: 'corneas', name: 'Córneas', kind: 'tecido', benefit: 'devolvem a visão' },
   { id: 'pele', name: 'Pele', kind: 'tecido', benefit: 'para vítimas de queimaduras' },
   { id: 'ossos', name: 'Ossos', kind: 'tecido', benefit: 'para reconstruções ortopédicas' },
-  { id: 'valvas', name: 'Valvas cardíacas', kind: 'tecido', benefit: 'fazem parte das dezenas de vidas beneficiadas por tecidos' },
+  {
+    id: 'valvas',
+    name: 'Valvas cardíacas',
+    kind: 'tecido',
+    benefit: 'fazem parte das dezenas de vidas beneficiadas por tecidos',
+  },
 ]
 
 export const LIVES_PER_DONOR = ['Rim', 'Rim', 'Fígado', 'Coração', 'Pulmão', 'Pulmão', 'Pâncreas', 'Intestino'] as const

@@ -3,8 +3,7 @@ import type { SectionCopy } from './types'
 export const VALIDATION_SECTION: SectionCopy = {
   eyebrow: 'Plano de validação',
   title: 'Como vamos avaliar este recurso',
-  intro:
-    'Antes da versão final, o material passa por duas avaliações. Ainda não há resultados.',
+  intro: 'Antes da versão final, o material passa por duas avaliações. Ainda não há resultados.',
 }
 
 export const VALIDATION_KINDS = [
@@ -18,8 +17,7 @@ export const VALIDATION_KINDS = [
   },
 ] as const
 
-export const VALIDATION_INSTRUMENTS_INTRO =
-  'Como referência, estão previstos os instrumentos abaixo.'
+export const VALIDATION_INSTRUMENTS_INTRO = 'Como referência, estão previstos os instrumentos abaixo.'
 
 export const VALIDATION_FORM = {
   cta: 'Participar da avaliação',

@@ -9,7 +9,8 @@ const LUCIDE: Partial<Record<DonatableId, LucideIcon>> = {
   valvas: HeartPulse,
 }
 
-const KIDNEY = 'M7.5 3.5C4.5 3.5 2.5 7 2.5 12s2 8.5 5 8.5c2.2 0 3.5-1.6 3.5-3.5 0-1.6-2-2.6-2-5s2-3.4 2-5c0-1.9-1.3-3.5-3.5-3.5z'
+const KIDNEY =
+  'M7.5 3.5C4.5 3.5 2.5 7 2.5 12s2 8.5 5 8.5c2.2 0 3.5-1.6 3.5-3.5 0-1.6-2-2.6-2-5s2-3.4 2-5c0-1.9-1.3-3.5-3.5-3.5z'
 const LUNG = 'M8.6 6.4C5.6 7.2 3 11.4 3 16.6c0 2 1 3.4 2.9 3.4 2.6 0 3.6-1.6 3.6-4V7.4c0-.7-.4-1.1-.9-1z'
 const MIRROR = 'matrix(-1 0 0 1 24 0)'
 

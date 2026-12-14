@@ -30,11 +30,7 @@ export function SegmentedToggle<T extends string>({ idBase, label, options, valu
   }
 
   return (
-    <div
-      role="tablist"
-      aria-label={label}
-      className="inline-flex max-w-full flex-wrap gap-1 rounded-full bg-panel p-1"
-    >
+    <div role="tablist" aria-label={label} className="inline-flex max-w-full flex-wrap gap-1 rounded-full bg-panel p-1">
       {options.map((o, i) => {
         const ativo = o.id === value
         return (

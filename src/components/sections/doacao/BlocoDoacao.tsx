@@ -48,7 +48,10 @@ export function BlocoDoacao() {
               aria-labelledby="familia-acompanha"
               className="rounded-[16px] bg-linear-to-b from-lavender-1 to-lavender-2 p-7 sm:p-8"
             >
-              <span aria-hidden="true" className="grid size-12 place-items-center rounded-[12px] bg-violet-text text-white">
+              <span
+                aria-hidden="true"
+                className="grid size-12 place-items-center rounded-[12px] bg-violet-text text-white"
+              >
                 <Users className="size-6" />
               </span>
               <h4 id="familia-acompanha" className="mt-5 text-2xl font-medium tracking-[-0.03em]">
