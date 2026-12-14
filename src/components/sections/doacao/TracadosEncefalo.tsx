@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { BRAIN_DEATH } from '../../../content/mv/brainDeath'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
-import { EASE_SAIDA } from '../../ui/Reveal'
+import { EASE } from '../../ui/entrada'
 
 /** Traçados estilizados (não são EEG real): reta, ondas baixas e ciclos de sono e vigília. */
 const PEQUENO = ' t10 0'.repeat(6)
@@ -39,7 +39,7 @@ export function TracadosEncefalo({ className = '' }: { className?: string }) {
                     initial={{ pathLength: 0 }}
                     whileInView={{ pathLength: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 1.6, ease: EASE_SAIDA, delay: i * 0.25 }}
+                    transition={{ duration: 1.6, ease: EASE, delay: i * 0.25 }}
                   />
                 )}
               </svg>

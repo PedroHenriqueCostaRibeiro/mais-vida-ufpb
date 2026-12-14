@@ -7,21 +7,19 @@ import { DataPanel } from './DataPanel'
 import { FlowerPanel } from './FlowerPanel'
 import { PersonPanel } from './PersonPanel'
 
-type Props = { fotoPessoa?: string; fotoFlor?: string }
-
 /**
  * Faixa de 3 painéis. No desktop é uma grade; abaixo de 1024px (ou em retrato)
  * vira um carrossel com scroll-snap e pontos que acompanham o painel visível.
  */
-export function PanelStrip({ fotoPessoa, fotoFlor }: Props) {
+export function PanelStrip() {
   const reduz = usePrefersReducedMotion()
   const trilhoRef = useRef<HTMLUListElement>(null)
   const [ativo, setAtivo] = useState(0)
 
   const paineis: ReactNode[] = [
-    <PersonPanel key="pessoa" foto={fotoPessoa} />,
+    <PersonPanel key="pessoa" />,
     <DataPanel key="dados" />,
-    <FlowerPanel key="flor" foto={fotoFlor} />,
+    <FlowerPanel key="flor" />,
   ]
 
   useEffect(() => {

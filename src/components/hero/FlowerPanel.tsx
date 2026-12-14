@@ -1,10 +1,10 @@
 import { motion } from 'motion/react'
-import fotoPadrao from '../../assets/img/flor.webp'
+import foto from '../../assets/img/flor.webp'
 import { razao } from '../../content/mv/stats'
 import { site } from '../../content/site'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { formatarNumero } from '../../lib/formatar'
-import { ENTRADA } from '../ui/entrada'
+import { EASE, ENTRADA } from '../ui/entrada'
 import { PixelHeart } from '../ui/PixelHeart'
 
 const BARRAS = 25
@@ -15,10 +15,8 @@ const ALTURAS = Array.from({ length: BARRAS }, (_, i) => {
   return 0.18 + 0.82 * Math.exp(-(d * d) / 46) * (0.78 + 0.22 * Math.cos(d * 1.25))
 })
 
-type Props = { foto?: string }
-
 /** Painel 3: flor coral + cartão de vidro "Recusa familiar" + cartão "Até 8 vidas". */
-export function FlowerPanel({ foto = fotoPadrao }: Props) {
+export function FlowerPanel() {
   const reduz = usePrefersReducedMotion()
   const p = site.hero.painelFlor
   const recusa = Math.round(razao('familyRefusals2025', 'familyInterviews2025') * 100)
@@ -48,7 +46,7 @@ export function FlowerPanel({ foto = fotoPadrao }: Props) {
                     animate: { scaleY: 1, opacity: 1 },
                     transition: {
                       duration: 0.5,
-                      ease: [0.22, 1, 0.36, 1] as const,
+                      ease: EASE,
                       delay: ENTRADA.medidor + Math.abs(i - CENTRO) * 0.035,
                     },
                   })}

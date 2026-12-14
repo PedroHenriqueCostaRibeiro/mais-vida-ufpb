@@ -2,7 +2,7 @@ import { HeartPulse, Users } from 'lucide-react'
 import { blocos } from '../../../content/blocos'
 import { diagnostico } from '../../../content/diagnostico'
 import { morteEncefalica } from '../../../content/morteEncefalica'
-import { ROUTES } from '../../../content/mv/navigation'
+import { CABECALHOS } from '../../../content/mv/navigation'
 import { Reveal } from '../../ui/Reveal'
 import { Section } from '../../ui/Section'
 import { Subsecao } from '../../ui/Subsecao'
@@ -12,15 +12,13 @@ import { Garantias } from './Garantias'
 import { LinhaProtocolo } from './LinhaProtocolo'
 import { PreRequisitos } from './PreRequisitos'
 
-const TITULO_QUANDO_DOAR = ROUTES.find((r) => r.path === '/quando-doar')?.title ?? 'Quando um órgão pode ser doado?'
-
 /** Processo de doação. "Como ser doador" vem logo depois da subseção. */
 export function BlocoDoacao() {
   const { coracao } = morteEncefalica
   const { destaqueFamilia } = diagnostico
   return (
     <Section id="processo-doacao" {...blocos['processo-doacao']}>
-      <Subsecao id="quando-doar" titulo={TITULO_QUANDO_DOAR}>
+      <Subsecao id="quando-doar" titulo={CABECALHOS['quando-doar'].title}>
         <div className="space-y-16 sm:space-y-20">
           <Garantias />
           <Conceito />

@@ -1,12 +1,6 @@
-import type { Institution } from './types'
-
 export const SITE = {
   name: 'Mais Vida',
-  title: 'Mais Vida — Doação de órgãos e transplante renal',
-  tagline: 'Informação segura, humana e acessível',
-  url: '',
   validationFormUrl: '',
-  vlibrasScript: 'https://vlibras.gov.br/app/vlibras-plugin.js',
 } as const
 
 // REVISAR (feedback 2026-12):
@@ -18,23 +12,6 @@ export const CREDITS = [
   'Disciplina de Nefrologia (CCM/UFPB)',
   'Sociedade Paraibana de Nefrologia',
 ] as const
-
-/**
- * Instituições da faixa do topo (todas as páginas), na ordem de exibição. Para trocar o nome curto por
- * um logo, importe o arquivo de src/assets/logos/ e use-o em `logo` (veja "Logos" no README).
- */
-export const INSTITUTIONS: Institution[] = [
-  { name: 'Universidade Federal da Paraíba', shortName: 'UFPB' },
-  { name: 'Disciplina de Nefrologia (CCM/UFPB)', shortName: 'Nefrologia UFPB' },
-  { name: 'Sociedade Paraibana de Nefrologia', shortName: 'SBN-PB' },
-]
-
-/** Faixa institucional acima do menu. `shortText` aparece no celular; `text`, da largura `sm` em diante. */
-export const INSTITUTIONAL_STRIP = {
-  label: 'Instituições responsáveis',
-  text: 'Universidade Federal da Paraíba em associação com a Sociedade Paraibana de Nefrologia',
-  shortText: 'UFPB em associação com a SBN-PB',
-} as const
 
 export const DISCLAIMERS = {
   consentNotice:

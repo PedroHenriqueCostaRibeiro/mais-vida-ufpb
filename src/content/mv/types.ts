@@ -35,9 +35,6 @@ export type Stat = {
 
 export type SectionCopy = { eyebrow?: string; title: string; intro?: string }
 
-/** `label`: menu, "Próximo passo" e cartões da trilha. `title` (opcional): h1 e `<title>`, quando diferente do rótulo. */
-export type RouteItem = { path: string; label: string; title?: string; description: string }
-
 export type StoryOrgan = 'rim' | 'coracao' | 'figado' | 'cornea'
 
 export type Story = {
@@ -84,8 +81,5 @@ export type StoryboardChapter = {
   caption: string
   durationSec: number
 }
-
-/** Instituição responsável. `logo`: arquivo importado de src/assets/logos/; sem ele, aparece o `shortName` em texto. */
-export type Institution = { name: string; shortName: string; logo?: string }
 
 export type Reference = { id: string; citation: string; url?: string }

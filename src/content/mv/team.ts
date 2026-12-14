@@ -1,10 +1,5 @@
 import type { SectionCopy } from './types'
 
-export const ABOUT_SECTION: SectionCopy = {
-  eyebrow: 'Sobre o projeto',
-  title: 'Quem Somos',
-}
-
 export const TEAM_SECTION: SectionCopy = {
   eyebrow: 'Equipe',
   title: 'Quem faz o Mais Vida',

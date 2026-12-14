@@ -1,12 +1,9 @@
-// Teste: modelo de rim no lugar da foto da senhora (a anterior continua em assets/img/pessoa.webp).
-import fotoPadrao from '../../assets/img/rim.webp'
+import foto from '../../assets/img/rim.webp'
 import { site } from '../../content/site'
 import { Chip } from '../ui/Chip'
 
-type Props = { foto?: string }
-
-/** Painel 1: pessoa sorrindo, com o chip "Vida que continua". */
-export function PersonPanel({ foto = fotoPadrao }: Props) {
+/** Painel 1: modelo anatômico de rim, com o chip "Vida que continua". */
+export function PersonPanel() {
   const p = site.hero.painelPessoa
   return (
     <div className="painel painel-pessoa">

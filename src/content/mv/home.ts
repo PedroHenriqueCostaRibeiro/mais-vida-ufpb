@@ -28,12 +28,6 @@ export const LIVES_CONSTELLATION = {
   label: `Ilustração: oito pessoas ao redor de um coração, cada uma beneficiada por um órgão do mesmo doador — ${LIVES_PER_DONOR.slice(0, -1).join(', ')} e ${LIVES_PER_DONOR.at(-1)}.`,
 } as const
 
-/** Faixa "Realização", logo abaixo do hero: os criadores (nomes de TEAM, em team.ts). */
-export const CREATORS_STRIP = {
-  title: 'Realização',
-  subtitle: 'Acadêmicos de Medicina • UFPB',
-} as const
-
 /** "O que é um transplante?": explicação geral logo antes dos números. */
 export const TRANSPLANT_INTRO: {
   eyebrow: string
@@ -180,10 +174,3 @@ export const STORYBOARD_SECTION: SectionCopy = {
 export const STORYBOARD_PLAYER = {
   librasNote: 'Tradução em Libras: use o botão do VLibras no canto da tela.',
 } as const
-
-export const JOURNEY_SECTION: SectionCopy = {
-  eyebrow: 'A trilha',
-  title: 'Sete passos para decidir com informação',
-  intro:
-    'Cada etapa é curta e leva à seguinte. Comece pelo começo ou vá direto ao que mais importa para você agora.',
-}

@@ -9,9 +9,7 @@ import { PanelStrip } from './PanelStrip'
 import { PixelThread } from './PixelThread'
 import './hero.css'
 
-type Props = { fotoPessoa?: string; fotoFlor?: string }
-
-export function Hero({ fotoPessoa, fotoFlor }: Props) {
+export function Hero() {
   const reduz = usePrefersReducedMotion()
   const h = site.hero
 
@@ -70,7 +68,7 @@ export function Hero({ fotoPessoa, fotoFlor }: Props) {
           </div>
         </div>
 
-        <PanelStrip fotoPessoa={fotoPessoa} fotoFlor={fotoFlor} />
+        <PanelStrip />
       </div>
 
       <motion.ul className="hero-numeros" aria-label={h.rotuloNumeros} {...sobe(ENTRADA.botao + 0.3, 8)}>

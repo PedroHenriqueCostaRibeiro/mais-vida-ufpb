@@ -1,16 +1,16 @@
-import { DONOR_PAGE_SHORTCUTS, ROUTES } from '../../../content/mv/navigation'
+import { CABECALHOS, DONOR_PAGE_SHORTCUTS } from '../../../content/mv/navigation'
 import { Subsecao } from '../../ui/Subsecao'
 import { ConversaFamilia } from './ConversaFamilia'
 import { MensagemFamilia } from './MensagemFamilia'
 import { SistemaBrasil } from './SistemaBrasil'
 import { Termo } from './Termo'
 
-const ROTA = ROUTES.find((r) => r.path === '/como-ser-doador')
+const CABECALHO = CABECALHOS['como-ser-doador']
 
 /** Como ser doador: atalhos, sistema no Brasil, conversa com a família e mensagem. */
 export function ComoSerDoador() {
   return (
-    <Subsecao id="como-ser-doador" titulo={ROTA?.title ?? ROTA?.label ?? 'Como Ser Doador'} intro={ROTA?.description}>
+    <Subsecao id="como-ser-doador" titulo={CABECALHO.label} intro={CABECALHO.description}>
       <div className="space-y-16 sm:space-y-20">
         <nav aria-label={DONOR_PAGE_SHORTCUTS.label}>
           <ul className="flex flex-wrap gap-3">

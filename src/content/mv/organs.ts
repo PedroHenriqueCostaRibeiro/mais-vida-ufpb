@@ -1,11 +1,5 @@
 import type { DonatableId, SectionCopy } from './types'
 
-export const ORGANS_SECTION: SectionCopy = {
-  title: 'Doação de Órgãos e Saúde Renal',
-  intro:
-    'Conheça os órgãos e tecidos que podem ser doados, a diferença entre doador vivo e falecido e o impacto decisivo do transplante na Nefrologia.',
-}
-
 export const ORGAN_GROUP_LABELS = {
   orgao: 'Órgãos (até 8 vidas salvas)',
   tecido: 'Tecidos (dezenas de vidas)',

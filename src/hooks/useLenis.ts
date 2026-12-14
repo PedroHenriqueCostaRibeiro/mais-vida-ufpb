@@ -21,7 +21,7 @@ function focar(el: HTMLElement) {
 /**
  * Rolagem suave (Lenis) e navegação por âncoras.
  * - Sem movimento reduzido: Lenis + cliques em a[href^="#"] rolam suavemente.
- *   O recuo do menu fixo vem do scroll-margin-top das seções (scroll-mt-28),
+ *   O recuo do menu fixo vem do scroll-margin-top das seções (scroll-mt-16),
  *   que o Lenis já desconta.
  * - Com movimento reduzido: rolagem nativa, instantânea.
  * - Ao abrir com #ancora na URL, rola até a seção depois de montar.

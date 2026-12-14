@@ -1,11 +1,5 @@
 import { KIDNEY_QUEUE_PHRASE, STATS } from './stats'
-import type { QuizQuestion, SectionCopy } from './types'
-
-export const QUIZ_SECTION: SectionCopy = {
-  eyebrow: 'Fixação do aprendizado',
-  title: 'Quiz Final Interativo',
-  intro: 'Teste seus conhecimentos com 6 perguntas rápidas e receba feedback explicativo imediato a cada resposta.',
-}
+import type { QuizQuestion } from './types'
 
 const kidneyYear = STATS.waitingListKidney2025.year
 
