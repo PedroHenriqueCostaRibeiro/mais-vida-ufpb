@@ -19,7 +19,7 @@ export type ConsentTerm = {
   notice: string;
   legalBasis: string;
   fields: { label: string; value: string }[];
-  organsLine: string;
+  organs: { label: string; checked: boolean }[];
   clauses: { title: string; text: string }[];
   signatures: [string, string];
 };
@@ -31,6 +31,14 @@ const dateFormat = new Intl.DateTimeFormat("pt-BR", {
 });
 
 const orNothing = (s: string) => s.trim() || BLANK;
+
+/** Um órgão como aparece no termo: "[X] Rins" ou "[ ] Rins". */
+export const organLabel = (o: ConsentTerm["organs"][number]) =>
+  `${o.checked ? "[X]" : "[ ]"} ${o.label}`;
+
+/** Linha única de órgãos, usada no .docx: itens separados por dois espaços. */
+export const organsLine = (organs: ConsentTerm["organs"]) =>
+  organs.map(organLabel).join("  ");
 
 export function buildConsentTerm(
   input: ConsentInput,
@@ -65,19 +73,17 @@ export function buildConsentTerm(
     "Nome do(a) doador(a)",
     "Local e data",
   ];
-  const organsLine = CONSENT.organs
-    .map(
-      (o) =>
-        `${filled && input.organs.includes(o.id) ? "[X]" : "[ ]"} ${o.label}`,
-    )
-    .join("  ");
+  const organs = CONSENT.organs.map((o) => ({
+    label: o.label,
+    checked: filled && input.organs.includes(o.id),
+  }));
   return {
     header: CONSENT.header,
     title: CONSENT.title,
     notice: CONSENT.notice,
     legalBasis: CONSENT.legalBasis,
     fields: labels.map((label, i) => ({ label, value: values[i] })),
-    organsLine,
+    organs,
     clauses: CONSENT.clauses.map((c) => ({ ...c })),
     signatures: [CONSENT.signatures[0], CONSENT.signatures[1]],
   };

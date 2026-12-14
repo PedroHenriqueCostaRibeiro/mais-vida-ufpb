@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CONSENT_LISTEN_LABEL, CONSENT_SPEECH } from '../../../content/mv/consent'
 import { DISCLAIMERS } from '../../../content/mv/site'
-import { BLANK, type ConsentTerm } from '../../../lib/mv/consentTerm'
+import { BLANK, organsLine, type ConsentTerm } from '../../../lib/mv/consentTerm'
 import { Termo } from './Termo'
 
 vi.mock('../../../lib/mv/consentDocx', () => ({ exportConsentDocx: vi.fn(async () => new Blob(['x'])) }))
@@ -47,9 +47,9 @@ describe('Termo', () => {
     const termo = exportar.mock.calls[0][0] as ConsentTerm
     expect(termo.fields[0].value).toBe('João Conceição')
     expect(termo.fields[1].value).toBe('12.345.678-9')
-    expect(termo.organsLine).toContain('[X] Rins')
-    expect(termo.organsLine).toContain('[X] Córneas')
-    expect(termo.organsLine).toContain('[ ] Fígado')
+    expect(organsLine(termo.organs)).toContain('[X] Rins')
+    expect(organsLine(termo.organs)).toContain('[X] Córneas')
+    expect(organsLine(termo.organs)).toContain('[ ] Fígado')
     expect(setItem).not.toHaveBeenCalled()
   })
 

@@ -1,9 +1,9 @@
 import { Info } from 'lucide-react'
-import type { ConsentTerm } from '../../../lib/mv/consentTerm'
+import { organLabel, type ConsentTerm } from '../../../lib/mv/consentTerm'
 
 /** Folha do termo (modelo educativo), atualizada a cada edição do formulário. */
 export function PreviaTermo({ termo }: { termo: ConsentTerm }) {
-  const orgaos = termo.organsLine.split('  ')
+  const orgaos = termo.organs.map(organLabel)
   return (
     <div
       id="termo-previa"

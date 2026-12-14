@@ -1,4 +1,4 @@
-import type { ConsentTerm } from "./consentTerm";
+import { organsLine, type ConsentTerm } from "./consentTerm";
 
 export async function exportConsentDocx(term: ConsentTerm): Promise<Blob> {
   const {
@@ -57,7 +57,7 @@ export async function exportConsentDocx(term: ConsentTerm): Promise<Blob> {
           para(term.legalBasis),
           table,
           para("", { after: 120 }),
-          para(term.organsLine),
+          para(organsLine(term.organs)),
           ...term.clauses.flatMap((c) => [
             para(c.title, { bold: true, after: 60 }),
             para(c.text),

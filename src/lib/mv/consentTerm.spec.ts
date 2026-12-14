@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { BLANK, buildConsentTerm } from "./consentTerm";
+import { BLANK, buildConsentTerm, organsLine } from "./consentTerm";
 import { exportConsentDocx } from "./consentDocx";
 
 const input = {
@@ -18,7 +18,9 @@ describe("consentTerm", () => {
       { ...input, organs: [...input.organs] },
       "preenchido",
     );
-    expect(t.organsLine).toBe(
+    expect(t.organs.filter((o) => o.checked).map((o) => o.label)).toEqual(["Rins", "Córneas"]);
+    expect(t.organs).toHaveLength(7);
+    expect(organsLine(t.organs)).toBe(
       "[X] Rins  [ ] Coração  [ ] Pulmões  [ ] Fígado  [ ] Pâncreas  [X] Córneas  [ ] Tecidos (pele, ossos e valvas cardíacas)",
     );
     expect(t.fields).toContainEqual({
@@ -37,8 +39,17 @@ describe("consentTerm", () => {
       "branco",
     );
     t.fields.forEach((f) => expect(f.value).toBe(BLANK));
-    expect(t.organsLine).not.toContain("[X]");
+    expect(t.organs.every((o) => !o.checked)).toBe(true);
+    expect(organsLine(t.organs)).not.toContain("[X]");
     expect(JSON.stringify(t)).not.toContain("Maria");
+  });
+  test("organsLine junta [X]/[ ] e o rótulo com dois espaços", () => {
+    expect(
+      organsLine([
+        { label: "Rins", checked: true },
+        { label: "Fígado", checked: false },
+      ]),
+    ).toBe("[X] Rins  [ ] Fígado");
   });
   test("exporta .docx", async () => {
     const blob = await exportConsentDocx(
