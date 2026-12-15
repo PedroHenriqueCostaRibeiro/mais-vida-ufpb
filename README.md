@@ -32,7 +32,11 @@ npm run publicar
 ```
 
 - Só publica da `main` sem mudanças pendentes e igual a `origin/main` (`scripts/guarda-publicacao.mjs`). Em qualquer outro caso, para com `ERRO:` e não envia nada.
-- Roda o `check` e grava na branch `gh-pages` o `index.html`, o `.nojekyll` e um `vercel.json` com os cabeçalhos de segurança calculados sobre o build (`scripts/seguranca.mjs`): CSP sem `unsafe-inline` em scripts (scripts inline entram por hash), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy`.
+- Roda o `check` (que gera o build web em `dist/`) e grava na branch `gh-pages`, como um commit novo, sem force push:
+  - o `dist/` inteiro: `index.html` e a pasta `assets/` (JS, CSS, fontes e imagens com hash no nome);
+  - os assets que a publicação anterior usava, por mais uma publicação (`scripts/assets-vivos.mjs`), para abas já abertas e páginas em cache ainda acharem os chunks delas (o gerador do `.docx`, o confete);
+  - o `.nojekyll` e um `vercel.json` com os cabeçalhos de segurança calculados sobre o build (`scripts/seguranca.mjs`): CSP sem `unsafe-inline` em scripts (scripts inline entram por hash), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy`, mais `Cache-Control: public, max-age=31536000, immutable` em `/assets/`.
+- `node scripts/publicar.mjs --simular` monta a árvore e lista os arquivos, sem commit nem push.
 - Os únicos endereços externos liberados são os do VLibras: `https://vlibras.gov.br` e o caminho `https://cdn.jsdelivr.net/gh/spbgovbr-vlibras/`, para onde o gov.br redireciona os arquivos do tradutor.
 - A Vercel e o GitHub Pages servem a `gh-pages`. Só a Vercel aplica os cabeçalhos; o GitHub Pages (https://pedrohenriquecostaribeiro.github.io/mais-vida-ufpb/) não aceita cabeçalhos.
 
