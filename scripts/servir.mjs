@@ -5,6 +5,7 @@
 import { createServer } from 'node:http'
 import { readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve, sep } from 'node:path'
+import { caminhoDoPedido } from './caminho-pedido.mjs'
 import { cabecalhosSeguranca } from './seguranca.mjs'
 
 const arg = (nome, padrao) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1] ?? padrao
@@ -27,7 +28,11 @@ const cabecalhos = cabecalhosSeguranca(readFileSync(join(pasta, 'index.html'), '
 
 createServer((req, res) => {
   for (const { key, value } of cabecalhos) res.setHeader(key, value)
-  const caminho = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname)
+  const caminho = caminhoDoPedido(req.url)
+  if (caminho === null) {
+    res.writeHead(400).end('Pedido inválido')
+    return
+  }
   let arquivo = resolve(pasta, `.${caminho}`)
   if (arquivo !== pasta && !arquivo.startsWith(pasta + sep)) {
     res.writeHead(403).end('Proibido')
