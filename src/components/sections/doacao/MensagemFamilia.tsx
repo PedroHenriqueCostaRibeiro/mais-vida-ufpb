@@ -13,7 +13,7 @@ const COPIADO = 'Texto copiado!'
 const chip =
   'relative inline-flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-[0.95rem] transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-violet-text'
 
-/** Gera a mensagem para a família; copiar ou enviar no WhatsApp. Nada é guardado nem enviado. */
+/** Gera a mensagem para a família; copiar ou enviar no WhatsApp. Nada é guardado; o texto só sai pelo botão do WhatsApp. */
 export function MensagemFamilia() {
   const id = useId()
   const [nome, setNome] = useState('')
@@ -134,7 +134,7 @@ export function MensagemFamilia() {
         )}
         <p className="mt-3 flex items-start gap-2 text-sm text-muted">
           <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-violet-text" />
-          {DISCLAIMERS.privacy}
+          {DISCLAIMERS.privacyMensagem}
         </p>
       </div>
     </div>

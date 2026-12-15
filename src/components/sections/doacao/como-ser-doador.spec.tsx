@@ -99,6 +99,11 @@ describe('ComoSerDoador', () => {
     ).toBeGreaterThan(0)
   })
 
+  it('a mensagem para a família avisa que o texto só sai do aparelho se a pessoa tocar em Enviar no WhatsApp', () => {
+    render(<ComoSerDoador />)
+    expect(screen.getByText(/Só sai dele se você tocar em .Enviar no WhatsApp./)).toBeInTheDocument()
+  })
+
   it('sem speechSynthesis, nenhum botão Ouvir', () => {
     render(<ComoSerDoador />)
     expect(screen.queryByRole('button', { name: /Ouvir/ })).toBeNull()
