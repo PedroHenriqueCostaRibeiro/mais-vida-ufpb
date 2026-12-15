@@ -28,8 +28,8 @@ describe('index.html', () => {
     expect(doc.querySelector('script[src^="http"]')).toBeNull()
   })
 
-  it('o contêiner do VLibras continua no HTML', () => {
-    expect(doc.querySelector('div[vw]')).not.toBeNull()
+  it('sem a marcação antiga do VLibras (div[vw]): desde a v7.12 o script cria o próprio botão', () => {
+    expect(doc.querySelector('[vw], [vw-access-button], [vw-plugin-wrapper]')).toBeNull()
   })
 
   it('o aviso só aparece depois de um atraso (não pisca quando o site carrega)', () => {

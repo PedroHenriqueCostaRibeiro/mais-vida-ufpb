@@ -55,7 +55,7 @@ As logos originais ficam em `assets-originais/logos/` (fora do git). `node scrip
 ## Estrutura de pastas
 
 ```
-index.html            página-base (aviso para quando o JS não roda, contêiner do VLibras)
+index.html            página-base (aviso para quando o JS não roda)
 src/
   main.tsx            entrada: React, VLibras, limpeza de chaves antigas
   App.tsx             ordem dos blocos
