@@ -2,6 +2,7 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
+import { avisoSemJsWebPlugin } from './src/build/avisoSemJs'
 
 // Dois builds:
 // - web (padrão): dist/ em partes (chunks), com o docx e o confete carregados sob demanda;
@@ -11,7 +12,8 @@ export default defineConfig(({ mode }) => {
   const arquivoUnico = mode === 'arquivo-unico'
   return {
     base: './',
-    plugins: [react(), tailwindcss(), ...(arquivoUnico ? [viteSingleFile()] : [])],
+    // o aviso sem JS do index.html é o da entrega por WhatsApp; no build web vira aviso de carregamento
+    plugins: [react(), tailwindcss(), ...(arquivoUnico ? [viteSingleFile()] : [avisoSemJsWebPlugin()])],
     build: arquivoUnico
       ? { outDir: 'dist-arquivo', copyPublicDir: false }
       : { outDir: 'dist', manifest: true, copyPublicDir: false },
