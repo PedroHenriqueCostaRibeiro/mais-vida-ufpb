@@ -53,6 +53,7 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
 - [ ] Paraíba: 11,0 doadores por milhão de habitantes; Brasil: 20,3 — fonte: RBT/ABTO 2025. **Atenção:** a `motivacao.md` cita 20,2 (Ministério da Saúde). Confirmar qual usar. Resolvido em 14/12/2026: a RBT 2025 traz 6.325 transplantes de rim em 2024 (+5,9%) e 20,3 doadores pmp; `stats.ts` usa esses valores.
   Correção:
 - [ ] Paraíba: 49% de recusa familiar nas entrevistas — fonte: RBT/ABTO 2025
+  Ao conferir: anotar também o número de entrevistas e de recusas na Paraíba, para o site calcular o percentual (regra R16) em vez de digitar 49 em `stats.ts`.
   Correção:
 - [ ] Paraíba: 8 transplantes de rim feitos no estado em 2025 — fonte: RBT/ABTO 2025
   Correção:

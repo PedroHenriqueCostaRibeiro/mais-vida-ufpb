@@ -102,6 +102,8 @@ const raw = {
     year: 2025,
     source: 'RBT/ABTO 2025',
   },
+  // Exceção à regra R16: o único percentual digitado, porque só temos o percentual da Paraíba, não as entrevistas
+  // e recusas. Quando os números da Paraíba forem conferidos (docs/REVISAO_CONTEUDO.md), trocar pelo cálculo.
   pbFamilyRefusalRate2025: {
     value: 49,
     suffix: '%',

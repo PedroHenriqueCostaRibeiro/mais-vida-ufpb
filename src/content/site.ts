@@ -1,6 +1,6 @@
 import type { Link } from './types'
 import { equipe } from './equipe'
-import { HERO, HERO_ACTIONS } from './home'
+import { HERO, HERO_ACTIONS, refusalShareInWords } from './home'
 import { CREDITS, DISCLAIMERS } from './geral'
 import { STATS, razao } from './stats'
 import { formatarVariacao } from '../lib/formatar'
@@ -52,16 +52,16 @@ export const site = {
       alt: 'Mão segurando um modelo anatômico de rim, cortado ao meio para mostrar o interior',
     },
     painelDados: {
-      titulo: 'Transplantes de rim em 2025',
+      titulo: `Transplantes de rim em ${STATS.kidneyTransplants2025.year}`,
       variacao: `${formatarVariacao(razao('kidneyTransplants2025', 'kidneyTransplants2024') - 1)} vs ${STATS.kidneyTransplants2024.year}`,
       texto: 'recorde no Brasil',
-      fonte: 'Fonte: RBT/ABTO 2025',
+      fonte: `Fonte: ${STATS.kidneyTransplants2025.source}`,
       verMais: 'Ver os números',
     },
     painelFlor: {
       recusaTitulo: 'Recusa familiar',
-      recusaTexto: 'quase metade das famílias disse não em 2025',
-      recusaFonte: 'RBT/ABTO 2025',
+      recusaTexto: `${refusalShareInWords(razao('familyRefusals2025', 'familyInterviews2025')).toLowerCase()} das famílias disse não em ${STATS.familyRefusals2025.year}`,
+      recusaFonte: STATS.familyRefusals2025.source,
       vidasTitulo: 'Até 8 vidas',
       vidasTexto: 'podem ser salvas por um único doador',
       vidasFonte: 'ABTO, 2025',

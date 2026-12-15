@@ -139,7 +139,7 @@ export const FUNNEL_ITEMS: {
 ]
 
 /** Proporção de recusas em palavras ("Quase metade" entre 40% e 50%); fora dessa faixa, o percentual arredondado. */
-function refusalShareInWords(ratio: number): string {
+export function refusalShareInWords(ratio: number): string {
   return ratio >= 0.4 && ratio < 0.5 ? 'Quase metade' : formatarPercentual(ratio, 0)
 }
 

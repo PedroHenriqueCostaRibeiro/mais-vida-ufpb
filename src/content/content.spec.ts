@@ -70,6 +70,16 @@ describe('conteúdo', () => {
     }
   })
 
+  it('site.ts não digita ano nem fonte dos números do hero: lê STATS', () => {
+    const texto = readFileSync('src/content/site.ts', 'utf8')
+    expect(texto).not.toMatch(/RBT\/ABTO/)
+    expect(texto).not.toMatch(/em 20\d\d/)
+    expect(site.hero.painelDados.titulo).toBe('Transplantes de rim em 2025')
+    expect(site.hero.painelDados.fonte).toBe('Fonte: RBT/ABTO 2025')
+    expect(site.hero.painelFlor.recusaTexto).toBe('quase metade das famílias disse não em 2025')
+    expect(site.hero.painelFlor.recusaFonte).toBe('RBT/ABTO 2025')
+  })
+
   it('variação do rim calculada pela série da RBT 2025', () => {
     expect(site.hero.painelDados.variacao).toBe('+5,9% vs 2024')
   })
