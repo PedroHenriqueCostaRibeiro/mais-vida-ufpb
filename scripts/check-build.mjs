@@ -5,6 +5,7 @@
 // - web: dist/ em partes; ver conferirWeb() abaixo.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
+import { gravarCarimbo } from './carimbo.mjs'
 import { importsEstaticos } from './manifesto.mjs'
 
 // JS da primeira carga do build web. Medido em 14/12/2026: 579.535 bytes; limite = medida + 10%.
@@ -56,6 +57,8 @@ function conferirWeb() {
     for (const e of errosWeb) console.error('ERRO:', e)
     process.exit(1)
   }
+  // aprovado: carimba o build com o commit de origem (o publicar recusa dist/ de outro commit)
+  gravarCarimbo('dist')
   console.log(`OK: dist/index.html (build web, JS inicial ${(jsInicial / 1024).toFixed(1)} KB)`)
   process.exit(0)
 }

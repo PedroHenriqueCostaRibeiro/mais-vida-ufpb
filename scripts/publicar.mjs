@@ -14,6 +14,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { arquivosDoBuild } from './arvore-build.mjs'
 import { assetsParaManter } from './assets-vivos.mjs'
+import { errosDoCarimbo, lerCarimbo } from './carimbo.mjs'
 import { verificarPublicacao } from './guarda-publicacao.mjs'
 import { vercelJson } from './seguranca.mjs'
 
@@ -37,6 +38,13 @@ if (!existsSync(INDICE_HTML)) {
 
 // só da main limpa e igual a origin/main (de novo aqui, caso o script seja rodado direto)
 if (!simular) verificarPublicacao()
+
+// e só um dist/ gerado (e aprovado pelo check) a partir deste commit, com a árvore limpa
+const errosCarimbo = errosDoCarimbo(lerCarimbo(PASTA), git(['rev-parse', 'HEAD']))
+if (!simular && errosCarimbo.length) {
+  for (const e of errosCarimbo) console.error('ERRO:', e)
+  process.exit(1)
+}
 
 // pai: a gh-pages remota, se já existir (na simulação, a cópia local dela, sem fetch)
 if (!simular) git(['fetch', '--quiet', 'origin'])
