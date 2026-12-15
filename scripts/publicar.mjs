@@ -1,6 +1,7 @@
 // Publica o build web (dist/, em partes) na Vercel e no GitHub Pages (os dois servem a branch gh-pages).
 // Grava um commit na branch gh-pages com o conteúdo de dist/ (menos dist/.vite), o .nojekyll e o vercel.json,
 // sem mexer na pasta de trabalho nem no índice do repositório (usa um índice temporário), e envia para o origin.
+// Os arquivos entram byte a byte (hash-object --no-filters): autocrlf, .gitattributes e ignores não mexem neles.
 // Mantém os assets que a publicação anterior usava (scripts/assets-vivos.mjs), para abas já abertas e páginas em
 // cache continuarem achando os chunks delas.
 // O vercel.json traz os cabeçalhos de segurança calculados sobre o build (scripts/seguranca.mjs) e o cache
@@ -11,6 +12,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { arquivosDoBuild } from './arvore-build.mjs'
 import { assetsParaManter } from './assets-vivos.mjs'
 import { verificarPublicacao } from './guarda-publicacao.mjs'
 import { vercelJson } from './seguranca.mjs'
@@ -65,29 +67,31 @@ const lerDoPai = (caminho) => {
 
 // árvore: dist/ inteiro (menos .vite), os assets mantidos da publicação anterior, .nojekyll e vercel.json,
 // num índice temporário
-const blobNoJekyll = git(['hash-object', '-w', '--stdin'], '')
-const blobVercel = git(['hash-object', '-w', '--stdin'], vercelJson(readFileSync(INDICE_HTML, 'utf8')))
-const env = { ...process.env, GIT_INDEX_FILE: join(tmpdir(), `mv-indice-${process.pid}`) }
-const gitDist = (args) =>
-  execFileSync('git', ['--git-dir', resolve('.git'), '--work-tree', '.', ...args], {
-    cwd: PASTA,
-    env,
-    encoding: 'utf8',
-  }).trim()
+const novos = arquivosDoBuild(PASTA)
+const blobsNovos = git(
+  ['hash-object', '-w', '--no-filters', '--stdin-paths'],
+  novos.map((caminho) => resolve(PASTA, caminho)).join('\n'),
+).split('\n')
+const mantidos = assetsParaManter([...assetsDoPai.keys()], lerDoPai, novos)
+const entradas = [
+  ...novos.map((caminho, i) => `100644 ${blobsNovos[i]}\t${caminho}`),
+  ...mantidos.map((caminho) => `${assetsDoPai.get(caminho).modo} ${assetsDoPai.get(caminho).blob}\t${caminho}`),
+  `100644 ${git(['hash-object', '-w', '--stdin'], '')}\t.nojekyll`,
+  `100644 ${git(['hash-object', '-w', '--stdin'], vercelJson(readFileSync(INDICE_HTML, 'utf8')))}\tvercel.json`,
+]
 
+const env = { ...process.env, GIT_INDEX_FILE: join(tmpdir(), `mv-indice-${process.pid}`) }
 let arvore
 try {
-  gitDist(['add', '-A', '--', '.', ':!.vite'])
-  const novos = gitDist(['ls-files']).split('\n')
-  for (const caminho of assetsParaManter([...assetsDoPai.keys()], lerDoPai, novos)) {
-    const { modo, blob } = assetsDoPai.get(caminho)
-    gitDist(['update-index', '--add', '--cacheinfo', `${modo},${blob},${caminho}`])
-  }
-  gitDist(['update-index', '--add', '--cacheinfo', `100644,${blobNoJekyll},.nojekyll`])
-  gitDist(['update-index', '--add', '--cacheinfo', `100644,${blobVercel},vercel.json`])
-  arvore = gitDist(['write-tree'])
+  execFileSync('git', ['update-index', '--add', '--index-info'], { env, input: entradas.join('\n') + '\n' })
+  arvore = execFileSync('git', ['write-tree'], { env, encoding: 'utf8' }).trim()
 } finally {
   rmSync(env.GIT_INDEX_FILE, { force: true })
+}
+const total = git(['ls-tree', '-r', '--name-only', arvore]).split('\n').length
+if (blobsNovos.length !== novos.length || total !== entradas.length) {
+  console.error(`ERRO: a árvore tem ${total} arquivos; esperado ${entradas.length} (${novos.length} do dist/).`)
+  process.exit(1)
 }
 
 if (simular) {

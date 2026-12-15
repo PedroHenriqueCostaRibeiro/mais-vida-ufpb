@@ -7,12 +7,13 @@ export const HOST_VLIBRAS = 'https://vlibras.gov.br'
 /** O gov.br redireciona os arquivos do VLibras (302) para este caminho no jsdelivr. Só o caminho, não o host inteiro. */
 export const CDN_VLIBRAS = 'https://cdn.jsdelivr.net/gh/spbgovbr-vlibras/'
 
-/** 'sha256-<base64>' do texto exato de cada <script> sem src. */
+/** 'sha256-<base64>' do texto de cada <script> sem src, com as quebras de linha como o navegador as vê (CRLF e CR viram LF). */
 export function hashesDeScriptsInline(html) {
   const hashes = []
   for (const [, atributos, texto] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     if (/\ssrc\s*=/i.test(` ${atributos}`)) continue
-    hashes.push(`'sha256-${createHash('sha256').update(texto, 'utf8').digest('base64')}'`)
+    const comoONavegadorVe = texto.replace(/\r\n?/g, '\n')
+    hashes.push(`'sha256-${createHash('sha256').update(comoONavegadorVe, 'utf8').digest('base64')}'`)
   }
   return hashes
 }

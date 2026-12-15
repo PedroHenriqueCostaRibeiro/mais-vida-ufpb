@@ -8,6 +8,12 @@ describe('hashesDeScriptsInline', () => {
   it('calcula o sha256 só dos scripts sem src', () => {
     expect(hashesDeScriptsInline(html)).toEqual([HASH])
   })
+
+  it('o navegador troca CRLF por LF antes do hash: um script com CRLF tem o hash do texto com LF', () => {
+    expect(hashesDeScriptsInline('<script>a()\r\nb()\r</script>')).toEqual(
+      hashesDeScriptsInline('<script>a()\nb()\n</script>'),
+    )
+  })
 })
 
 describe('politicaCsp', () => {
