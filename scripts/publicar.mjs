@@ -1,6 +1,8 @@
 // Publica o build web (dist/, em partes) na Vercel e no GitHub Pages (os dois servem a branch gh-pages).
 // Grava um commit na branch gh-pages com o conteúdo de dist/ (menos dist/.vite), o .nojekyll e o vercel.json,
 // sem mexer na pasta de trabalho nem no índice do repositório (usa um índice temporário), e envia para o origin.
+// Mantém os assets que a publicação anterior usava (scripts/assets-vivos.mjs), para abas já abertas e páginas em
+// cache continuarem achando os chunks delas.
 // O vercel.json traz os cabeçalhos de segurança calculados sobre o build (scripts/seguranca.mjs) e o cache
 // longo dos assets: a Vercel os aplica; o GitHub Pages não aceita cabeçalhos.
 // Uso: npm run publicar   (guarda + check antes)
@@ -9,6 +11,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { assetsParaManter } from './assets-vivos.mjs'
 import { verificarPublicacao } from './guarda-publicacao.mjs'
 import { vercelJson } from './seguranca.mjs'
 
@@ -18,7 +21,12 @@ const INDICE_HTML = join(PASTA, 'index.html')
 const simular = process.argv.includes('--simular')
 
 const git = (args, input) =>
-  execFileSync('git', args, { input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'] }).trim()
+  execFileSync('git', args, {
+    input,
+    encoding: 'utf8',
+    stdio: ['pipe', 'pipe', 'inherit'],
+    maxBuffer: 64 * 2 ** 20,
+  }).trim()
 
 if (!existsSync(INDICE_HTML)) {
   console.error(`ERRO: ${INDICE_HTML} não existe. Rode "npm run check" antes.`)
@@ -28,7 +36,35 @@ if (!existsSync(INDICE_HTML)) {
 // só da main limpa e igual a origin/main (de novo aqui, caso o script seja rodado direto)
 if (!simular) verificarPublicacao()
 
-// árvore: dist/ inteiro (menos .vite), .nojekyll e vercel.json, num índice temporário
+// pai: a gh-pages remota, se já existir (na simulação, a cópia local dela, sem fetch)
+if (!simular) git(['fetch', '--quiet', 'origin'])
+let pai = null
+try {
+  pai = git(['rev-parse', '--verify', '--quiet', `refs/remotes/origin/${BRANCH}`])
+} catch {
+  pai = null
+}
+
+// assets da publicação anterior: modo, blob e caminho de cada um
+const assetsDoPai = new Map()
+if (pai) {
+  for (const linha of git(['ls-tree', '-r', pai, '--', 'assets']).split('\n').filter(Boolean)) {
+    const [info, caminho] = linha.split('\t')
+    const [modo, , blob] = info.split(' ')
+    assetsDoPai.set(caminho, { modo, blob })
+  }
+}
+const lerDoPai = (caminho) => {
+  if (caminho !== 'index.html' && !assetsDoPai.has(caminho)) return undefined
+  try {
+    return git(['show', `${pai}:${caminho}`])
+  } catch {
+    return undefined
+  }
+}
+
+// árvore: dist/ inteiro (menos .vite), os assets mantidos da publicação anterior, .nojekyll e vercel.json,
+// num índice temporário
 const blobNoJekyll = git(['hash-object', '-w', '--stdin'], '')
 const blobVercel = git(['hash-object', '-w', '--stdin'], vercelJson(readFileSync(INDICE_HTML, 'utf8')))
 const env = { ...process.env, GIT_INDEX_FILE: join(tmpdir(), `mv-indice-${process.pid}`) }
@@ -42,6 +78,11 @@ const gitDist = (args) =>
 let arvore
 try {
   gitDist(['add', '-A', '--', '.', ':!.vite'])
+  const novos = gitDist(['ls-files']).split('\n')
+  for (const caminho of assetsParaManter([...assetsDoPai.keys()], lerDoPai, novos)) {
+    const { modo, blob } = assetsDoPai.get(caminho)
+    gitDist(['update-index', '--add', '--cacheinfo', `${modo},${blob},${caminho}`])
+  }
   gitDist(['update-index', '--add', '--cacheinfo', `100644,${blobNoJekyll},.nojekyll`])
   gitDist(['update-index', '--add', '--cacheinfo', `100644,${blobVercel},vercel.json`])
   arvore = gitDist(['write-tree'])
@@ -53,15 +94,6 @@ if (simular) {
   console.log(git(['ls-tree', '-r', '--name-only', arvore]))
   console.log(`(simulação: árvore ${arvore.slice(0, 7)}, nada foi publicado)`)
   process.exit(0)
-}
-
-// pai: a gh-pages remota, se já existir
-git(['fetch', '--quiet', 'origin'])
-let pai = null
-try {
-  pai = git(['rev-parse', '--verify', '--quiet', `refs/remotes/origin/${BRANCH}`])
-} catch {
-  pai = null
 }
 
 if (pai && git(['rev-parse', `${pai}^{tree}`]) === arvore) {
