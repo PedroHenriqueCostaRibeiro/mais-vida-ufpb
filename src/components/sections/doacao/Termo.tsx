@@ -60,8 +60,16 @@ export function Termo() {
     if (ocupado) return
     setOcupado(true)
     setErro('')
+    let exportConsentDocx
     try {
-      const { exportConsentDocx } = await import('../../../lib/consentDocx')
+      ;({ exportConsentDocx } = await import('../../../lib/consentDocx'))
+    } catch {
+      // o chunk do gerador não veio (sem rede ou site publicado de novo depois que a aba abriu)
+      setErro('Não foi possível carregar o gerador do arquivo. Recarregue a página e tente de novo.')
+      setOcupado(false)
+      return
+    }
+    try {
       downloadBlob(
         await exportConsentDocx(termo),
         modo === 'branco' ? 'termo-doacao-mais-vida-em-branco.docx' : 'termo-doacao-mais-vida.docx',

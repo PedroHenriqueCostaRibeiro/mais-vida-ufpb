@@ -6,7 +6,14 @@ import { DISCLAIMERS } from '../../../content/geral'
 import { BLANK, organsLine, type ConsentTerm } from '../../../lib/consentTerm'
 import { Termo } from './Termo'
 
-vi.mock('../../../lib/consentDocx', () => ({ exportConsentDocx: vi.fn(async () => new Blob(['x'])) }))
+// carga.falhar simula o chunk do gerador que sumiu do servidor (aba aberta antes de uma publicação nova)
+const carga = vi.hoisted(() => ({ falhar: false, exportar: vi.fn(async (_termo: unknown) => new Blob(['x'])) }))
+vi.mock('../../../lib/consentDocx', () => ({
+  get exportConsentDocx() {
+    if (carga.falhar) throw new TypeError('Failed to fetch dynamically imported module')
+    return carga.exportar
+  },
+}))
 vi.mock('../../../lib/download', () => ({ downloadBlob: vi.fn() }))
 
 import { exportConsentDocx } from '../../../lib/consentDocx'
@@ -115,6 +122,19 @@ describe('Termo', () => {
     await userEvent.click(botao)
     await waitFor(() => expect(screen.queryByRole('alert')).toBeNull())
     expect(baixar).toHaveBeenCalledTimes(1)
+  })
+
+  it('se o gerador não carrega, pede para recarregar a página em vez de tentar de novo', async () => {
+    carga.falhar = true
+    try {
+      render(<Termo />)
+      await userEvent.click(screen.getByRole('button', { name: 'Baixar .docx' }))
+      expect(await screen.findByRole('alert')).toHaveTextContent('Recarregue a página')
+      expect(exportar).not.toHaveBeenCalled()
+      expect(baixar).not.toHaveBeenCalled()
+    } finally {
+      carga.falhar = false
+    }
   })
 
   it('aviso do modelo educativo visível', () => {
