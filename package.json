@@ -14,7 +14,8 @@
     "formatar": "prettier --write .",
     "testar": "prettier --check . && oxlint --deny-warnings && tsc --noEmit && vitest run",
     "check": "npm run testar && vite build && node scripts/check-build.mjs web",
-    "entrega": "npm run testar && vite build --mode arquivo-unico && node scripts/check-build.mjs arquivo-unico && node scripts/entrega.mjs",
+    "check:arquivo": "vite build --mode arquivo-unico && node scripts/check-build.mjs arquivo-unico",
+    "entrega": "npm run testar && npm run check:arquivo && node scripts/entrega.mjs",
     "publicar": "node scripts/guarda-publicacao.mjs && npm run check && node scripts/publicar.mjs"
   },
   "dependencies": {
