@@ -6,6 +6,7 @@ import { SITE } from '../../../content/geral'
 import { VALIDATION_FORM } from '../../../content/method'
 import { sobreElio } from '../../../content/sobreElio'
 import { BlocoSobre } from './BlocoSobre'
+import { PlanoValidacao } from './PlanoValidacao'
 
 const original = { orientador: equipe.orientador, url: SITE.validationFormUrl }
 afterEach(() => {
@@ -38,14 +39,14 @@ describe('BlocoSobre', () => {
   })
 
   it('sem URL de formulário, não há botão de avaliação', () => {
-    render(<BlocoSobre />)
+    render(<PlanoValidacao />)
     expect(screen.getByText(VALIDATION_FORM.soon)).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Participar da avaliação/ })).toBeNull()
   })
 
   it('com URL de formulário, o link de avaliação aparece', () => {
     ;(SITE as { validationFormUrl: string }).validationFormUrl = 'https://exemplo.test/form'
-    render(<BlocoSobre />)
+    render(<PlanoValidacao />)
     expect(screen.getByRole('link', { name: /Participar da avaliação/ })).toHaveAttribute('rel', 'noopener noreferrer')
     expect(screen.queryByText(VALIDATION_FORM.soon)).toBeNull()
   })

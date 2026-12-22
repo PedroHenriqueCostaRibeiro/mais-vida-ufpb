@@ -5,7 +5,8 @@ import { Reveal } from '../../ui/Reveal'
 import { Section } from '../../ui/Section'
 import { Equipe } from './Equipe'
 import { Instituicoes } from './Instituicoes'
-import { PlanoValidacao } from './PlanoValidacao'
+// Plano de validação fora da página por enquanto (22/12/2026); para voltar, descomente aqui e no JSX abaixo
+// import { PlanoValidacao } from './PlanoValidacao'
 import { Referencias } from './Referencias'
 
 export function BlocoSobre() {
@@ -17,7 +18,7 @@ export function BlocoSobre() {
         </Reveal>
 
         <Equipe />
-        <PlanoValidacao />
+        {/* <PlanoValidacao /> */}
 
         <Referencias />
 
