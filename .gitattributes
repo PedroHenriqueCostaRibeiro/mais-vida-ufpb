@@ -1,0 +1,11 @@
+# Arquivos de texto sempre com quebra de linha LF, em qualquer sistema: o Prettier do projeto
+# exige LF, e um Git com core.autocrlf=true (padrão no Windows) gravaria CRLF ao trocar de branch.
+* text=auto eol=lf
+
+# Binários: o Git não mexe.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff2 binary
+*.ico binary
