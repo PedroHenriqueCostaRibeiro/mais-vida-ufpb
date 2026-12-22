@@ -15,7 +15,7 @@ describe('App', () => {
       'o-que-e',
       'numeros',
       'funil',
-      'video-roteiro',
+      // 'video-roteiro', // comentado em App.tsx até decidirmos o formato
       'transplantes',
       'rim',
       'processo-doacao',

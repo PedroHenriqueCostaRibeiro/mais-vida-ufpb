@@ -9,7 +9,8 @@ import { FunilDoacao } from './components/sections/inicio/FunilDoacao'
 import { OQueETransplante } from './components/sections/inicio/OQueETransplante'
 import { RecusaFamiliar } from './components/sections/inicio/RecusaFamiliar'
 import { VidasTransformadas } from './components/sections/inicio/VidasTransformadas'
-import { VideoRoteiro } from './components/sections/inicio/VideoRoteiro'
+// Vídeo-roteiro fora da página até decidirmos o formato (22/12/2026); para voltar, descomente aqui, no <main> e em App.spec.tsx
+// import { VideoRoteiro } from './components/sections/inicio/VideoRoteiro'
 import { BlocoQuiz } from './components/sections/quiz/BlocoQuiz'
 import { BlocoRelatos } from './components/sections/relatos/BlocoRelatos'
 import { BlocoRim } from './components/sections/rim/BlocoRim'
@@ -41,7 +42,7 @@ export default function App() {
           <FunilDoacao />
           <RecusaFamiliar />
           <VidasTransformadas />
-          <VideoRoteiro />
+          {/* <VideoRoteiro /> */}
           <BlocoTransplantes />
           <BlocoRim />
           <BlocoDoacao />
