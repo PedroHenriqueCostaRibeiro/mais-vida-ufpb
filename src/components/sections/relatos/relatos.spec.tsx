@@ -19,9 +19,9 @@ describe('BlocoRelatos', () => {
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(1)
   })
 
-  it('filtro por órgão e rótulo de ilustrativo', async () => {
+  it('filtro por órgão e aviso de relatos reais', async () => {
     render(<BlocoRelatos />)
-    expect(screen.getAllByText(DISCLAIMERS.storiesLabel)).toHaveLength(2)
+    expect(screen.getAllByText(DISCLAIMERS.storiesSource)).toHaveLength(1)
     expect(screen.getAllByRole('article')).toHaveLength(STORIES.length)
     await userEvent.click(screen.getByRole('button', { name: 'Rim' }))
     const rins = STORIES.filter((s) => s.organ === 'rim')
@@ -31,11 +31,29 @@ describe('BlocoRelatos', () => {
     expect(screen.getByText(`Rim · ${STORIES_COPY.livingDonorSuffix}`)).toBeInTheDocument()
   })
 
-  it('cartas de gratidão sem botão de escrita', () => {
+  it('cada relato traz o link da matéria de origem em nova aba', () => {
+    render(<BlocoRelatos />)
+    for (const s of STORIES) {
+      const cartao = screen.getByRole('heading', { level: 4, name: s.name }).closest('article') as HTMLElement
+      const link = within(cartao).getByRole('link', { name: new RegExp(s.fonte.veiculo) })
+      expect(link).toHaveAttribute('href', s.fonte.url)
+      expect(link).toHaveAttribute('target', '_blank')
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    }
+  })
+
+  it('cartas de gratidão: trecho, autor e link para a fonte, sem botão de escrita', () => {
     const { container } = render(<BlocoRelatos />)
-    expect(within(container.querySelector('#cartas') as HTMLElement).getAllByRole('figure')).toHaveLength(
-      GRATITUDE_LETTERS.length,
-    )
+    const cartas = within(container.querySelector('#cartas') as HTMLElement).getAllByRole('figure')
+    expect(cartas).toHaveLength(GRATITUDE_LETTERS.length)
+    GRATITUDE_LETTERS.forEach((c, i) => {
+      expect(cartas[i]).toHaveTextContent(c.trecho)
+      expect(cartas[i]).toHaveTextContent(c.autor)
+      expect(within(cartas[i]).getByRole('link', { name: new RegExp(c.fonte.veiculo) })).toHaveAttribute(
+        'href',
+        c.fonte.url,
+      )
+    })
     expect(screen.getByText(STORIES_COPY.lettersReality)).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Escrever carta/ })).toBeNull()
   })
@@ -58,8 +76,9 @@ describe('BlocoRelatos', () => {
     MotionGlobalConfig.skipAnimations = false // a saída precisa durar para ser observada
     render(<BlocoRelatos />)
     await userEvent.click(screen.getByRole('button', { name: 'Córnea' }))
-    expect(document.querySelectorAll('article[inert][aria-hidden="true"]').length).toBe(STORIES.length - 1)
-    expect(screen.getAllByRole('article')).toHaveLength(1)
+    const corneas = STORIES.filter((s) => s.organ === 'cornea').length
+    expect(document.querySelectorAll('article[inert][aria-hidden="true"]').length).toBe(STORIES.length - corneas)
+    expect(screen.getAllByRole('article')).toHaveLength(corneas)
   })
 
   it('Ouvir lê antes e depois do relato e some sem speechSynthesis', async () => {

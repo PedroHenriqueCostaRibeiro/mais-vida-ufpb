@@ -165,7 +165,9 @@ Cada seção indica o arquivo onde o texto mora (`src/content/...`), para facili
 
 > **Substituído em 03/12/2026 pelo conteúdo do mais-vida-02 — ver a seção final.** `relatos.ts` não existe mais; os relatos vêm de `stories.ts` (mv).
 
-Os 6 relatos são **ilustrativos, com nomes fictícios** (o site mostra esse aviso). Conferir se nada neles é clinicamente implausível.
+> **Substituído em 22/12/2026 por relatos reais — ver "Relatos e cartas reais (22/12/2026)" no fim.**
+
+Os 6 relatos eram **ilustrativos, com nomes fictícios**.
 
 - [ ] Josefa, 52, Campina Grande — rim de doador falecido após 4 anos de hemodiálise
   Correção:
@@ -371,3 +373,28 @@ Os 12 primeiros levam `REVISAR (feedback 2026-12)`; os três últimos, outros ma
 13. `faq.ts`, `duracao-cirurgia-internacao`, `answer`: validar os valores (3 a 4 h; dias a pouco mais de uma semana) com a equipe. "A cirurgia costuma durar algumas horas (em geral de 3 a 4 h). A internação costuma ir de alguns dias a pouco mais de uma semana, conforme o caso e o serviço."
 14. `myths.ts`, `comercio-de-orgaos`, `explanation` (REVISAR B10): confirmar a fonte de "auditada pelo Ministério Público" ou reescrever.
 15. `organs.ts`, `DONOR_TYPES.living.text` (REVISAR B9): a doação de medula óssea não segue a regra de parentesco até o 4º grau (REDOME).
+
+## Relatos e cartas reais (22/12/2026)
+
+> **Substitui a seção 8.** Pedido do Pedro: trocar os 6 relatos fictícios e as 2 cartas fictícias de `stories.ts` por histórias reais. Sai o aviso "Histórias ilustrativas… nomes fictícios"; entra `DISCLAIMERS.storiesSource` ("Histórias reais, publicadas na imprensa e em canais oficiais e resumidas pela equipe…").
+
+Regras: nenhum relato de quem era menor de idade na matéria e nenhum detalhe que ajude a identificar um doador falecido (LGPD e sigilo da Lei 9.434/1997; decisão de 22/12/2026, que tirou o relato de uma adolescente de 16 anos). O antes e o depois são resumos da equipe, em terceira pessoa (nenhuma fala atribuída à pessoa); fatos conferidos na página de origem em 22/12/2026; idade na data da matéria; cada cartão tem link para a matéria. Nas cartas, trecho literal com menos de 15 palavras. Conferir cada resumo com a matéria e marcar.
+
+- [ ] Alex Carneiro, 41 anos em 2015, Paraíba: rim em 2009, após 8 anos de hemodiálise; em 2015 estudava, trabalhava e viajava — fonte: Jornal da Paraíba, 08/02/2015
+  Correção:
+- [ ] Rafael Pereira de Souza, 42 anos em 2026, Fortaleza (CE): rim doado pela filha Eduarda (21), jan/2026, HUWC; 14 anos de hemodiálise, ~8 na fila — fonte: Diário do Nordeste, 03/09/2026
+  Correção:
+- [ ] Ramon Fernandes (idade não informada), João Pessoa (PB): coração, mar/2024, doador de Campina Grande; 1 ano e meio internado — fonte: A União, 16/09/2024
+  Correção:
+- [ ] Antônio Severino da Silva, 54 anos em 2026, Maranhão: parte do fígado doada pela irmã Rosângela, jan/2026, HU-UFMA (1º intervivos entre adultos no Nordeste) — fonte: UFMA, 30/01/2026
+  Correção:
+- [ ] Marcelo Fontes Higino Júnior, 25 anos em 2022, João Pessoa (PB): córnea pelo SUS em 2021; ceratocone, ~2,5 anos de espera — fonte: A União, 02/05/2022 (e 04/08/2021)
+  Correção:
+- [ ] Maria Lopes de Sousa, 40 anos em 2021, Itaporanga (PB): córneas de doador falecido, jun/2021, Campina Grande; preparo com células-tronco da conjuntiva do filho Emanuel (19) — fonte: A União, 28/06/2021
+  Correção:
+- [ ] Carta de Nielsen de Alencar, 40, à família do doador (15 anos de hemodiálise) — fonte: Diário do Nordeste, "Cartas de Presente", 25/12/2019
+  Correção:
+- [ ] Carta de Fabieldo Tôrres, 39, transplantado de coração, ao doador — mesma fonte
+  Correção:
+- [ ] "O que muda depois do transplante" (`home.ts`, `LIFE_IMPACT.storyIds`) mostra Alex, Ramon e Marcelo.
+  Correção:

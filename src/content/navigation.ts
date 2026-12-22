@@ -24,7 +24,7 @@ export const CABECALHOS = {
   relatos: {
     label: 'Relatos',
     description:
-      'Leia relatos reais publicados na imprensa e em canais oficiais, histórias ilustrativas de quem saiu da fila de espera e cartas de gratidão às famílias doadoras.',
+      'Leia relatos reais publicados na imprensa e em canais oficiais, histórias de quem saiu da fila de espera e cartas de gratidão às famílias doadoras.',
   },
   duvidas: {
     label: 'Dúvidas',

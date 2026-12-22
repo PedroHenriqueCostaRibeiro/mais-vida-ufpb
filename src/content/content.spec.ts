@@ -6,7 +6,7 @@ import { site } from './site'
 import { STATS, razao } from './stats'
 import { MYTHS } from './myths'
 import { QUIZ } from './quiz'
-import { STORIES } from './stories'
+import { GRATITUDE_LETTERS, STORIES } from './stories'
 
 // Todos os módulos de conteúdo (menos tipos e testes), carregados de uma vez.
 const modulos = import.meta.glob<Record<string, unknown>>(['./*.ts', '!./*.spec.ts', '!./types.ts'], {
@@ -39,8 +39,19 @@ describe('conteúdo', () => {
     expect(MYTHS.filter((m) => m.kind === 'verdade').length).toBeGreaterThanOrEqual(2)
   })
 
-  it('relatos tem 6 itens', () => {
+  it('relatos tem 6 itens reais, cada um com fonte (veículo, MM/AAAA e link https)', () => {
     expect(STORIES).toHaveLength(6)
+    expect(new Set(STORIES.map((s) => s.id)).size).toBe(6)
+    for (const s of [...STORIES.map((x) => x.fonte), ...GRATITUDE_LETTERS.map((c) => c.fonte)]) {
+      expect(s.veiculo.trim()).not.toBe('')
+      expect(s.data).toMatch(/^(0[1-9]|1[0-2])\/20\d{2}$/)
+      expect(s.url).toMatch(/^https:\/\//)
+    }
+  })
+
+  it('cartas de gratidão: trecho literal com menos de 15 palavras', () => {
+    expect(GRATITUDE_LETTERS.length).toBeGreaterThan(0)
+    for (const c of GRATITUDE_LETTERS) expect(c.trecho.trim().split(/\s+/).length).toBeLessThan(15)
   })
 
   it('nenhum texto contém frase proibida', () => {

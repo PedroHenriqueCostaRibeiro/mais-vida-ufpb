@@ -3,6 +3,7 @@ import { LIFE_IMPACT } from '../../../content/home'
 import { DISCLAIMERS } from '../../../content/geral'
 import { STORIES } from '../../../content/stories'
 import type { Story } from '../../../content/types'
+import { LinkFonte } from '../../ui/LinkFonte'
 import { Reveal } from '../../ui/Reveal'
 import { Section } from '../../ui/Section'
 
@@ -15,7 +16,7 @@ function relato(id: string): Story {
 
 const MOSTRADOS = LIFE_IMPACT.storyIds.map(relato)
 
-/** "O que muda depois do transplante": antes e depois de três relatos ilustrativos. */
+/** "O que muda depois do transplante": antes e depois de três relatos reais, com a fonte. */
 export function VidasTransformadas() {
   return (
     <Section
@@ -41,9 +42,7 @@ export function VidasTransformadas() {
               </span>
               <div className="min-w-0">
                 <h3 className="text-lg leading-tight font-medium">{s.name}</h3>
-                <p className="text-sm text-muted">
-                  {s.ageLabel} · {s.city}
-                </p>
+                <p className="text-sm text-muted">{s.ageLabel ? `${s.ageLabel} · ${s.city}` : s.city}</p>
               </div>
             </div>
             <dl className="mt-6 flex flex-1 flex-col gap-2">
@@ -59,13 +58,16 @@ export function VidasTransformadas() {
                 <dd className="mt-1 leading-relaxed text-ink">{s.after}</dd>
               </div>
             </dl>
+            <p className="mt-4 text-sm text-muted">
+              Fonte: <LinkFonte fonte={s.fonte} />
+            </p>
           </Reveal>
         ))}
       </ul>
       <Reveal className="mt-8 flex flex-col items-start gap-5">
         <p className="flex items-start gap-2 text-sm text-muted">
           <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{DISCLAIMERS.storiesLabel}</span>
+          <span>{DISCLAIMERS.storiesSource}</span>
         </p>
         <a
           href={LIFE_IMPACT.link.to}

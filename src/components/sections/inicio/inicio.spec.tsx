@@ -129,7 +129,7 @@ describe('RecusaFamiliar', () => {
 })
 
 describe('VidasTransformadas', () => {
-  it('3 cartões com antes e depois, aviso e link para #relatos', () => {
+  it('3 cartões com antes e depois, fonte, aviso e link para #relatos', () => {
     render(<VidasTransformadas />)
     expect(screen.getByRole('heading', { level: 2, name: LIFE_IMPACT.title })).toBeInTheDocument()
     const historias = LIFE_IMPACT.storyIds.map((id) => STORIES.find((s) => s.id === id)!)
@@ -137,9 +137,12 @@ describe('VidasTransformadas', () => {
     for (const h of historias) {
       expect(screen.getByText(h.before)).toBeInTheDocument()
       expect(screen.getByText(h.after)).toBeInTheDocument()
+      expect(
+        screen.getAllByRole('link', { name: new RegExp(h.fonte.veiculo) }).map((a) => a.getAttribute('href')),
+      ).toContain(h.fonte.url)
     }
     expect(screen.getAllByRole('listitem')).toHaveLength(3)
-    expect(screen.getByText(DISCLAIMERS.storiesLabel)).toBeInTheDocument()
+    expect(screen.getByText(DISCLAIMERS.storiesSource)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: LIFE_IMPACT.link.label })).toHaveAttribute('href', '#relatos')
   })
 })

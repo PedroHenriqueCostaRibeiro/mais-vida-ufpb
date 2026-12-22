@@ -6,7 +6,8 @@ import type { Story, StoryOrgan } from '../../../content/types'
 import { usePrefersReducedMotion } from '../../../hooks/usePrefersReducedMotion'
 import { EASE } from '../../ui/entrada'
 import { Subsecao } from '../../ui/Subsecao'
-import { RotuloIlustrativo } from './RotuloIlustrativo'
+import { LinkFonte } from '../../ui/LinkFonte'
+import { RotuloFontes } from './RotuloFontes'
 
 type Filtro = 'todos' | StoryOrgan
 
@@ -43,7 +44,7 @@ function CartaoRelato({ story }: { story: Story }) {
       <div className="flex flex-1 flex-col p-6">
         <h4 className="text-xl leading-snug font-medium tracking-[-0.02em] text-balance">{story.name}</h4>
         <p className="mt-1 text-[0.95rem] text-muted">
-          {story.ageLabel} · {story.city}
+          {story.ageLabel ? `${story.ageLabel} · ${story.city}` : story.city}
         </p>
         <p className="mt-5 text-sm font-semibold tracking-[0.06em] text-coral-ink uppercase">
           {STORIES_COPY.beforeTitle}
@@ -53,7 +54,10 @@ function CartaoRelato({ story }: { story: Story }) {
           {STORIES_COPY.afterTitle}
         </p>
         <p className="mt-1 leading-relaxed text-ink">{story.after}</p>
-        <ListenButton text={`${story.before} ${story.after}`} className="mt-4 self-start" />
+        <p className="mt-4 text-[0.95rem] text-muted">
+          Fonte: <LinkFonte fonte={story.fonte} />
+        </p>
+        <ListenButton text={`${story.before} ${story.after}`} className="mt-2 self-start" />
       </div>
     </article>
   )
@@ -71,7 +75,7 @@ export function GradeRelatos() {
       titulo={STORIES_SECTION.title}
       intro={STORIES_SECTION.intro}
     >
-      <RotuloIlustrativo />
+      <RotuloFontes />
       <div role="group" aria-label={STORIES_COPY.filterLabel} className="mt-6 flex flex-wrap gap-2">
         {FILTROS.map((f) => (
           <button

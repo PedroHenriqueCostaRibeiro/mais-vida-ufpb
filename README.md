@@ -24,6 +24,7 @@ Para testar o build com os mesmos cabeçalhos de segurança do site no ar:
 - **Regra R16:** percentual e variação são calculados a partir dos valores (`razao`, `formatarVariacao`), nunca escritos à mão. Um teste em `src/content/content.spec.ts` falha se `site.ts` tiver um percentual digitado.
 - Os números de 2025 e a série do rim vêm do **RBT 2025 (ABTO)**. O que ainda falta conferir está em `docs/REVISAO_CONTEUDO.md`.
 - Relatos reais (`src/content/relatosPublicados.ts`): trecho literal com menos de 15 palavras, conferido na página de origem, com nome, veículo, data e link.
+- Histórias e cartas (`src/content/stories.ts`): também reais. O antes e o depois são resumos da equipe em terceira pessoa (sem fala atribuída), com idade na data da matéria e link para a fonte; nas cartas, trecho literal com menos de 15 palavras.
 
 ## Publicar
 

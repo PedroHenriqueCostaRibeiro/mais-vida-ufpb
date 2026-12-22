@@ -1,94 +1,147 @@
-import type { SectionCopy, Story } from './types'
+import type { CartaGratidao, Fonte, SectionCopy, Story } from './types'
+
+// Relatos e cartas reais (pedido do Pedro, 22/12/2026): no lugar das histórias fictícias.
+// Regras: fatos conferidos na página de origem em 22/12/2026; o antes e o depois são resumos da
+// equipe, na terceira pessoa (nenhuma fala atribuída à pessoa); nome como a fonte publicou; idade na
+// data da matéria; veículo, data e link para a matéria completa; nada de fotos copiadas.
+// Cuidado com dados de saúde (LGPD): ninguém que era menor de idade na matéria, e nenhum detalhe
+// que ajude a identificar um doador falecido (o sigilo entre família doadora e receptor).
+// Nas cartas, trecho literal com menos de 15 palavras.
+
+const A_UNIAO_TRANSPLANTADOS: Fonte = {
+  veiculo: 'A União',
+  data: '05/2022',
+  url: 'https://auniao.pb.gov.br/noticias/caderno_paraiba/transplantados-apos-receberem-novos-orgaos-pacientes-relatam-a-mudanca-de-vida-e-a-gratidao-a-familia-do-doador',
+}
+
+const DIARIO_CARTAS: Fonte = {
+  veiculo: 'Diário do Nordeste',
+  data: '12/2019',
+  url: 'https://diariodonordeste.verdesmares.com.br/metro/afeto-amor-e-gratidao-compoem-o-especial-cartas-de-presente-1.2191469',
+}
 
 export const STORIES_SECTION: SectionCopy = {
   eyebrow: 'Humanização & esperança',
   title: 'Relatos — Vidas que Continuam',
   intro:
-    'Conheça histórias de pessoas que saíram da fila de espera e da hemodiálise graças ao gesto solidário de famílias doadoras.',
+    'Histórias reais de pessoas que saíram da fila de espera e da hemodiálise graças ao gesto de famílias doadoras e de doadores vivos.',
 }
 
 export const LETTERS_SECTION: SectionCopy = {
   title: 'Cartas de Gratidão às Famílias Doadoras',
   intro:
-    'A legislação brasileira preserva o sigilo entre família doadora e receptor, permitindo o envio de cartas anônimas de agradecimento por meio das Centrais Estaduais de Transplantes.',
+    'Trechos de cartas que transplantados escreveram ao doador e à família dele, publicadas pelo Diário do Nordeste na série “Cartas de Presente”.',
 }
 
 export const STORIES: Story[] = [
   {
-    id: 'helena-costa',
-    name: 'Dona Helena Costa',
-    ageLabel: '58 anos',
-    city: 'João Pessoa - PB',
+    id: 'alex-carneiro',
+    name: 'Alex Carneiro',
+    ageLabel: '41 anos em 2015',
+    city: 'Paraíba',
     organ: 'rim',
-    before:
-      'Foram 4 anos fazendo hemodiálise 3 vezes por semana, com restrição rígida de água e cansaço intenso após cada sessão.',
+    before: 'Passou oito anos fazendo hemodiálise antes de receber um rim novo, em 2009.',
     after:
-      'Com o transplante renal, saí da máquina e voltei a ter autonomia para passear na orla e brincar com meus netos.',
+      'Seis anos depois do transplante, fazia um curso técnico de Edificações, trabalhava e viajava. Segue as orientações médicas, e os exames de rotina mostram boa saúde.',
+    fonte: {
+      veiculo: 'Jornal da Paraíba',
+      data: '02/2015',
+      url: 'https://jornaldaparaiba.com.br/cotidiano/vidaurbana/pacientes-transplantados-mostram-que-e-possivel-ter-vida-normal',
+    },
   },
   {
-    id: 'carlos-eduardo',
-    name: 'Carlos Eduardo',
-    ageLabel: '44 anos',
-    city: 'Campina Grande - PB',
-    organ: 'rim',
-    before:
-      'A Doença Renal Crônica me obrigou a interromper minha rotina de trabalho por causa dos horários da diálise.',
-    after:
-      'Recebi um rim compatível pela fila única do SUS. Hoje tenho saúde, energia e incentivo todas as famílias a conversarem.',
-  },
-  {
-    id: 'lucas-andrade',
-    name: 'Lucas Andrade',
-    ageLabel: '29 anos',
-    city: 'Recife - PE',
-    organ: 'coracao',
-    before:
-      'Ficava exausto ao dar poucos passos dentro de casa e aguardei 11 meses internado por um coração compatível.',
-    after: 'Voltei a dar aulas de música e celebro cada dia como um presente de generosidade.',
-  },
-  {
-    id: 'rafael-mendes',
-    name: 'Rafael Mendes',
-    ageLabel: '34 anos',
-    city: 'Natal - RN',
-    organ: 'figado',
-    before:
-      'Uma hepatite aguda grave colocou minha vida em risco em poucos dias; minha família viveu momentos de muita angústia.',
-    after: 'O transplante de fígado me devolveu a vida a tempo de acompanhar o crescimento da minha filha.',
-  },
-  {
-    id: 'beatriz-oliveira',
-    name: 'Beatriz Oliveira',
-    ageLabel: '22 anos',
+    id: 'rafael-pereira',
+    name: 'Rafael Pereira de Souza',
+    ageLabel: '42 anos em 2026',
     city: 'Fortaleza - CE',
-    organ: 'cornea',
-    before: 'Perdi quase toda a visão por ceratocone avançado e precisei trancar meu curso universitário.',
-    after: 'Após o transplante de córnea, voltei a ler, estudar e enxergar nitidamente o rosto de quem eu amo.',
-  },
-  {
-    id: 'mariana-e-pedro',
-    name: 'Mariana e Pedro (Irmãos)',
-    ageLabel: '31 e 35 anos',
-    city: 'João Pessoa - PB',
     organ: 'rim',
     livingDonor: true,
-    before: 'Pedro entrou em hemodiálise devido à insuficiência renal crônica e sofria com limitações diárias.',
-    after: 'Mariana doou um de seus rins em vida após avaliação médica completa. Hoje ambos vivem com saúde plena.',
+    before:
+      'Descobriu a doença renal aos 28 anos, já avançada. Foram 14 anos de hemodiálise e cerca de oito na fila. Saiu do Maranhão para se tratar em Fortaleza e passou anos sem conseguir trabalhar.',
+    after:
+      'Em janeiro de 2026, recebeu um rim da filha mais velha, Eduarda, de 21 anos. Os dois se recuperaram sem complicações, e ele deixou a hemodiálise.',
+    fonte: {
+      veiculo: 'Diário do Nordeste',
+      data: '09/2026',
+      url: 'https://diariodonordeste.verdesmares.com.br/ceara/filha-espera-atingir-a-maioridade-doa-rim-e-salva-pai-no-ce-apos-14-anos-de-hemodialise-1.3784693',
+    },
+  },
+  {
+    id: 'ramon-fernandes',
+    name: 'Ramon Fernandes',
+    city: 'João Pessoa - PB',
+    organ: 'coracao',
+    before:
+      'Por mais de quatro anos teve cansaço, pernas inchadas e dificuldade para dormir deitado: só conseguia dormir sentado numa cadeira. Com o coração aumentado, ficou um ano e meio internado à espera.',
+    after:
+      'Em março de 2024, recebeu o coração de um doador de Campina Grande. Para ele e para a família, o transplante significou esperança.',
+    fonte: {
+      veiculo: 'A União',
+      data: '09/2024',
+      url: 'https://auniao.pb.gov.br/noticias/caderno_paraiba/ato-salva-vidas-e-permite-recomecos',
+    },
+  },
+  {
+    id: 'antonio-severino',
+    name: 'Antônio Severino da Silva',
+    ageLabel: '54 anos em 2026',
+    city: 'Maranhão',
+    organ: 'figado',
+    livingDonor: true,
+    before:
+      'Tinha cirrose sem causa conhecida: o fígado perdia a função aos poucos e causava dores fortes e limitações.',
+    after:
+      'Em janeiro de 2026, a irmã, Rosângela, doou parte do próprio fígado no HU-UFMA, no primeiro transplante desse tipo entre adultos no Nordeste. Os dois se recuperavam bem, segundo o hospital.',
+    fonte: {
+      veiculo: 'Universidade Federal do Maranhão',
+      data: '01/2026',
+      url: 'https://portalpadrao.ufma.br/site/noticias/hu-ufma-realiza-primeiro-transplante-de-figado-intervivos-entre-adultos-no-nordeste',
+    },
+  },
+  {
+    id: 'marcelo-fontes',
+    name: 'Marcelo Fontes Higino Júnior',
+    ageLabel: '25 anos em 2022',
+    city: 'João Pessoa - PB',
+    organ: 'cornea',
+    before:
+      'Com ceratocone, enxergava menos de 30% com o olho esquerdo. Tropeçava, não podia dirigir e tinha dificuldade até para fazer a barba. Esperou cerca de dois anos e meio na fila.',
+    after:
+      'Recebeu a córnea pelo SUS em 2021. Depois de meses de recuperação, passou a enxergar muito melhor e diz sentir gratidão pela família que doou.',
+    fonte: A_UNIAO_TRANSPLANTADOS,
+  },
+  {
+    id: 'maria-lopes',
+    name: 'Maria Lopes de Sousa',
+    ageLabel: '40 anos em 2021',
+    city: 'Itaporanga - PB',
+    organ: 'cornea',
+    before:
+      'Uma membrana com vasos sanguíneos cobria as córneas dos dois olhos e a impedia de enxergar. Antes do transplante, fez uma cirurgia de preparo com células-tronco da conjuntiva doadas pelo filho, Emanuel, de 19 anos.',
+    after:
+      'Em junho de 2021, recebeu córneas de um doador falecido, em Campina Grande. Na consulta de retorno, já contava que estava enxergando.',
+    fonte: {
+      veiculo: 'A União',
+      data: '06/2021',
+      url: 'https://auniao.pb.gov.br/noticias/caderno_paraiba/gesto-de-amor-filho-se-torna-doador-e-ajuda-mae-a-voltar-a-enxergar',
+    },
   },
 ]
 
-export const GRATITUDE_LETTERS: { id: string; text: string; author: string; note: string }[] = [
+export const GRATITUDE_LETTERS: CartaGratidao[] = [
   {
-    id: 'receptor-rim',
-    text: 'Durante anos dependi de uma máquina de hemodiálise para viver. No momento mais doloroso da perda, a generosidade da família de vocês me devolveu a vida e a liberdade. Carrego esse gesto com gratidão eterna.',
-    author: 'Receptor(a) anônimo(a) de Rim • Paraíba',
-    note: 'Carta encaminhada via Central Estadual de Transplantes',
+    id: 'nielsen-de-alencar',
+    trecho: 'Um gesto de tamanha nobreza que com palavras não tenho como agradecer.',
+    autor: 'Nielsen de Alencar, 40 anos',
+    contexto: 'aposentado do Ceará, transplantado após 15 anos de hemodiálise, à família do doador',
+    fonte: DIARIO_CARTAS,
   },
   {
-    id: 'familia-receptora-coracao',
-    text: "Graças ao 'sim' de vocês, nossa filha voltou a sorrir e realizar seus sonhos. O amor que vocês semearam continua batendo forte aqui.",
-    author: 'Família de receptora de Coração',
-    note: 'Mensagem anônima de agradecimento',
+    id: 'fabieldo-torres',
+    trecho: 'Tenho a obrigação de cuidar bem dele, de ser feliz a cada dia',
+    autor: 'Fabieldo Tôrres, 39 anos',
+    contexto: 'profissional de educação física, transplantado de coração, ao doador e à família',
+    fonte: DIARIO_CARTAS,
   },
 ]
 
@@ -101,5 +154,5 @@ export const STORIES_COPY = {
   afterTitle: 'O que o transplante devolveu',
   shownCount: (n: number) => `Mostrando ${n} ${n === 1 ? 'relato' : 'relatos'}`,
   lettersReality:
-    'Na vida real, cartas de agradecimento são anônimas e enviadas pela Central Estadual de Transplantes.',
+    'A lei preserva o sigilo entre família doadora e receptor. Quem quiser agradecer pode mandar uma carta anônima pela Central Estadual de Transplantes.',
 } as const

@@ -42,15 +42,36 @@ export type SectionCopy = { eyebrow?: string; title: string; intro?: string }
 
 export type StoryOrgan = 'rim' | 'coracao' | 'figado' | 'cornea'
 
+/** Matéria publicada de onde saiu um relato ou uma carta. */
+export type Fonte = {
+  veiculo: string
+  /** Mês e ano da publicação, no formato MM/AAAA. */
+  data: string
+  url: string
+}
+
+/** Relato real, resumido pela equipe a partir da matéria em `fonte` (nada de fala inventada). */
 export type Story = {
   id: string
+  /** Nome como a fonte publicou. */
   name: string
-  ageLabel: string
+  /** Idade na data da matéria, quando a fonte informa. */
+  ageLabel?: string
   city: string
   organ: StoryOrgan
   livingDonor?: boolean
   before: string
   after: string
+  fonte: Fonte
+}
+
+/** Trecho literal (menos de 15 palavras) de uma carta publicada. */
+export type CartaGratidao = {
+  id: string
+  trecho: string
+  autor: string
+  contexto: string
+  fonte: Fonte
 }
 
 export type Myth = { id: string; kind: 'mito' | 'verdade'; statement: string; explanation: string }

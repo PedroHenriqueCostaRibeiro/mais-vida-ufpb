@@ -16,8 +16,8 @@ export const CREDITS = [
 export const DISCLAIMERS = {
   consentNotice:
     'Este é um modelo educativo para registrar e comunicar sua vontade à família. Ele não substitui a autorização que a família assina no hospital, que é o que a lei exige.',
-  storiesLabel:
-    'Histórias ilustrativas, baseadas em situações comuns na fila de transplante. Nomes e detalhes são fictícios.',
+  storiesSource:
+    'Histórias reais, publicadas na imprensa e em canais oficiais e resumidas pela equipe. Cada uma traz o link da matéria original.',
   medical: 'Conteúdo educativo. Não substitui a orientação da sua equipe de saúde.',
   /** Termo: o que a pessoa digita. */
   privacy: 'O que você digita aqui fica só neste aparelho: nada é enviado.',

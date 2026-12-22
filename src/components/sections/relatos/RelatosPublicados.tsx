@@ -1,5 +1,6 @@
-import { ExternalLink, Quote } from 'lucide-react'
+import { Quote } from 'lucide-react'
 import { RELATOS_PUBLICADOS, RELATOS_PUBLICADOS_SECAO } from '../../../content/relatosPublicados'
+import { LinkFonte } from '../../ui/LinkFonte'
 import { Reveal } from '../../ui/Reveal'
 import { Subsecao } from '../../ui/Subsecao'
 
@@ -17,16 +18,7 @@ export function RelatosPublicados() {
               <figcaption className="mt-auto pt-5 text-[0.95rem] text-muted">
                 <span className="block font-semibold text-ink">{r.autor}</span>
                 <span className="block">{r.contexto}</span>
-                <a
-                  href={r.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex min-h-11 items-center gap-1 font-medium text-coral-ink underline underline-offset-4"
-                >
-                  {r.veiculo}, {r.data}
-                  <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />
-                  <span className="sr-only">(abre em nova aba)</span>
-                </a>
+                <LinkFonte fonte={r} className="mt-2" />
               </figcaption>
             </figure>
           </Reveal>

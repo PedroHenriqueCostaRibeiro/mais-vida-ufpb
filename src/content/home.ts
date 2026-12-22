@@ -151,15 +151,15 @@ export const REFUSAL_CALLOUT = {
 
 /**
  * "O que muda depois do transplante": o antes e o depois de relatos escolhidos por `id` em STORIES
- * (stories.ts). São ilustrativos: o aviso DISCLAIMERS.storiesLabel aparece junto.
+ * (stories.ts). São relatos reais resumidos: o aviso DISCLAIMERS.storiesSource e o link da fonte aparecem junto.
  */
 export const LIFE_IMPACT = {
   eyebrow: 'Vidas transformadas',
   title: 'O que muda depois do transplante',
   // REVISAR (feedback 2026-12):
   intro:
-    'O transplante devolve rotina, trabalho e tempo com quem a gente ama. Veja o antes e o depois de algumas histórias.',
-  storyIds: ['helena-costa', 'lucas-andrade', 'beatriz-oliveira'],
+    'O transplante devolve rotina, trabalho e tempo com quem a gente ama. Veja o antes e o depois de três histórias reais.',
+  storyIds: ['alex-carneiro', 'ramon-fernandes', 'marcelo-fontes'],
   beforeLabel: 'Antes',
   afterLabel: 'Depois',
   link: { label: 'Ler os relatos', to: '#relatos' },
